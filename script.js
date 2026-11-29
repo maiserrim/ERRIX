@@ -12,11 +12,22 @@ document.addEventListener("DOMContentLoaded", () => {
         currentYear.textContent = new Date().getFullYear();
     }
 
+
     // MOBILE NAVIGATION
     const menuToggle = document.getElementById("menuToggle");
     const navLinks = document.getElementById("navLinks");
 
     if (menuToggle && navLinks) {
+
+        function closeMenu() {
+            navLinks.classList.remove("active");
+            menuToggle.classList.remove("active");
+            menuToggle.setAttribute("aria-expanded", "false");
+            menuToggle.setAttribute(
+                "aria-label",
+                "Open navigation menu"
+            );
+        }
 
         menuToggle.addEventListener("click", () => {
             const isOpen = navLinks.classList.toggle("active");
@@ -31,25 +42,29 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         navLinks.querySelectorAll("a").forEach(link => {
-            link.addEventListener("click", () => {
-                navLinks.classList.remove("active");
-                menuToggle.classList.remove("active");
-                menuToggle.setAttribute("aria-expanded", "false");
-                menuToggle.setAttribute("aria-label", "Open navigation menu");
-            });
+            link.addEventListener("click", closeMenu);
         });
 
         document.addEventListener("keydown", event => {
             if (event.key === "Escape") {
-                navLinks.classList.remove("active");
-                menuToggle.classList.remove("active");
-                menuToggle.setAttribute("aria-expanded", "false");
-                menuToggle.setAttribute("aria-label", "Open navigation menu");
+                closeMenu();
             }
         });
+
+        document.addEventListener("click", event => {
+            if (
+                navLinks.classList.contains("active") &&
+                !navLinks.contains(event.target) &&
+                !menuToggle.contains(event.target)
+            ) {
+                closeMenu();
+            }
+        });
+
     }
 
     // CONTACT FORM
-    // Intentionally no JavaScript fetch handler.
     // The browser submits the form directly to Formspree.
+    // Do not add a fetch() handler or preventDefault() here.
+
 });
