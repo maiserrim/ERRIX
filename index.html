@@ -1,65 +1,109 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <meta name="description" content="ERRIX creates modern, responsive websites for businesses, brands and individuals.">
     <meta name="theme-color" content="#0b1020">
 
+    <meta property="og:title" content="ERRIX | Digital Experiences">
+    <meta property="og:description" content="Your vision. Our digital craft.">
+    <meta property="og:type" content="website">
+
     <title>ERRIX | Your Vision. Our Digital Craft.</title>
 
+    <!-- GOOGLE FONTS -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
+    <!-- CSS -->
+    <link rel="stylesheet" href="./style.css">
+
+    <!-- JAVASCRIPT -->
+    <script src="./script.js" defer></script>
 </head>
 
 <body>
 
-    <!-- NAVIGATION -->
+    <!-- ==============================
+         NAVIGATION
+    =============================== -->
+
     <header class="site-header">
+
         <nav class="navbar container">
 
-            <a href="./index.html" class="logo" aria-label="ERRIX home">
+            <a href="#home" class="logo" aria-label="ERRIX home">
                 ERRIX<span>.</span>
             </a>
 
-            <button class="menu-toggle"
-                    id="menuToggle"
-                    aria-label="Open navigation menu"
-                    aria-expanded="false"
-                    aria-controls="navLinks">
+            <button
+                class="menu-toggle"
+                id="menuToggle"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                aria-controls="navLinks"
+                type="button">
+
                 <span></span>
                 <span></span>
                 <span></span>
+
             </button>
 
             <div class="nav-links" id="navLinks">
-                <a href="./index.html#home" class="nav-link active">Home</a>
-                <a href="./index.html#services" class="nav-link">Services</a>
-                <a href="./projects.html" class="nav-link">Some of Our Work</a>
-                <a href="./index.html#about" class="nav-link">About</a>
-                <a href="./index.html#contact" class="nav-cta">Let's Talk <span>↗</span></a>
+
+                <a href="#home" class="nav-link active">
+                    Home
+                </a>
+
+                <a href="#services" class="nav-link">
+                    Services
+                </a>
+
+                <a href="./projects.html" class="nav-link">
+                    Some of Our Work
+                </a>
+
+                <a href="#about" class="nav-link">
+                    About
+                </a>
+
+                <a href="#contact" class="nav-cta">
+                    Let's Talk <span>↗</span>
+                </a>
+
             </div>
 
         </nav>
+
     </header>
+
 
     <main>
 
-        <!-- HERO -->
+        <!-- ==============================
+             HERO SECTION
+        =============================== -->
+
         <section class="hero" id="home">
+
             <div class="hero-glow hero-glow-one"></div>
             <div class="hero-glow hero-glow-two"></div>
 
             <div class="container hero-content">
 
                 <div class="hero-label">
+
                     <span class="status-dot"></span>
+
                     DIGITAL EXPERIENCES, BUILT WITH PURPOSE
+
                 </div>
 
                 <h1>
@@ -68,12 +112,15 @@
                 </h1>
 
                 <p class="hero-description">
+
                     We design and develop modern websites that help
                     businesses stand out, connect with people and grow
                     in the digital world.
+
                 </p>
 
                 <div class="hero-buttons">
+
                     <a href="./projects.html" class="primary-button">
                         Explore our work <span>↗</span>
                     </a>
@@ -81,92 +128,196 @@
                     <a href="#contact" class="secondary-button">
                         Start a project
                     </a>
+
                 </div>
 
                 <div class="hero-bottom">
+
                     <span>DESIGN</span>
+
                     <span class="hero-line"></span>
+
                     <span>DEVELOPMENT</span>
+
                     <span class="hero-line"></span>
+
                     <span>DIGITAL CRAFT</span>
+
                 </div>
 
             </div>
+
         </section>
 
-        <!-- SERVICES -->
+
+        <!-- ==============================
+             SERVICES SECTION
+        =============================== -->
+
         <section class="section services-section" id="services">
+
             <div class="container">
 
                 <div class="section-heading">
-                    <p class="eyebrow">WHAT WE DO</p>
-                    <h2>Digital solutions<br>for <span>real growth.</span></h2>
+
+                    <p class="eyebrow">
+                        WHAT WE DO
+                    </p>
+
+                    <h2>
+                        Digital solutions<br>
+                        for <span>real growth.</span>
+                    </h2>
 
                     <p>
                         From the first idea to the final launch,
                         we help bring your online presence to life.
                     </p>
+
                 </div>
+
 
                 <div class="services-grid">
 
+
+                    <!-- SERVICE 01 -->
+
                     <article class="service-card">
-                        <div class="service-number">01</div>
-                        <div class="service-icon">✳</div>
-                        <h3>Website Design</h3>
+
+                        <div class="service-number">
+                            01
+                        </div>
+
+                        <div class="service-icon">
+                            ✳
+                        </div>
+
+                        <h3>
+                            Website Design
+                        </h3>
+
                         <p>
                             Clean, modern and user-friendly designs
                             that give your brand a strong first impression.
                         </p>
-                        <span class="service-arrow">↗</span>
+
+                        <span class="service-arrow">
+                            ↗
+                        </span>
+
                     </article>
 
+
+                    <!-- SERVICE 02 -->
+
                     <article class="service-card featured-service">
-                        <div class="service-number">02</div>
-                        <div class="service-icon">⌘</div>
-                        <h3>Web Development</h3>
+
+                        <div class="service-number">
+                            02
+                        </div>
+
+                        <div class="service-icon">
+                            ⌘
+                        </div>
+
+                        <h3>
+                            Web Development
+                        </h3>
+
                         <p>
                             Responsive websites built to work smoothly
                             across phones, tablets and computers.
                         </p>
-                        <span class="service-arrow">↗</span>
+
+                        <span class="service-arrow">
+                            ↗
+                        </span>
+
                     </article>
 
+
+                    <!-- SERVICE 03 -->
+
                     <article class="service-card">
-                        <div class="service-number">03</div>
-                        <div class="service-icon">↻</div>
-                        <h3>Website Redesign</h3>
+
+                        <div class="service-number">
+                            03
+                        </div>
+
+                        <div class="service-icon">
+                            ↻
+                        </div>
+
+                        <h3>
+                            Website Redesign
+                        </h3>
+
                         <p>
                             Give your existing website a fresh look,
                             better experience and more modern feel.
                         </p>
-                        <span class="service-arrow">↗</span>
+
+                        <span class="service-arrow">
+                            ↗
+                        </span>
+
                     </article>
 
+
                 </div>
+
             </div>
+
         </section>
 
-        <!-- ABOUT -->
+
+        <!-- ==============================
+             ABOUT SECTION
+        =============================== -->
+
         <section class="section about-section" id="about">
+
             <div class="container about-grid">
 
+
+                <!-- ABOUT VISUAL -->
+
                 <div class="about-visual">
+
                     <div class="about-orbit orbit-one"></div>
+
                     <div class="about-orbit orbit-two"></div>
 
                     <div class="about-center">
+
                         <span>E</span>
+
                         <p>ERRIX</p>
+
                     </div>
 
-                    <div class="about-floating floating-one">DESIGN</div>
-                    <div class="about-floating floating-two">CODE</div>
-                    <div class="about-floating floating-three">CREATE</div>
+                    <div class="about-floating floating-one">
+                        DESIGN
+                    </div>
+
+                    <div class="about-floating floating-two">
+                        CODE
+                    </div>
+
+                    <div class="about-floating floating-three">
+                        CREATE
+                    </div>
+
                 </div>
 
+
+                <!-- ABOUT CONTENT -->
+
                 <div class="about-content">
-                    <p class="eyebrow">A LITTLE ABOUT US</p>
+
+                    <p class="eyebrow">
+                        A LITTLE ABOUT US
+                    </p>
 
                     <h2>
                         We turn ideas into<br>
@@ -186,7 +337,9 @@
                         and attention to detail.
                     </p>
 
+
                     <div class="about-values">
+
                         <div>
                             <span>01</span>
                             <p>Creative thinking</p>
@@ -201,18 +354,32 @@
                             <span>03</span>
                             <p>Purposeful design</p>
                         </div>
+
                     </div>
 
                 </div>
+
             </div>
+
         </section>
 
-        <!-- CONTACT -->
+
+        <!-- ==============================
+             CONTACT SECTION
+        =============================== -->
+
         <section class="section contact-section" id="contact">
+
             <div class="container">
 
+
+                <!-- CONTACT INTRO -->
+
                 <div class="contact-intro">
-                    <p class="eyebrow">HAVE A PROJECT IN MIND?</p>
+
+                    <p class="eyebrow">
+                        HAVE A PROJECT IN MIND?
+                    </p>
 
                     <h2>
                         Let's build<br>
@@ -223,151 +390,268 @@
                         Tell us about your idea.
                         Let's make it happen.
                     </p>
+
                 </div>
 
-                <form class="contact-form"
-                      action="https://formspree.io/f/moedzbgj"
-                      method="POST"
-                      id="contactForm">
 
-                    <input type="hidden"
-                           name="_subject"
-                           value="New project inquiry — ERRIX">
+                <!-- CONTACT FORM -->
+
+                <form
+                    class="contact-form"
+                    action="https://formspree.io/f/xqpqoopj"
+                    method="POST"
+                    id="contactForm">
+
+
+                    <!-- EMAIL SUBJECT -->
+
+                    <input
+                        type="hidden"
+                        name="_subject"
+                        value="New project inquiry — ERRIX">
+
+
+                    <!-- SPAM PROTECTION -->
 
                     <div class="honeypot" aria-hidden="true">
-                        <label for="website">Leave this field empty</label>
-                        <input type="text"
-                               id="website"
-                               name="_gotcha"
-                               tabindex="-1"
-                               autocomplete="off">
+
+                        <label for="website">
+                            Leave this field empty
+                        </label>
+
+                        <input
+                            type="text"
+                            id="website"
+                            name="_gotcha"
+                            tabindex="-1"
+                            autocomplete="off">
+
                     </div>
+
+
+                    <!-- NAME AND EMAIL -->
 
                     <div class="form-grid">
 
-                        <div class="form-group">
-                            <label for="name">Full name *</label>
-                            <input type="text"
-                                   id="name"
-                                   name="name"
-                                   placeholder="Your full name"
-                                   autocomplete="name"
-                                   required>
-                        </div>
 
                         <div class="form-group">
-                            <label for="email">Email address *</label>
-                            <input type="email"
-                                   id="email"
-                                   name="email"
-                                   placeholder="you@example.com"
-                                   autocomplete="email"
-                                   required>
+
+                            <label for="name">
+                                Full name *
+                            </label>
+
+                            <input
+                                type="text"
+                                id="name"
+                                name="name"
+                                placeholder="Your full name"
+                                autocomplete="name"
+                                required>
+
                         </div>
 
-                        <div class="form-group">
-                            <label for="phone">Phone number *</label>
-                            <input type="tel"
-                                   id="phone"
-                                   name="phone"
-                                   placeholder="+216 XX XXX XXX"
-                                   autocomplete="tel"
-                                   required>
-                        </div>
 
                         <div class="form-group">
-                            <label for="business">Business name</label>
-                            <input type="text"
-                                   id="business"
-                                   name="business"
-                                   placeholder="Your business name (optional)"
-                                   autocomplete="organization">
+
+                            <label for="email">
+                                Email address *
+                            </label>
+
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="you@example.com"
+                                autocomplete="email"
+                                required>
+
                         </div>
+
+
+                        <div class="form-group">
+
+                            <label for="phone">
+                                Phone number *
+                            </label>
+
+                            <input
+                                type="tel"
+                                id="phone"
+                                name="phone"
+                                placeholder="+216 XX XXX XXX"
+                                autocomplete="tel"
+                                required>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="business">
+                                Business name
+                            </label>
+
+                            <input
+                                type="text"
+                                id="business"
+                                name="business"
+                                placeholder="Your business name (optional)"
+                                autocomplete="organization">
+
+                        </div>
+
 
                     </div>
 
-                    <div class="form-group">
-                        <label for="service">What service do you need? *</label>
 
-                        <select id="service" name="service" required>
+                    <!-- SERVICE SELECTION -->
+
+                    <div class="form-group">
+
+                        <label for="service">
+                            What service do you need? *
+                        </label>
+
+                        <select
+                            id="service"
+                            name="service"
+                            required>
+
                             <option value="" disabled selected>
                                 Select a service
                             </option>
-                            <option value="Website Design">Website Design</option>
-                            <option value="Web Development">Web Development</option>
-                            <option value="Website Redesign">Website Redesign</option>
-                            <option value="Other">Other</option>
+
+                            <option value="Website Design">
+                                Website Design
+                            </option>
+
+                            <option value="Web Development">
+                                Web Development
+                            </option>
+
+                            <option value="Website Redesign">
+                                Website Redesign
+                            </option>
+
+                            <option value="Other">
+                                Other
+                            </option>
+
                         </select>
+
                     </div>
+
+
+                    <!-- PROJECT MESSAGE -->
 
                     <div class="form-group">
-                        <label for="message">Tell us about your project *</label>
 
-                        <textarea id="message"
-                                  name="message"
-                                  rows="6"
-                                  placeholder="Describe your idea, what you need and what you have in mind..."
-                                  required></textarea>
+                        <label for="message">
+                            Tell us about your project *
+                        </label>
+
+                        <textarea
+                            id="message"
+                            name="message"
+                            rows="6"
+                            placeholder="Describe your idea, what you need and what you have in mind..."
+                            required></textarea>
+
                     </div>
 
-                    <button type="submit"
-                            class="primary-button submit-button"
-                            id="submitButton">
+
+                    <!-- SUBMIT BUTTON -->
+
+                    <button
+                        type="submit"
+                        class="primary-button submit-button"
+                        id="submitButton">
+
                         Send project inquiry <span>↗</span>
+
                     </button>
 
-                    <p id="formStatus"
-                       class="form-status"
-                       role="status"
-                       aria-live="polite"></p>
+
+                    <!-- FORM RESPONSE -->
+
+                    <p
+                        id="formStatus"
+                        class="form-status"
+                        role="status"
+                        aria-live="polite">
+                    </p>
+
 
                     <p class="form-privacy">
+
                         Your information will only be used to respond
                         to your inquiry.
+
                     </p>
 
                 </form>
 
+
+                <!-- DIRECT EMAIL -->
+
                 <p class="contact-email">
+
                     Prefer email?
+
                     <a href="mailto:errix.contact@gmail.com">
                         errix.contact@gmail.com
                     </a>
+
                 </p>
 
             </div>
+
         </section>
 
     </main>
 
-    <!-- FOOTER -->
+
+    <!-- ==============================
+         FOOTER
+    =============================== -->
+
     <footer class="footer">
+
         <div class="container">
 
+
             <div class="footer-top">
-                <a href="./index.html#home" class="logo footer-logo">
+
+                <a href="#home" class="logo footer-logo">
                     ERRIX<span>.</span>
                 </a>
 
-                <p>Your vision. Our digital craft.</p>
+                <p>
+                    Your vision. Our digital craft.
+                </p>
 
-                <a href="./index.html#home" class="back-to-top">
+                <a href="#home" class="back-to-top">
                     Back to top ↑
                 </a>
+
             </div>
 
+
             <div class="footer-bottom">
+
                 <p>
-                    © <span id="currentYear"></span> ERRIX.
-                    All rights reserved.
+                    © <span id="currentYear"></span>
+                    ERRIX. All rights reserved.
                 </p>
 
                 <a href="mailto:errix.contact@gmail.com">
                     Get in touch ↗
                 </a>
+
             </div>
 
         </div>
+
     </footer>
 
 </body>
