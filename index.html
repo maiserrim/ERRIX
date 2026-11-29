@@ -11,6 +11,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="./style.css">
@@ -19,58 +20,74 @@
 
 <body>
 
+    <!-- DEMO NOTICE -->
     <div class="demo-notice">
         <span data-i18n="demoNotice">Site conceptuel créé par ERRIX — non officiel.</span>
         <a href="https://maiserrim.github.io/nova-web/" target="_blank" rel="noopener noreferrer">ERRIX ↗</a>
     </div>
 
+
+    <!-- HEADER -->
     <header class="header">
         <nav class="navbar container">
 
-            <a href="#home" class="brand" aria-label="BABA ALI home">
+            <a href="#home" class="brand">
                 <span class="brand-mark">BA</span>
-                <span class="brand-name">BABA ALI<small>RESTAURANT</small></span>
+                <span class="brand-name">
+                    BABA ALI
+                    <small>RESTAURANT</small>
+                </span>
             </a>
 
             <button class="menu-toggle" id="menuToggle"
-                aria-label="Open menu" aria-expanded="false"
-                aria-controls="navLinks" type="button">
-                <span></span><span></span><span></span>
+                    type="button" aria-label="Open menu"
+                    aria-expanded="false" aria-controls="navLinks">
+                <span></span>
+                <span></span>
+                <span></span>
             </button>
 
             <div class="nav-links" id="navLinks">
+
                 <a href="#home" data-i18n="navHome">Accueil</a>
                 <a href="#story" data-i18n="navStory">Notre histoire</a>
                 <a href="#menu" data-i18n="navMenu">Menu</a>
                 <a href="#gallery" data-i18n="navGallery">Galerie</a>
                 <a href="#contact" data-i18n="navContact">Contact</a>
 
-                <div class="language-switcher" aria-label="Choose language">
+                <div class="language-switcher">
                     <button type="button" class="lang-btn active" data-lang="fr">FR</button>
                     <button type="button" class="lang-btn" data-lang="en">EN</button>
                     <button type="button" class="lang-btn" data-lang="ar">AR</button>
                 </div>
 
-                <a class="nav-order" href="https://take.app/babalirest"
+                <a class="nav-order"
+                   href="https://take.app/babalirest"
                    target="_blank" rel="noopener noreferrer"
                    data-i18n="orderNow">Commander ↗</a>
+
             </div>
         </nav>
     </header>
+
 
     <main>
 
         <!-- HERO -->
         <section class="hero" id="home">
+
             <div class="hero-image"></div>
             <div class="hero-overlay"></div>
 
             <div class="container hero-content">
+
                 <p class="eyebrow hero-eyebrow" data-i18n="heroEyebrow">
                     BON GOÛT. BON MOMENT.
                 </p>
 
-                <h1 data-i18n="heroTitle">Le plaisir de bien manger.</h1>
+                <h1 data-i18n="heroTitle">
+                    Le plaisir de bien manger.
+                </h1>
 
                 <p class="hero-description" data-i18n="heroText">
                     Des saveurs généreuses, des ingrédients soigneusement choisis
@@ -78,42 +95,61 @@
                 </p>
 
                 <div class="hero-actions">
-                    <a href="#menu" class="button button-primary" data-i18n="discoverMenu">
+
+                    <a href="#menu" class="button button-primary"
+                       data-i18n="discoverMenu">
                         Découvrir le menu
                     </a>
-                    <a href="#contact" class="button button-outline" data-i18n="findUs">
+
+                    <a href="#contact" class="button button-outline"
+                       data-i18n="findUs">
                         Nous trouver
                     </a>
+
                 </div>
 
                 <div class="hero-location">
                     <span class="location-dot"></span>
                     <span data-i18n="locationLabel">Sousse, Tunisie</span>
                 </div>
+
             </div>
 
             <a href="#story" class="scroll-indicator" aria-label="Scroll down">↓</a>
+
         </section>
+
 
         <!-- STORY -->
         <section class="story section" id="story">
+
             <div class="container story-grid">
 
                 <div class="story-images">
-                    <img class="story-main-image"
+
+                    <img
+                        class="story-main-image"
                         src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1000&q=85"
-                        alt="Restaurant interior" loading="lazy">
+                        alt="Restaurant interior"
+                        loading="lazy"
+                    >
 
                     <div class="story-image-note">
                         <span class="note-symbol">✳</span>
                         <span data-i18n="storyNote">Un moment à savourer</span>
                     </div>
+
                 </div>
 
                 <div class="story-content">
-                    <p class="eyebrow" data-i18n="storyEyebrow">BIENVENUE CHEZ BABA ALI</p>
 
-                    <h2 data-i18n="storyTitle">La simplicité des bonnes choses.</h2>
+                    <p class="eyebrow" data-i18n="storyEyebrow">
+                        BIENVENUE CHEZ BABA ALI
+                    </p>
+
+                    <h2 data-i18n="storyTitle">
+                        La simplicité des bonnes choses.
+                    </h2>
 
                     <p data-i18n="storyText1">
                         Chez BABA ALI, chaque repas est une occasion de se retrouver
@@ -129,12 +165,17 @@
                         <span data-i18n="exploreFood">Explorer nos spécialités</span>
                         <span>↗</span>
                     </a>
+
                 </div>
+
             </div>
+
         </section>
+
 
         <!-- HIGHLIGHTS -->
         <section class="highlights">
+
             <div class="container highlights-grid">
 
                 <div class="highlight">
@@ -156,63 +197,117 @@
                 </div>
 
             </div>
+
         </section>
+
 
         <!-- MENU -->
         <section class="menu-section section" id="menu">
+
             <div class="container">
 
                 <div class="section-heading centered">
+
                     <p class="eyebrow" data-i18n="menuEyebrow">À DÉCOUVRIR</p>
+
                     <h2 data-i18n="menuTitle">Nos incontournables</h2>
-                    <p data-i18n="menuSubtitle">Quelques idées pour vous mettre en appétit.</p>
+
+                    <p data-i18n="menuSubtitle">
+                        Quelques idées pour vous mettre en appétit.
+                    </p>
+
                 </div>
+
 
                 <div class="menu-grid">
 
                     <article class="menu-card">
+
                         <div class="menu-card-image">
-                            <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=85"
-                                alt="Sandwich" loading="lazy">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=85"
+                                alt="Sandwich"
+                                loading="lazy"
+                            >
+
                             <span class="menu-number">01</span>
+
                         </div>
+
                         <div class="menu-card-content">
+
                             <div class="menu-card-title">
                                 <h3 data-i18n="dish1">Sandwich Escalope</h3>
                                 <span class="price">5.000 DT</span>
                             </div>
-                            <p data-i18n="dish1Text">Un sandwich généreux pour une pause gourmande.</p>
+
+                            <p data-i18n="dish1Text">
+                                Un sandwich généreux pour une pause gourmande.
+                            </p>
+
                         </div>
+
                     </article>
 
+
                     <article class="menu-card">
+
                         <div class="menu-card-image">
-                            <img src="https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&w=800&q=85"
-                                alt="Pizza" loading="lazy">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&w=800&q=85"
+                                alt="Pizza"
+                                loading="lazy"
+                            >
+
                             <span class="menu-number">02</span>
+
                         </div>
+
                         <div class="menu-card-content">
+
                             <div class="menu-card-title">
                                 <h3 data-i18n="dish2">Pizza au thon</h3>
                                 <span class="price">12.000 DT</span>
                             </div>
-                            <p data-i18n="dish2Text">Une pizza savoureuse à partager ou à déguster seul.</p>
+
+                            <p data-i18n="dish2Text">
+                                Une pizza savoureuse à partager ou à déguster seul.
+                            </p>
+
                         </div>
+
                     </article>
 
+
                     <article class="menu-card">
+
                         <div class="menu-card-image">
-                            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=85"
-                                alt="Pizza and food" loading="lazy">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=85"
+                                alt="Food"
+                                loading="lazy"
+                            >
+
                             <span class="menu-number">03</span>
+
                         </div>
+
                         <div class="menu-card-content">
+
                             <div class="menu-card-title">
                                 <h3 data-i18n="dish3">Makloub Escalope</h3>
                                 <span class="price">6.000 DT</span>
                             </div>
-                            <p data-i18n="dish3Text">Une option gourmande et généreuse.</p>
+
+                            <p data-i18n="dish3Text">
+                                Une option gourmande et généreuse.
+                            </p>
+
                         </div>
+
                     </article>
 
                 </div>
@@ -222,68 +317,131 @@
                 </p>
 
                 <div class="menu-action">
-                    <a href="https://take.app/babalirest" target="_blank"
-                       rel="noopener noreferrer" class="button button-dark">
+
+                    <a href="https://take.app/babalirest"
+                       target="_blank" rel="noopener noreferrer"
+                       class="button button-dark">
+
                         <span data-i18n="orderOnline">Commander en ligne</span>
                         <span>↗</span>
+
                     </a>
+
                 </div>
+
             </div>
+
         </section>
+
 
         <!-- CTA -->
         <section class="cta-section">
-            <div class="cta-background"></div>
-            <div class="container cta-content">
-                <p class="eyebrow" data-i18n="ctaEyebrow">UNE PETITE ENVIE ?</p>
-                <h2 data-i18n="ctaTitle">Votre prochain repas vous attend.</h2>
-                <p data-i18n="ctaText">Découvrez le menu et passez votre commande.</p>
 
-                <a href="https://take.app/babalirest" target="_blank"
-                   rel="noopener noreferrer" class="button button-light">
+            <div class="cta-background"></div>
+
+            <div class="container cta-content">
+
+                <p class="eyebrow" data-i18n="ctaEyebrow">UNE PETITE ENVIE ?</p>
+
+                <h2 data-i18n="ctaTitle">
+                    Votre prochain repas vous attend.
+                </h2>
+
+                <p data-i18n="ctaText">
+                    Découvrez le menu et passez votre commande.
+                </p>
+
+                <a href="https://take.app/babalirest"
+                   target="_blank" rel="noopener noreferrer"
+                   class="button button-light">
+
                     <span data-i18n="ctaButton">Voir les commandes</span>
                     <span>↗</span>
+
                 </a>
+
             </div>
+
         </section>
+
 
         <!-- GALLERY -->
         <section class="gallery-section section" id="gallery">
+
             <div class="container">
 
                 <div class="section-heading">
+
                     <p class="eyebrow" data-i18n="galleryEyebrow">EN IMAGES</p>
+
                     <h2 data-i18n="galleryTitle">Un aperçu gourmand.</h2>
-                    <p data-i18n="gallerySubtitle">Découvrez quelques images d'ambiance et de cuisine.</p>
+
+                    <p data-i18n="gallerySubtitle">
+                        Découvrez quelques images d'ambiance et de cuisine.
+                    </p>
+
                 </div>
 
+
                 <div class="gallery-grid">
-                    <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1000&q=85"
-                        alt="Pizza" loading="lazy">
-                    <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=85"
-                        alt="Burger" loading="lazy">
-                    <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=800&q=85"
-                        alt="Fresh food" loading="lazy">
-                    <img src="https://images.unsplash.com/photo-1548369937-47519962c11a?auto=format&fit=crop&w=800&q=85"
-                        alt="Pizza slices" loading="lazy">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1000&q=85"
+                        alt="Pizza"
+                        loading="lazy"
+                    >
+
+                    <img
+                        src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=85"
+                        alt="Burger"
+                        loading="lazy"
+                    >
+
+                    <img
+                        src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=800&q=85"
+                        alt="Fresh food"
+                        loading="lazy"
+                    >
+
+                    <img
+                        src="https://images.unsplash.com/photo-1548369937-47519962c11a?auto=format&fit=crop&w=800&q=85"
+                        alt="Pizza slices"
+                        loading="lazy"
+                    >
+
                 </div>
 
                 <p class="gallery-disclaimer" data-i18n="galleryDisclaimer">
-                    Images illustratives — elles ne représentent pas nécessairement les plats ou les locaux du restaurant.
+                    Images illustratives — elles ne représentent pas nécessairement
+                    les plats ou les locaux du restaurant.
                 </p>
+
             </div>
+
         </section>
+
 
         <!-- CONTACT -->
         <section class="contact-section section" id="contact">
+
             <div class="container contact-grid">
 
+
+                <!-- CONTACT INFORMATION -->
                 <div class="contact-content">
-                    <p class="eyebrow" data-i18n="contactEyebrow">VENEZ NOUS VOIR</p>
-                    <h2 data-i18n="contactTitle">On vous attend chez BABA ALI.</h2>
+
+                    <p class="eyebrow" data-i18n="contactEyebrow">
+                        VENEZ NOUS VOIR
+                    </p>
+
+                    <h2 data-i18n="contactTitle">
+                        On vous attend chez BABA ALI.
+                    </h2>
+
                     <p data-i18n="contactText">
                         Retrouvez-nous à Sousse ou passez votre commande en ligne.
                     </p>
+
 
                     <div class="contact-details">
 
@@ -309,37 +467,50 @@
                                 <h3 data-i18n="orderLabel">Commande en ligne</h3>
                                 <a href="https://take.app/babalirest"
                                    target="_blank" rel="noopener noreferrer"
-                                   data-i18n="orderLink">Accéder à la commande</a>
+                                   data-i18n="orderLink">
+                                    Accéder à la commande
+                                </a>
                             </div>
                         </div>
 
                     </div>
 
+
                     <a class="button button-dark"
                        href="https://www.google.com/maps/search/?api=1&query=RJGQ%2B78G%2C%20Sousse%2C%20Tunisia"
                        target="_blank" rel="noopener noreferrer">
+
                         <span data-i18n="directions">Obtenir l'itinéraire</span>
                         <span>↗</span>
+
                     </a>
+
                 </div>
 
-                <!-- FORMSPREE CONTACT FORM -->
+
+                <!-- CONTACT FORM -->
                 <div class="contact-form-wrapper">
 
                     <div class="form-heading">
+
                         <p class="eyebrow" data-i18n="formEyebrow">CONTACT</p>
-                        <h3 data-i18n="formTitle">Envoyez-nous un message.</h3>
+
+                        <h3 data-i18n="formTitle">
+                            Envoyez-nous un message.
+                        </h3>
+
                         <p data-i18n="formDescription">
                             Une question ou une demande ? Écrivez-nous.
                         </p>
+
                     </div>
 
-                    <div class="form-success" data-fs-success role="status" aria-live="polite"></div>
-                    <div class="form-error" data-fs-error role="alert" aria-live="assertive"></div>
 
-                    <form id="babaAliContactForm"
-                          action="https://formspree.io/f/mkjraabj"
-                          method="POST">
+                    <form
+                        id="babaAliContactForm"
+                        action="https://formspree.io/f/mkjraabj"
+                        method="POST"
+                    >
 
                         <input type="hidden" name="_subject"
                                value="New message from BABA ALI website">
@@ -347,64 +518,134 @@
                         <input type="hidden" name="website"
                                value="BABA ALI">
 
+
+                        <!-- SPAM PROTECTION -->
                         <div class="honeypot" aria-hidden="true">
                             <label for="contactWebsite">Leave this empty</label>
-                            <input type="text" id="contactWebsite"
-                                   name="_gotcha" tabindex="-1"
-                                   autocomplete="off">
+                            <input
+                                type="text"
+                                id="contactWebsite"
+                                name="_gotcha"
+                                tabindex="-1"
+                                autocomplete="off"
+                            >
                         </div>
 
+
+                        <!-- NAME -->
                         <div class="form-group">
-                            <label for="visitorName" data-i18n="formName">Votre nom *</label>
-                            <input type="text" id="visitorName" name="name"
-                                   placeholder="Votre nom" data-fs-field required>
-                            <span data-fs-error="name"></span>
+
+                            <label for="visitorName" data-i18n="formName">
+                                Votre nom *
+                            </label>
+
+                            <input
+                                type="text"
+                                id="visitorName"
+                                name="name"
+                                placeholder="Votre nom"
+                                required
+                                minlength="2"
+                                maxlength="100"
+                            >
+
                         </div>
 
+
+                        <!-- EMAIL -->
                         <div class="form-group">
-                            <label for="visitorEmail" data-i18n="formEmail">Adresse e-mail *</label>
-                            <input type="email" id="visitorEmail" name="email"
-                                   placeholder="vous@exemple.com" data-fs-field required>
-                            <span data-fs-error="email"></span>
+
+                            <label for="visitorEmail" data-i18n="formEmail">
+                                Adresse e-mail *
+                            </label>
+
+                            <input
+                                type="email"
+                                id="visitorEmail"
+                                name="email"
+                                placeholder="vous@exemple.com"
+                                required
+                            >
+
                         </div>
 
+
+                        <!-- PHONE -->
                         <div class="form-group">
-                            <label for="visitorPhone" data-i18n="formPhone">Numéro de téléphone</label>
-                            <input type="tel" id="visitorPhone" name="phone"
-                                   placeholder="+216 XX XXX XXX" data-fs-field>
-                            <span data-fs-error="phone"></span>
+
+                            <label for="visitorPhone" data-i18n="formPhone">
+                                Numéro de téléphone
+                            </label>
+
+                            <input
+                                type="tel"
+                                id="visitorPhone"
+                                name="phone"
+                                placeholder="+216 XX XXX XXX"
+                            >
+
                         </div>
 
+
+                        <!-- MESSAGE -->
                         <div class="form-group">
-                            <label for="visitorMessage" data-i18n="formMessage">Votre message *</label>
-                            <textarea id="visitorMessage" name="message"
-                                      rows="5" placeholder="Écrivez votre message..."
-                                      data-fs-field required></textarea>
-                            <span data-fs-error="message"></span>
+
+                            <label for="visitorMessage" data-i18n="formMessage">
+                                Votre message *
+                            </label>
+
+                            <textarea
+                                id="visitorMessage"
+                                name="message"
+                                rows="5"
+                                placeholder="Écrivez votre message..."
+                                required
+                                minlength="5"
+                                maxlength="5000"
+                            ></textarea>
+
                         </div>
 
-                        <button type="submit" class="button button-dark form-submit"
-                                data-fs-submit-btn>
-                            <span data-i18n="formSubmit">Envoyer le message</span>
+
+                        <!-- SUBMIT -->
+                        <button type="submit"
+                                class="button button-dark form-submit">
+
+                            <span data-i18n="formSubmit">
+                                Envoyer le message
+                            </span>
+
                             <span>↗</span>
+
                         </button>
 
                     </form>
+
                 </div>
 
             </div>
+
         </section>
 
     </main>
 
+
     <!-- FOOTER -->
     <footer class="footer">
+
         <div class="container">
 
             <div class="footer-main">
+
                 <a href="#home" class="brand footer-brand">
+
                     <span class="brand-mark">BA</span>
-                    <span class="brand-name">BABA ALI<small>RESTAURANT</small></span>
+
+                    <span class="brand-name">
+                        BABA ALI
+                        <small>RESTAURANT</small>
+                    </span>
+
                 </a>
 
                 <p data-i18n="footerText">
@@ -414,32 +655,34 @@
                 <a href="#home" class="back-top" data-i18n="backTop">
                     Retour en haut ↑
                 </a>
+
             </div>
+
 
             <div class="footer-bottom">
-                <p>© <span id="currentYear"></span> BABA ALI.</p>
-                <p class="footer-credit">
-                    <span data-i18n="createdBy">Concept de démonstration créé par</span>
-                    <a href="https://maiserrim.github.io/nova-web/"
-                       target="_blank" rel="noopener noreferrer">ERRIX</a>
+
+                <p>
+                    © <span id="currentYear"></span> BABA ALI.
                 </p>
+
+                <p class="footer-credit">
+
+                    <span data-i18n="createdBy">
+                        Concept de démonstration créé par
+                    </span>
+
+                    <a href="https://maiserrim.github.io/nova-web/"
+                       target="_blank" rel="noopener noreferrer">
+                        ERRIX
+                    </a>
+
+                </p>
+
             </div>
+
         </div>
+
     </footer>
-
-    <!-- FORMSPREE AJAX INITIALIZATION -->
-    <script>
-        window.formspree = window.formspree || function () {
-            (formspree.q = formspree.q || []).push(arguments);
-        };
-
-        formspree('initForm', {
-            formElement: '#babaAliContactForm',
-            formId: 'mkjraabj'
-        });
-    </script>
-
-    <script src="https://unpkg.com/@formspree/ajax@1" defer></script>
 
 </body>
 </html>
