@@ -4,7 +4,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <meta name="description" content="ERRIX creates modern, responsive websites for businesses, brands and individuals.">
     <meta name="theme-color" content="#0b1020">
 
@@ -12,7 +11,6 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
@@ -24,7 +22,8 @@
     <!-- NAVIGATION -->
     <header class="site-header">
         <nav class="navbar container">
-            <a href="#home" class="logo" aria-label="ERRIX home">
+
+            <a href="./index.html" class="logo" aria-label="ERRIX home">
                 ERRIX<span>.</span>
             </a>
 
@@ -39,12 +38,13 @@
             </button>
 
             <div class="nav-links" id="navLinks">
-                <a href="#home" class="nav-link active">Home</a>
-                <a href="#services" class="nav-link">Services</a>
-                <a href="#projects" class="nav-link">Projects</a>
-                <a href="#about" class="nav-link">About</a>
-                <a href="#contact" class="nav-cta">Let's Talk <span>↗</span></a>
+                <a href="./index.html#home" class="nav-link active">Home</a>
+                <a href="./index.html#services" class="nav-link">Services</a>
+                <a href="./projects.html" class="nav-link">Some of Our Work</a>
+                <a href="./index.html#about" class="nav-link">About</a>
+                <a href="./index.html#contact" class="nav-cta">Let's Talk <span>↗</span></a>
             </div>
+
         </nav>
     </header>
 
@@ -74,7 +74,7 @@
                 </p>
 
                 <div class="hero-buttons">
-                    <a href="#projects" class="primary-button">
+                    <a href="./projects.html" class="primary-button">
                         Explore our work <span>↗</span>
                     </a>
 
@@ -101,6 +101,7 @@
                 <div class="section-heading">
                     <p class="eyebrow">WHAT WE DO</p>
                     <h2>Digital solutions<br>for <span>real growth.</span></h2>
+
                     <p>
                         From the first idea to the final launch,
                         we help bring your online presence to life.
@@ -143,85 +144,6 @@
                     </article>
 
                 </div>
-            </div>
-        </section>
-
-        <!-- PROJECTS -->
-        <section class="section projects-section" id="projects">
-            <div class="container">
-
-                <div class="projects-heading">
-                    <div class="section-heading">
-                        <p class="eyebrow">SELECTED WORK</p>
-                        <h2>Ideas turned into<br><span>experiences.</span></h2>
-                        <p>
-                            A look at what we're building.
-                            Every project starts with an idea.
-                        </p>
-                    </div>
-                    <span class="project-count">01 / PORTFOLIO</span>
-                </div>
-
-                <article class="project-card">
-
-                    <a class="project-image"
-                       href="./projects/baba-ali/"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       aria-label="View BABA ALI website demo">
-
-                        <div class="project-image-overlay"></div>
-
-                        <div class="project-preview">
-                            <span class="preview-label">WEBSITE CONCEPT</span>
-                            <span class="preview-name">BABA ALI</span>
-                            <span class="preview-subtitle">
-                                RESTAURANT · SOUSSE
-                            </span>
-                            <span class="preview-open">↗</span>
-                        </div>
-
-                    </a>
-
-                    <div class="project-info">
-                        <div>
-                            <p class="project-category">
-                                WEB DESIGN · DEVELOPMENT
-                            </p>
-
-                            <h3>Restaurant BABA ALI</h3>
-
-                            <p class="project-description">
-                                A multilingual restaurant website concept
-                                designed to present the restaurant,
-                                its menu and its atmosphere.
-                            </p>
-
-                            <p class="project-disclaimer">
-                                Independent concept. Not an official
-                                restaurant website or endorsement.
-                            </p>
-                        </div>
-
-                        <a href="./projects/baba-ali/"
-                           class="project-link"
-                           target="_blank"
-                           rel="noopener noreferrer">
-                            View live demo <span>↗</span>
-                        </a>
-                    </div>
-
-                </article>
-
-                <div class="portfolio-note">
-                    <span class="portfolio-note-icon">✦</span>
-                    <p>
-                        More projects are on the way.
-                        Have an idea? Let's build it together.
-                    </p>
-                    <a href="#contact">Start a project ↗</a>
-                </div>
-
             </div>
         </section>
 
@@ -312,7 +234,6 @@
                            name="_subject"
                            value="New project inquiry — ERRIX">
 
-                    <!-- Spam honeypot -->
                     <div class="honeypot" aria-hidden="true">
                         <label for="website">Leave this field empty</label>
                         <input type="text"
@@ -372,29 +293,15 @@
                             <option value="" disabled selected>
                                 Select a service
                             </option>
-
-                            <option value="Website Design">
-                                Website Design
-                            </option>
-
-                            <option value="Web Development">
-                                Web Development
-                            </option>
-
-                            <option value="Website Redesign">
-                                Website Redesign
-                            </option>
-
-                            <option value="Other">
-                                Other
-                            </option>
+                            <option value="Website Design">Website Design</option>
+                            <option value="Web Development">Web Development</option>
+                            <option value="Website Redesign">Website Redesign</option>
+                            <option value="Other">Other</option>
                         </select>
                     </div>
 
                     <div class="form-group">
-                        <label for="message">
-                            Tell us about your project *
-                        </label>
+                        <label for="message">Tell us about your project *</label>
 
                         <textarea id="message"
                                   name="message"
@@ -423,8 +330,8 @@
 
                 <p class="contact-email">
                     Prefer email?
-                    <a href="mailto:madebynovaweb@gmail.com">
-                        madebynovaweb@gmail.com
+                    <a href="mailto:errix.contact@gmail.com">
+                        errix.contact@gmail.com
                     </a>
                 </p>
 
@@ -438,15 +345,13 @@
         <div class="container">
 
             <div class="footer-top">
-                <a href="#home" class="logo footer-logo">
+                <a href="./index.html#home" class="logo footer-logo">
                     ERRIX<span>.</span>
                 </a>
 
-                <p>
-                    Your vision. Our digital craft.
-                </p>
+                <p>Your vision. Our digital craft.</p>
 
-                <a href="#home" class="back-to-top">
+                <a href="./index.html#home" class="back-to-top">
                     Back to top ↑
                 </a>
             </div>
@@ -457,7 +362,7 @@
                     All rights reserved.
                 </p>
 
-                <a href="mailto:madebynovaweb@gmail.com">
+                <a href="mailto:errix.contact@gmail.com">
                     Get in touch ↗
                 </a>
             </div>
