@@ -1,7 +1,18 @@
 
+/* =====================================
+   BABA ALI — WEBSITE JAVASCRIPT
+   NOVA Web
+===================================== */
+
+
+/* =====================================
+   TRANSLATIONS
+===================================== */
+
 const translations = {
 
     fr: {
+
         demo: "Concept de démonstration créé par NOVA Web",
         logoSub: "RESTAURANT · SOUSSE",
 
@@ -34,12 +45,14 @@ const translations = {
         menuLabel: "À DÉCOUVRIR",
         menuTitle: "Quelques favoris",
         menuIntro: "Découvrez quelques plats proposés sur notre page de commande.",
+
         dish1: "Sandwich Escalope",
         dish1Text: "Un sandwich généreux.",
         dish2: "Pizza au thon",
         dish2Text: "Une pizza à partager.",
         dish3: "Makloub Escalope",
         dish3Text: "Un classique gourmand.",
+
         menuDisclaimer: "Prix et disponibilité à confirmer auprès du restaurant.",
         fullMenu: "Voir la page de commande",
 
@@ -54,6 +67,7 @@ const translations = {
         contactLabel: "RESTONS EN CONTACT",
         contactTitle: "Venez nous rendre visite.",
         contactText: "Retrouvez Baba Ali à Sousse et contactez-nous pour toute information.",
+
         addressLabel: "Adresse",
         phoneLabel: "Téléphone",
         callButton: "Appeler",
@@ -61,10 +75,12 @@ const translations = {
 
         footerText: "Une cuisine généreuse au cœur de Sousse.",
         rights: "Tous droits réservés"
+
     },
 
 
     en: {
+
         demo: "Demo concept created by NOVA Web",
         logoSub: "RESTAURANT · SOUSSE",
 
@@ -97,12 +113,14 @@ const translations = {
         menuLabel: "DISCOVER",
         menuTitle: "Some favourites",
         menuIntro: "Discover some of the dishes listed on our ordering page.",
+
         dish1: "Escalope Sandwich",
         dish1Text: "A generous sandwich.",
         dish2: "Tuna Pizza",
         dish2Text: "A pizza to share.",
         dish3: "Escalope Makloub",
         dish3Text: "A delicious classic.",
+
         menuDisclaimer: "Prices and availability should be confirmed with the restaurant.",
         fullMenu: "Visit ordering page",
 
@@ -117,6 +135,7 @@ const translations = {
         contactLabel: "GET IN TOUCH",
         contactTitle: "Come and visit us.",
         contactText: "Find Baba Ali in Sousse and contact us for more information.",
+
         addressLabel: "Address",
         phoneLabel: "Phone",
         callButton: "Call us",
@@ -124,10 +143,12 @@ const translations = {
 
         footerText: "Generous food in the heart of Sousse.",
         rights: "All rights reserved"
+
     },
 
 
     ar: {
+
         demo: "موقع تجريبي من تصميم NOVA Web",
         logoSub: "مطعم · سوسة",
 
@@ -160,12 +181,14 @@ const translations = {
         menuLabel: "اكتشفوا",
         menuTitle: "من بعض اختياراتنا",
         menuIntro: "اكتشفوا بعض الأكلات الموجودة في صفحة الطلبات.",
+
         dish1: "ساندويتش إسكالوب",
         dish1Text: "ساندويتش بنين ومليان.",
         dish2: "بيتزا بالتن",
         dish2Text: "بيتزا تتقاسمها مع أحبابك.",
         dish3: "مقلوب إسكالوب",
         dish3Text: "اختيار كلاسيكي بنين.",
+
         menuDisclaimer: "يرجى التأكد من الأسعار والتوفر مباشرة مع المطعم.",
         fullMenu: "شوفوا صفحة الطلبات",
 
@@ -180,6 +203,7 @@ const translations = {
         contactLabel: "خليكم على تواصل",
         contactTitle: "زورونا، مرحبا بيكم.",
         contactText: "تلقاو مطعم بابا علي في سوسة. اتصلوا بينا لأي استفسار.",
+
         addressLabel: "العنوان",
         phoneLabel: "الهاتف",
         callButton: "اتصل بينا",
@@ -187,50 +211,73 @@ const translations = {
 
         footerText: "ماكلة بنينة في قلب سوسة.",
         rights: "جميع الحقوق محفوظة"
+
     }
 
 };
 
 
-// CHANGE LANGUAGE
+/* =====================================
+   CHANGE LANGUAGE
+===================================== */
 
 function changeLanguage(language) {
 
     const selectedLanguage = translations[language];
 
-    if (!selectedLanguage) return;
+    if (!selectedLanguage) {
+        return;
+    }
+
+    // Update translated text.
 
     document.querySelectorAll("[data-i18n]").forEach(element => {
 
         const key = element.dataset.i18n;
 
-        if (selectedLanguage[key]) {
+        if (Object.prototype.hasOwnProperty.call(selectedLanguage, key)) {
             element.textContent = selectedLanguage[key];
         }
 
     });
+
+
+    // Update document language and direction.
 
     document.documentElement.lang = language;
 
     document.documentElement.dir =
         language === "ar" ? "rtl" : "ltr";
 
+
+    // Update active language button.
+
     document.querySelectorAll(".lang-btn").forEach(button => {
 
-        button.classList.toggle(
-            "active",
-            button.dataset.lang === language
-        );
+        const isActive = button.dataset.lang === language;
+
+        button.classList.toggle("active", isActive);
+        button.setAttribute("aria-pressed", String(isActive));
 
     });
 
-    localStorage.setItem("babaAliLanguage", language);
+
+    // Save selected language safely.
+
+    try {
+        localStorage.setItem("babaAliLanguage", language);
+    } catch (error) {
+        // The site still works if browser storage is unavailable.
+    }
 
     closeMenu();
+
 }
 
 
-// LANGUAGE BUTTONS
+/* =====================================
+   LANGUAGE BUTTONS
+===================================== */
 
 document.querySelectorAll(".lang-btn").forEach(button => {
 
@@ -243,43 +290,102 @@ document.querySelectorAll(".lang-btn").forEach(button => {
 });
 
 
-// MOBILE NAVIGATION
+/* =====================================
+   MOBILE NAVIGATION
+===================================== */
 
 const menuToggle = document.getElementById("menuToggle");
 const navMenu = document.getElementById("navMenu");
 
+
 function closeMenu() {
 
+    if (!menuToggle || !navMenu) {
+        return;
+    }
+
     navMenu.classList.remove("open");
+    menuToggle.classList.remove("active");
 
     menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Open navigation menu");
 
 }
 
-menuToggle.addEventListener("click", () => {
 
-    const isOpen = navMenu.classList.toggle("open");
+if (menuToggle && navMenu) {
 
-    menuToggle.setAttribute(
-        "aria-expanded",
-        String(isOpen)
-    );
+    menuToggle.addEventListener("click", () => {
 
-});
+        const isOpen = navMenu.classList.toggle("open");
+
+        menuToggle.classList.toggle("active", isOpen);
+
+        menuToggle.setAttribute(
+            "aria-expanded",
+            String(isOpen)
+        );
+
+        menuToggle.setAttribute(
+            "aria-label",
+            isOpen ? "Close navigation menu" : "Open navigation menu"
+        );
+
+    });
 
 
-// CLOSE MENU AFTER CLICKING A LINK
+    // Close after selecting a navigation link.
 
-document.querySelectorAll(".nav-link").forEach(link => {
+    document.querySelectorAll(".nav-link").forEach(link => {
 
-    link.addEventListener("click", closeMenu);
+        link.addEventListener("click", closeMenu);
 
-});
+    });
 
 
-// LOAD SAVED LANGUAGE
+    // Close when clicking outside the menu.
 
-const savedLanguage =
-    localStorage.getItem("babaAliLanguage") || "fr";
+    document.addEventListener("click", event => {
+
+        const clickedMenu = navMenu.contains(event.target);
+        const clickedButton = menuToggle.contains(event.target);
+
+        if (!clickedMenu && !clickedButton) {
+            closeMenu();
+        }
+
+    });
+
+}
+
+
+/* =====================================
+   CURRENT YEAR
+===================================== */
+
+const currentYear = document.getElementById("currentYear");
+
+if (currentYear) {
+    currentYear.textContent = new Date().getFullYear();
+}
+
+
+/* =====================================
+   LOAD SAVED LANGUAGE
+===================================== */
+
+let savedLanguage = "fr";
+
+try {
+
+    const storedLanguage = localStorage.getItem("babaAliLanguage");
+
+    if (storedLanguage && translations[storedLanguage]) {
+        savedLanguage = storedLanguage;
+    }
+
+} catch (error) {
+    // French remains the default language.
+}
 
 changeLanguage(savedLanguage);
