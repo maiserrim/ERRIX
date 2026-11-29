@@ -1,7 +1,7 @@
 
-/* ==============================
+/* =========================================
    NOVA WEB — GLOBAL STYLES
-============================== */
+========================================= */
 
 :root {
     --navy: #0b1020;
@@ -13,6 +13,7 @@
     --text: #172033;
     --muted: #747d91;
     --border: #e6e9f0;
+
     --font-heading: "Space Grotesk", sans-serif;
     --font-body: "DM Sans", sans-serif;
 }
@@ -71,7 +72,12 @@ a {
 }
 
 .gradient-text {
-    background: linear-gradient(100deg, #ffffff 10%, #8ba3ff 55%, #4169ff 100%);
+    background: linear-gradient(
+        100deg,
+        #ffffff 10%,
+        #8ba3ff 55%,
+        #4169ff 100%
+    );
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -105,9 +111,9 @@ a {
 }
 
 
-/* ==============================
+/* =========================================
    NAVIGATION
-============================== */
+========================================= */
 
 .site-header {
     height: 82px;
@@ -141,7 +147,7 @@ a {
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 35px;
+    gap: 30px;
 }
 
 .nav-link {
@@ -192,9 +198,9 @@ a {
 }
 
 
-/* ==============================
+/* =========================================
    HERO
-============================== */
+========================================= */
 
 .hero {
     min-height: 690px;
@@ -202,9 +208,15 @@ a {
     overflow: hidden;
     display: flex;
     align-items: center;
+
     background:
-        radial-gradient(ellipse at 75% 40%, rgba(65, 105, 255, 0.12), transparent 38%),
+        radial-gradient(
+            ellipse at 75% 40%,
+            rgba(65, 105, 255, 0.12),
+            transparent 38%
+        ),
         var(--navy);
+
     color: var(--white);
 }
 
@@ -339,9 +351,9 @@ a {
 }
 
 
-/* ==============================
+/* =========================================
    SERVICES
-============================== */
+========================================= */
 
 .services-section {
     background: var(--off-white);
@@ -427,193 +439,9 @@ a {
 }
 
 
-/* ==============================
-   PROJECTS
-============================== */
-
-.projects-section {
-    background: var(--white);
-}
-
-.projects-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-}
-
-.project-count {
-    color: #939bad;
-    font-size: 11px;
-    letter-spacing: 1.5px;
-    font-weight: 700;
-    padding-bottom: 60px;
-}
-
-.project-card {
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    overflow: hidden;
-    background: white;
-}
-
-.project-image {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 390px;
-    overflow: hidden;
-    background:
-        radial-gradient(circle at 50% 45%, rgba(65, 105, 255, 0.28), transparent 35%),
-        linear-gradient(135deg, #101a36, #080d1a);
-}
-
-.project-image::before,
-.project-image::after {
-    content: "";
-    position: absolute;
-    border: 1px solid rgba(135, 160, 255, 0.15);
-    border-radius: 50%;
-    width: 450px;
-    height: 450px;
-}
-
-.project-image::after {
-    width: 620px;
-    height: 620px;
-}
-
-.project-image-overlay {
-    position: absolute;
-    inset: 0;
-    background-image:
-        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
-    background-size: 35px 35px;
-}
-
-.project-preview {
-    position: relative;
-    z-index: 1;
-    text-align: center;
-    color: white;
-    transition: 0.3s;
-}
-
-.project-image:hover .project-preview {
-    transform: scale(1.05);
-}
-
-.preview-label {
-    display: block;
-    color: #9caeff;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 3px;
-    margin-bottom: 16px;
-}
-
-.preview-name {
-    display: block;
-    font-family: var(--font-heading);
-    font-size: clamp(48px, 8vw, 78px);
-    font-weight: 700;
-    letter-spacing: -4px;
-}
-
-.preview-subtitle {
-    display: block;
-    margin-top: 7px;
-    color: #aab6d1;
-    font-size: 11px;
-    letter-spacing: 3px;
-}
-
-.preview-open {
-    display: inline-grid;
-    place-items: center;
-    margin-top: 27px;
-    width: 42px;
-    height: 42px;
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    border-radius: 50%;
-}
-
-.project-info {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 25px;
-    padding: 30px;
-}
-
-.project-category {
-    color: var(--blue);
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-    margin-bottom: 9px;
-}
-
-.project-info h3 {
-    font-family: var(--font-heading);
-    font-size: 25px;
-    margin-bottom: 8px;
-}
-
-.project-description {
-    max-width: 600px;
-    color: var(--muted);
-    font-size: 13px;
-}
-
-.project-disclaimer {
-    color: #8a91a0;
-    font-size: 11px;
-    margin-top: 9px;
-}
-
-.project-link {
-    flex-shrink: 0;
-    color: var(--blue);
-    font-size: 13px;
-    font-weight: 700;
-}
-
-.project-link span {
-    margin-left: 8px;
-}
-
-.portfolio-note {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    padding: 24px 0;
-    margin-top: 15px;
-    border-bottom: 1px solid var(--border);
-}
-
-.portfolio-note-icon {
-    color: var(--blue);
-    font-size: 22px;
-}
-
-.portfolio-note p {
-    flex: 1;
-    color: var(--muted);
-    font-size: 13px;
-}
-
-.portfolio-note a {
-    color: var(--text);
-    font-size: 13px;
-    font-weight: 700;
-}
-
-
-/* ==============================
+/* =========================================
    ABOUT
-============================== */
+========================================= */
 
 .about-section {
     background: var(--off-white);
@@ -632,7 +460,11 @@ a {
     place-items: center;
     min-height: 420px;
     background:
-        radial-gradient(circle, rgba(65, 105, 255, 0.10), transparent 65%);
+        radial-gradient(
+            circle,
+            rgba(65, 105, 255, 0.10),
+            transparent 65%
+        );
     overflow: hidden;
 }
 
@@ -739,9 +571,9 @@ a {
 }
 
 
-/* ==============================
+/* =========================================
    CONTACT
-============================== */
+========================================= */
 
 .contact-section {
     background: var(--white);
@@ -891,9 +723,110 @@ a {
 }
 
 
-/* ==============================
+/* =========================================
+   SOME OF OUR WORK PAGE
+========================================= */
+
+.projects-page {
+    background: var(--navy);
+    color: white;
+    min-height: 100vh;
+}
+
+.work-page {
+    min-height: calc(100vh - 170px);
+    padding: 65px 0 110px;
+
+    background:
+        radial-gradient(
+            ellipse at 80% 20%,
+            rgba(65, 105, 255, 0.12),
+            transparent 40%
+        ),
+        var(--navy);
+}
+
+.back-link {
+    display: inline-block;
+    color: #aeb8cc;
+    font-size: 13px;
+    margin-bottom: 85px;
+    transition: 0.25s;
+}
+
+.back-link:hover {
+    color: white;
+    transform: translateX(-4px);
+}
+
+.work-heading {
+    margin-bottom: 75px;
+}
+
+.work-heading h1 {
+    font-family: var(--font-heading);
+    font-size: clamp(48px, 8vw, 82px);
+    line-height: 1.05;
+    letter-spacing: -4px;
+}
+
+.work-heading h1 span {
+    color: #7792ff;
+}
+
+.work-list {
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.work-item {
+    display: grid;
+    grid-template-columns: 80px 1fr 50px;
+    align-items: center;
+    gap: 20px;
+    padding: 32px 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    transition: 0.3s;
+}
+
+.work-item:hover {
+    background: rgba(255, 255, 255, 0.045);
+    padding-left: 28px;
+}
+
+.work-number {
+    color: #78839b;
+    font-size: 13px;
+}
+
+.work-name {
+    font-family: var(--font-heading);
+    font-size: clamp(22px, 4vw, 34px);
+    font-weight: 600;
+    letter-spacing: -1px;
+}
+
+.work-arrow {
+    justify-self: end;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 50%;
+    color: white;
+    transition: 0.3s;
+}
+
+.work-item:hover .work-arrow {
+    background: var(--blue);
+    border-color: var(--blue);
+    transform: rotate(45deg);
+}
+
+
+/* =========================================
    FOOTER
-============================== */
+========================================= */
 
 .footer {
     padding: 35px 0 22px;
@@ -934,9 +867,9 @@ a {
 }
 
 
-/* ==============================
+/* =========================================
    RESPONSIVE DESIGN
-============================== */
+========================================= */
 
 @media (max-width: 900px) {
 
@@ -960,16 +893,7 @@ a {
         min-height: 350px;
     }
 
-    .project-info {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .project-count {
-        display: none;
-    }
 }
-
 
 @media (max-width: 700px) {
 
@@ -1045,27 +969,6 @@ a {
         grid-column: auto;
     }
 
-    .project-image {
-        min-height: 300px;
-    }
-
-    .project-info {
-        padding: 24px;
-    }
-
-    .portfolio-note {
-        align-items: flex-start;
-        flex-wrap: wrap;
-    }
-
-    .portfolio-note p {
-        flex-basis: calc(100% - 40px);
-    }
-
-    .portfolio-note a {
-        margin-left: 37px;
-    }
-
     .about-grid {
         grid-template-columns: 1fr;
         gap: 25px;
@@ -1091,8 +994,26 @@ a {
         align-items: flex-start;
         flex-direction: column;
     }
-}
 
+    .work-page {
+        padding-top: 45px;
+    }
+
+    .back-link {
+        margin-bottom: 65px;
+    }
+
+    .work-heading {
+        margin-bottom: 55px;
+    }
+
+    .work-item {
+        grid-template-columns: 35px 1fr 40px;
+        gap: 12px;
+        padding: 25px 5px;
+    }
+
+}
 
 @media (max-width: 420px) {
 
@@ -1134,5 +1055,38 @@ a {
 
     .footer-bottom {
         flex-direction: column;
+    }
+
+    .work-heading h1 {
+        letter-spacing: -2px;
+    }
+
+}
+
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--blue-light);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
     }
 }
