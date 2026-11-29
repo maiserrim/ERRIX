@@ -1,202 +1,293 @@
 
-/* ==============================
-   ERRIX — JAVASCRIPT
-============================== */
+document.addEventListener("DOMContentLoaded", () => {
+
+    // =====================================
+    // MOBILE NAVIGATION
+    // =====================================
+
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    if (menuToggle && navLinks) {
+
+        menuToggle.addEventListener("click", () => {
+
+            const isOpen = navLinks.classList.toggle("active");
+
+            menuToggle.classList.toggle("active", isOpen);
+
+            menuToggle.setAttribute("aria-expanded", isOpen);
+
+            menuToggle.setAttribute(
+                "aria-label",
+                isOpen ? "Close navigation menu" : "Open navigation menu"
+            );
+
+        });
 
 
-/* MOBILE NAVIGATION */
+        // Close menu after clicking a link
 
-const menuToggle = document.getElementById("menuToggle");
-const navLinks = document.getElementById("navLinks");
+        navLinks.querySelectorAll("a").forEach(link => {
 
-const navigationLinks = document.querySelectorAll(
-    ".nav-link, .nav-cta"
-);
+            link.addEventListener("click", () => {
 
-function closeMobileMenu() {
-    if (!menuToggle || !navLinks) return;
+                navLinks.classList.remove("active");
 
-    navLinks.classList.remove("open");
+                menuToggle.classList.remove("active");
 
-    menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.setAttribute(
-        "aria-label",
-        "Open navigation menu"
-    );
-}
+                menuToggle.setAttribute("aria-expanded", "false");
 
-if (menuToggle && navLinks) {
-
-    menuToggle.addEventListener("click", () => {
-
-        const isOpen = navLinks.classList.toggle("open");
-
-        menuToggle.setAttribute("aria-expanded", String(isOpen));
-
-        menuToggle.setAttribute(
-            "aria-label",
-            isOpen
-                ? "Close navigation menu"
-                : "Open navigation menu"
-        );
-
-    });
-
-    navigationLinks.forEach(link => {
-        link.addEventListener("click", closeMobileMenu);
-    });
-
-    document.addEventListener("click", event => {
-
-        const clickedInsideMenu = navLinks.contains(event.target);
-        const clickedToggle = menuToggle.contains(event.target);
-
-        if (!clickedInsideMenu && !clickedToggle) {
-            closeMobileMenu();
-        }
-
-    });
-
-}
-
-
-/* CURRENT YEAR */
-
-const currentYear = document.getElementById("currentYear");
-
-if (currentYear) {
-    currentYear.textContent = new Date().getFullYear();
-}
-
-
-/* ACTIVE HOMEPAGE NAVIGATION */
-
-const sections = document.querySelectorAll("main section[id]");
-
-if ("IntersectionObserver" in window && sections.length > 0) {
-
-    const sectionObserver = new IntersectionObserver(entries => {
-
-        entries.forEach(entry => {
-
-            if (!entry.isIntersecting) return;
-
-            const currentId = entry.target.id;
-
-            navigationLinks.forEach(link => {
-
-                const linkTarget = link.getAttribute("href");
-
-                if (linkTarget === `#${currentId}`) {
-                    link.classList.add("active");
-                } else if (
-                    linkTarget &&
-                    linkTarget.startsWith("#")
-                ) {
-                    link.classList.remove("active");
-                }
+                menuToggle.setAttribute(
+                    "aria-label",
+                    "Open navigation menu"
+                );
 
             });
 
         });
 
-    }, {
-        rootMargin: "-35% 0px -55% 0px"
-    });
 
-    sections.forEach(section => {
-        sectionObserver.observe(section);
-    });
+        // Close menu when clicking outside
 
-}
+        document.addEventListener("click", event => {
+
+            if (
+                !navLinks.contains(event.target) &&
+                !menuToggle.contains(event.target)
+            ) {
+
+                navLinks.classList.remove("active");
+
+                menuToggle.classList.remove("active");
+
+                menuToggle.setAttribute("aria-expanded", "false");
+
+                menuToggle.setAttribute(
+                    "aria-label",
+                    "Open navigation menu"
+                );
+
+            }
+
+        });
+
+    }
 
 
-/* ==============================
-   FORMSPREE CONTACT FORM
-============================== */
 
-const contactForm = document.getElementById("contactForm");
+    // =====================================
+    // AUTOMATIC FOOTER YEAR
+    // =====================================
 
-if (contactForm) {
+    const currentYear = document.getElementById("currentYear");
 
-    const submitButton = document.getElementById("submitButton");
-    const formStatus = document.getElementById("formStatus");
+    if (currentYear) {
 
-    const originalButtonText = "Send project inquiry ↗";
+        currentYear.textContent = new Date().getFullYear();
 
-    contactForm.addEventListener("submit", async event => {
+    }
 
-        event.preventDefault();
 
-        if (!submitButton || !formStatus) return;
 
-        formStatus.textContent = "";
-        formStatus.className = "form-status";
+    // =====================================
+    // ACTIVE NAVIGATION LINK
+    // =====================================
 
-        submitButton.disabled = true;
-        submitButton.textContent = "Sending...";
+    const sections = document.querySelectorAll("main section[id]");
 
-        try {
+    const sectionLinks = document.querySelectorAll(
+        '.nav-links a[href^="#"]'
+    );
 
-            const response = await fetch(contactForm.action, {
 
-                method: "POST",
+    if ("IntersectionObserver" in window) {
 
-                body: new FormData(contactForm),
+        const observer = new IntersectionObserver(entries => {
 
-                headers: {
-                    "Accept": "application/json"
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    sectionLinks.forEach(link => {
+
+                        link.classList.toggle(
+                            "active",
+                            link.getAttribute("href") === `#${entry.target.id}`
+                        );
+
+                    });
+
                 }
 
             });
 
-            if (response.ok) {
+        }, {
+            rootMargin: "-35% 0px -55% 0px"
+        });
 
-                formStatus.textContent =
-                    "Your message has been sent successfully! We'll get back to you soon.";
 
-                formStatus.classList.add("success");
+        sections.forEach(section => {
 
-                contactForm.reset();
+            observer.observe(section);
 
-            } else {
+        });
 
-                let errorMessage =
-                    "Something went wrong. Please try again.";
+    }
 
-                try {
 
-                    const result = await response.json();
 
-                    if (result.errors && result.errors.length > 0) {
+    // =====================================
+    // CONTACT FORM - FORMSPREE
+    // =====================================
 
-                        errorMessage = result.errors
-                            .map(error => error.message)
-                            .join(" ");
+    const contactForm = document.getElementById("contactForm");
 
-                    }
+    const submitButton = document.getElementById("submitButton");
 
-                } catch (error) {
-                    // Keep the default error message.
-                }
+    const formStatus = document.getElementById("formStatus");
 
-                formStatus.textContent = errorMessage;
-                formStatus.classList.add("error");
+
+    if (contactForm && submitButton && formStatus) {
+
+        const originalButtonText = "Send project inquiry ↗";
+
+
+        contactForm.addEventListener("submit", async event => {
+
+            event.preventDefault();
+
+
+            // Prevent multiple submissions
+
+            if (submitButton.disabled) {
+
+                return;
 
             }
 
-        } catch (error) {
 
-            formStatus.textContent =
-                "Unable to send your message. Please check your internet connection and try again.";
+            // Show loading state
 
-            formStatus.classList.add("error");
+            submitButton.disabled = true;
 
-        }
+            submitButton.textContent = "Sending...";
 
-        submitButton.disabled = false;
-        submitButton.textContent = originalButtonText;
+
+            formStatus.textContent = "";
+
+            formStatus.className = "form-status";
+
+
+            try {
+
+                const formData = new FormData(contactForm);
+
+
+                const response = await fetch(contactForm.action, {
+
+                    method: "POST",
+
+                    body: formData,
+
+                    headers: {
+                        "Accept": "application/json"
+                    }
+
+                });
+
+
+                const result = await response.json();
+
+
+                if (response.ok) {
+
+                    // SUCCESS
+
+                    formStatus.textContent =
+                        "Your message has been sent successfully! We'll get back to you soon.";
+
+                    formStatus.classList.add("success");
+
+
+                    // Clear form
+
+                    contactForm.reset();
+
+
+                } else {
+
+                    // FORMSPREE ERROR
+
+                    const errorMessage = result.errors
+                        ? result.errors.map(error => error.message).join(" ")
+                        : "Something went wrong. Please try again.";
+
+                    throw new Error(errorMessage);
+
+                }
+
+
+            } catch (error) {
+
+                // NETWORK OR SERVER ERROR
+
+                console.error("Contact form error:", error);
+
+                formStatus.textContent =
+                    "Sorry, your message could not be sent. Please try again or email us at errix.contact@gmail.com.";
+
+                formStatus.classList.add("error");
+
+            } finally {
+
+                // Restore button
+
+                submitButton.disabled = false;
+
+                submitButton.innerHTML = `${originalButtonText}`;
+
+            }
+
+        });
+
+    }
+
+
+
+    // =====================================
+    // SMOOTH SCROLLING
+    // =====================================
+
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+
+        link.addEventListener("click", event => {
+
+            const targetId = link.getAttribute("href");
+
+            if (!targetId || targetId === "#") {
+
+                return;
+
+            }
+
+            const target = document.querySelector(targetId);
+
+            if (target) {
+
+                event.preventDefault();
+
+                target.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+
+            }
+
+        });
 
     });
 
-}
+
+
+});
