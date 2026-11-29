@@ -1,14 +1,29 @@
 
-/* ==============================
+/* =========================================
    NOVA WEB — JAVASCRIPT
-============================== */
+========================================= */
 
 
 /* MOBILE NAVIGATION */
 
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
-const navigationLinks = document.querySelectorAll(".nav-link, .nav-cta");
+
+const navigationLinks = document.querySelectorAll(
+    ".nav-link, .nav-cta"
+);
+
+function closeMobileMenu() {
+    if (!menuToggle || !navLinks) return;
+
+    navLinks.classList.remove("open");
+
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute(
+        "aria-label",
+        "Open navigation menu"
+    );
+}
 
 if (menuToggle && navLinks) {
 
@@ -16,31 +31,24 @@ if (menuToggle && navLinks) {
 
         const isOpen = navLinks.classList.toggle("open");
 
-        menuToggle.setAttribute("aria-expanded", isOpen);
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+
         menuToggle.setAttribute(
             "aria-label",
-            isOpen ? "Close navigation menu" : "Open navigation menu"
+            isOpen
+                ? "Close navigation menu"
+                : "Open navigation menu"
         );
 
     });
 
+
     navigationLinks.forEach(link => {
 
-        link.addEventListener("click", () => {
-
-            navLinks.classList.remove("open");
-
-            menuToggle.setAttribute("aria-expanded", "false");
-            menuToggle.setAttribute(
-                "aria-label",
-                "Open navigation menu"
-            );
-
-        });
+        link.addEventListener("click", closeMobileMenu);
 
     });
 
-    // Close the mobile menu when clicking outside it.
 
     document.addEventListener("click", event => {
 
@@ -48,15 +56,7 @@ if (menuToggle && navLinks) {
         const clickedToggle = menuToggle.contains(event.target);
 
         if (!clickedInsideMenu && !clickedToggle) {
-
-            navLinks.classList.remove("open");
-
-            menuToggle.setAttribute("aria-expanded", "false");
-            menuToggle.setAttribute(
-                "aria-label",
-                "Open navigation menu"
-            );
-
+            closeMobileMenu();
         }
 
     });
@@ -73,39 +73,38 @@ if (currentYear) {
 }
 
 
-/* ACTIVE NAVIGATION LINK */
+/* ACTIVE HOMEPAGE NAVIGATION */
 
 const sections = document.querySelectorAll("main section[id]");
 
-if ("IntersectionObserver" in window) {
+if ("IntersectionObserver" in window && sections.length > 0) {
 
     const sectionObserver = new IntersectionObserver(entries => {
 
         entries.forEach(entry => {
 
-            if (entry.isIntersecting) {
+            if (!entry.isIntersecting) return;
 
-                const currentId = entry.target.id;
+            const currentId = entry.target.id;
 
-                navigationLinks.forEach(link => {
+            navigationLinks.forEach(link => {
 
-                    const linkTarget = link.getAttribute("href");
+                const linkTarget = link.getAttribute("href");
 
-                    if (linkTarget === `#${currentId}`) {
-                        link.classList.add("active");
-                    } else {
-                        link.classList.remove("active");
-                    }
+                if (linkTarget === `#${currentId}`) {
+                    link.classList.add("active");
+                } else if (linkTarget && linkTarget.startsWith("#")) {
+                    link.classList.remove("active");
+                }
 
-                });
-
-            }
+            });
 
         });
 
     }, {
         rootMargin: "-35% 0px -55% 0px"
     });
+
 
     sections.forEach(section => {
         sectionObserver.observe(section);
@@ -114,9 +113,9 @@ if ("IntersectionObserver" in window) {
 }
 
 
-/* ==============================
+/* =========================================
    FORMSPREE CONTACT FORM
-============================== */
+========================================= */
 
 const contactForm = document.getElementById("contactForm");
 
@@ -127,19 +126,25 @@ if (contactForm) {
 
     const originalButtonText = "Send project inquiry ↗";
 
+
     contactForm.addEventListener("submit", async event => {
 
         event.preventDefault();
+
+        if (!submitButton || !formStatus) return;
+
 
         // Clear previous messages.
 
         formStatus.textContent = "";
         formStatus.className = "form-status";
 
+
         // Prevent multiple submissions.
 
         submitButton.disabled = true;
         submitButton.textContent = "Sending...";
+
 
         try {
 
@@ -154,6 +159,7 @@ if (contactForm) {
                 }
 
             });
+
 
             if (response.ok) {
 
@@ -182,8 +188,9 @@ if (contactForm) {
                     }
 
                 } catch (error) {
-                    // Use the default error message.
+                    // Keep the default error message.
                 }
+
 
                 formStatus.textContent = errorMessage;
                 formStatus.classList.add("error");
@@ -198,6 +205,7 @@ if (contactForm) {
             formStatus.classList.add("error");
 
         }
+
 
         submitButton.disabled = false;
         submitButton.textContent = originalButtonText;
