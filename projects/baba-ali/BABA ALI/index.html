@@ -4,15 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta name="description" content="Découvrez le concept de site web Restaurant BABA ALI à Sousse : menu, galerie et informations pratiques.">
-    <meta name="theme-color" content="#173b35">
-
-    <title>BABA ALI | Restaurant · Sousse</title>
+    <meta name="theme-color" content="#183b2d">
+    <meta name="description" content="Découvrez BABA ALI à Sousse : cuisine généreuse, pizzas, sandwichs et spécialités.">
+    <title>BABA ALI | Restaurant à Sousse</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="./style.css">
@@ -21,425 +18,359 @@
 
 <body>
 
-    <!-- DEMO NOTICE -->
     <div class="demo-notice">
-        <span data-i18n="demo">Concept de démonstration créé par NOVA Web</span>
+        <span data-i18n="demoNotice">Site conceptuel créé par ERRIX — non officiel.</span>
+        <a href="https://maiserrim.github.io/nova-web/" target="_blank" rel="noopener noreferrer">ERRIX ↗</a>
     </div>
 
-    <!-- HEADER -->
     <header class="header">
-        <nav class="navbar">
+        <nav class="navbar container">
 
-            <a href="#home" class="logo" aria-label="BABA ALI - Accueil">
-                <span class="logo-main">BABA ALI</span>
-                <span class="logo-sub" data-i18n="logoSub">RESTAURANT · SOUSSE</span>
+            <a href="#home" class="brand" aria-label="BABA ALI home">
+                <span class="brand-mark">BA</span>
+                <span class="brand-name">BABA ALI<small>RESTAURANT</small></span>
             </a>
 
-            <button
-                class="menu-toggle"
-                id="menuToggle"
-                aria-label="Ouvrir le menu"
-                aria-expanded="false"
-                aria-controls="navMenu">
-                <span></span>
-                <span></span>
-                <span></span>
+            <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+                <span></span><span></span><span></span>
             </button>
 
-            <div class="nav-menu" id="navMenu">
-
-                <a href="#home" class="nav-link" data-i18n="navHome">Accueil</a>
-                <a href="#story" class="nav-link" data-i18n="navStory">Notre histoire</a>
-                <a href="#menu" class="nav-link" data-i18n="navMenu">Menu</a>
-                <a href="#gallery" class="nav-link" data-i18n="navGallery">Galerie</a>
-                <a href="#contact" class="nav-link" data-i18n="navContact">Contact</a>
+            <div class="nav-links" id="navLinks">
+                <a href="#home" data-i18n="navHome">Accueil</a>
+                <a href="#story" data-i18n="navStory">Notre histoire</a>
+                <a href="#menu" data-i18n="navMenu">Menu</a>
+                <a href="#gallery" data-i18n="navGallery">Galerie</a>
+                <a href="#contact" data-i18n="navContact">Contact</a>
 
                 <div class="language-switcher" aria-label="Choose language">
-                    <button class="lang-btn active" type="button" data-lang="fr">FR</button>
-                    <button class="lang-btn" type="button" data-lang="en">EN</button>
-                    <button class="lang-btn" type="button" data-lang="ar">عربي</button>
+                    <button type="button" class="lang-btn active" data-lang="fr">FR</button>
+                    <button type="button" class="lang-btn" data-lang="en">EN</button>
+                    <button type="button" class="lang-btn" data-lang="ar">AR</button>
                 </div>
 
+                <a class="nav-order" href="https://take.app/babalirest" target="_blank" rel="noopener noreferrer" data-i18n="orderNow">Commander ↗</a>
             </div>
+
         </nav>
     </header>
-
 
     <main>
 
         <!-- HERO -->
         <section class="hero" id="home">
-
+            <div class="hero-image"></div>
             <div class="hero-overlay"></div>
 
-            <div class="hero-content">
+            <div class="container hero-content">
+                <p class="eyebrow hero-eyebrow" data-i18n="heroEyebrow">BON GOÛT. BON MOMENT.</p>
 
-                <p class="eyebrow" data-i18n="heroEyebrow">
-                    AU CŒUR DE SOUSSE
-                </p>
-
-                <h1 data-i18n="heroTitle">
-                    Le goût de la simplicité.
-                </h1>
+                <h1 data-i18n="heroTitle">Le plaisir de bien manger.</h1>
 
                 <p class="hero-description" data-i18n="heroText">
-                    Une cuisine généreuse, une ambiance chaleureuse
-                    et le plaisir de partager un bon repas.
+                    Des saveurs généreuses, des ingrédients soigneusement choisis
+                    et un moment à partager.
                 </p>
 
-                <div class="hero-buttons">
+                <div class="hero-actions">
+                    <a href="#menu" class="button button-primary" data-i18n="discoverMenu">Découvrir le menu</a>
+                    <a href="#contact" class="button button-outline" data-i18n="findUs">Nous trouver</a>
+                </div>
 
-                    <a href="#menu" class="btn btn-primary" data-i18n="heroButton">
-                        Découvrir le menu
+                <div class="hero-location">
+                    <span class="location-dot"></span>
+                    <span data-i18n="locationLabel">Sousse, Tunisie</span>
+                </div>
+            </div>
+
+            <a href="#story" class="scroll-indicator" aria-label="Scroll down">↓</a>
+        </section>
+
+        <!-- INTRO / STORY -->
+        <section class="story section" id="story">
+            <div class="container story-grid">
+
+                <div class="story-images">
+                    <img
+                        class="story-main-image"
+                        src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1000&q=85"
+                        alt="Restaurant interior"
+                        loading="lazy">
+
+                    <div class="story-image-note">
+                        <span class="note-symbol">✳</span>
+                        <span data-i18n="storyNote">Un moment à savourer</span>
+                    </div>
+                </div>
+
+                <div class="story-content">
+                    <p class="eyebrow" data-i18n="storyEyebrow">BIENVENUE CHEZ BABA ALI</p>
+
+                    <h2 data-i18n="storyTitle">La simplicité des bonnes choses.</h2>
+
+                    <p data-i18n="storyText1">
+                        Chez BABA ALI, chaque repas est une occasion de se retrouver
+                        autour de saveurs généreuses et de recettes appréciées.
+                    </p>
+
+                    <p data-i18n="storyText2">
+                        Que vous ayez envie d'un sandwich, d'une pizza ou d'un repas
+                        à partager, découvrez une adresse gourmande à Sousse.
+                    </p>
+
+                    <a href="#menu" class="text-link">
+                        <span data-i18n="exploreFood">Explorer nos spécialités</span>
+                        <span>↗</span>
                     </a>
-
-                    <a
-                        href="https://take.app/babalirest"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="btn btn-outline"
-                        data-i18n="orderButton">
-                        Commander
-                    </a>
-
                 </div>
 
             </div>
-
-            <div class="hero-bottom">
-                <span data-i18n="heroBottom">BABA ALI · SOUSSE · TUNISIE</span>
-            </div>
-
-            <a href="#story" class="scroll-indicator" aria-label="Scroll down">
-                <span></span>
-            </a>
-
         </section>
-
-
-        <!-- STORY -->
-        <section class="story section" id="story">
-
-            <div class="story-image">
-                <img
-                    src="https://travelpal.ai/img/resize?output=webp&amp;q=75&amp;url=https%3A%2F%2Fcdn.travelpal.ai%2Fprod%2Fplaces%2F1gw0qMtg_58tXV3kIcjUO7dWwGx%2Fphotos%2Fgoogle%2Fwebp%2F3c7a720bf60ce94eaf7fe49e.webp&amp;w=1440"
-                    alt="Restaurant Baba Ali à Sousse"
-                    loading="lazy">
-            </div>
-
-            <div class="story-content">
-
-                <p class="section-label" data-i18n="storyLabel">
-                    BIENVENUE CHEZ NOUS
-                </p>
-
-                <h2 data-i18n="storyTitle">
-                    Un endroit simple, une belle expérience.
-                </h2>
-
-                <p data-i18n="storyText1">
-                    Au cœur de Sousse, Baba Ali vous accueille
-                    dans une atmosphère conviviale et authentique.
-                </p>
-
-                <p data-i18n="storyText2">
-                    Prenez le temps de savourer un repas,
-                    de partager un moment et de profiter
-                    d'une cuisine généreuse.
-                </p>
-
-                <a href="#contact" class="text-link" data-i18n="storyLink">
-                    Nous trouver →
-                </a>
-
-            </div>
-
-        </section>
-
 
         <!-- HIGHLIGHTS -->
         <section class="highlights">
+            <div class="container highlights-grid">
 
-            <article class="highlight">
-                <span class="highlight-icon">✦</span>
-                <h3 data-i18n="highlight1Title">Cuisine généreuse</h3>
-                <p data-i18n="highlight1Text">Des repas préparés avec soin.</p>
-            </article>
+                <div class="highlight">
+                    <span class="highlight-icon">✦</span>
+                    <h3 data-i18n="highlight1Title">Saveurs généreuses</h3>
+                    <p data-i18n="highlight1Text">Des plats faits pour être appréciés.</p>
+                </div>
 
-            <article class="highlight">
-                <span class="highlight-icon">⌂</span>
-                <h3 data-i18n="highlight2Title">Ambiance conviviale</h3>
-                <p data-i18n="highlight2Text">Un endroit pour se retrouver.</p>
-            </article>
+                <div class="highlight">
+                    <span class="highlight-icon">⌂</span>
+                    <h3 data-i18n="highlight2Title">À Sousse</h3>
+                    <p data-i18n="highlight2Text">Une adresse gourmande en ville.</p>
+                </div>
 
-            <article class="highlight">
-                <span class="highlight-icon">♡</span>
-                <h3 data-i18n="highlight3Title">Accueil chaleureux</h3>
-                <p data-i18n="highlight3Text">Le plaisir de bien vous recevoir.</p>
-            </article>
+                <div class="highlight">
+                    <span class="highlight-icon">♡</span>
+                    <h3 data-i18n="highlight3Title">À partager</h3>
+                    <p data-i18n="highlight3Text">Des moments simples autour d'un repas.</p>
+                </div>
 
+            </div>
         </section>
-
 
         <!-- MENU -->
         <section class="menu-section section" id="menu">
+            <div class="container">
 
-            <div class="section-heading">
+                <div class="section-heading centered">
+                    <p class="eyebrow" data-i18n="menuEyebrow">À DÉCOUVRIR</p>
+                    <h2 data-i18n="menuTitle">Nos incontournables</h2>
+                    <p data-i18n="menuSubtitle">Quelques idées pour vous mettre en appétit.</p>
+                </div>
 
-                <p class="section-label" data-i18n="menuLabel">
-                    À DÉCOUVRIR
+                <div class="menu-grid">
+
+                    <article class="menu-card">
+                        <div class="menu-card-image">
+                            <img
+                                src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=85"
+                                alt="Chicken sandwich"
+                                loading="lazy">
+                            <span class="menu-number">01</span>
+                        </div>
+                        <div class="menu-card-content">
+                            <div class="menu-card-title">
+                                <h3 data-i18n="dish1">Sandwich Escalope</h3>
+                                <span class="price">5.000 DT</span>
+                            </div>
+                            <p data-i18n="dish1Text">Un sandwich généreux pour une pause gourmande.</p>
+                        </div>
+                    </article>
+
+                    <article class="menu-card">
+                        <div class="menu-card-image">
+                            <img
+                                src="https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&w=800&q=85"
+                                alt="Tuna pizza"
+                                loading="lazy">
+                            <span class="menu-number">02</span>
+                        </div>
+                        <div class="menu-card-content">
+                            <div class="menu-card-title">
+                                <h3 data-i18n="dish2">Pizza au thon</h3>
+                                <span class="price">12.000 DT</span>
+                            </div>
+                            <p data-i18n="dish2Text">Une pizza savoureuse à partager ou à déguster seul.</p>
+                        </div>
+                    </article>
+
+                    <article class="menu-card">
+                        <div class="menu-card-image">
+                            <img
+                                src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=85"
+                                alt="Makloub style sandwich"
+                                loading="lazy">
+                            <span class="menu-number">03</span>
+                        </div>
+                        <div class="menu-card-content">
+                            <div class="menu-card-title">
+                                <h3 data-i18n="dish3">Makloub Escalope</h3>
+                                <span class="price">6.000 DT</span>
+                            </div>
+                            <p data-i18n="dish3Text">Une option gourmande et généreuse.</p>
+                        </div>
+                    </article>
+
+                </div>
+
+                <p class="menu-disclaimer" data-i18n="menuDisclaimer">
+                    Menu et prix affichés à titre indicatif dans cette démonstration.
                 </p>
 
-                <h2 data-i18n="menuTitle">
-                    Quelques favoris
-                </h2>
-
-                <p data-i18n="menuIntro">
-                    Découvrez quelques plats proposés sur notre
-                    page de commande.
-                </p>
+                <div class="menu-action">
+                    <a href="https://take.app/babalirest" target="_blank" rel="noopener noreferrer" class="button button-dark">
+                        <span data-i18n="orderOnline">Commander en ligne</span>
+                        <span>↗</span>
+                    </a>
+                </div>
 
             </div>
-
-
-            <div class="menu-grid">
-
-                <article class="menu-card">
-
-                    <div class="menu-image">
-                        <img
-                            src="https://travelpal.ai/img/resize?output=webp&amp;q=75&amp;url=https%3A%2F%2Fcdn.travelpal.ai%2Fprod%2Fplaces%2F1gw0qMtg_58tXV3kIcjUO7dWwGx%2Fphotos%2Fgoogle%2Fwebp%2Fc6ca01f4d79c4a3703b77e99.webp&amp;w=1440"
-                            alt="Sandwich escalope"
-                            loading="lazy">
-                    </div>
-
-                    <div class="menu-card-content">
-                        <span class="dish-number">01</span>
-                        <h3 data-i18n="dish1">Sandwich Escalope</h3>
-                        <p data-i18n="dish1Text">Un sandwich généreux.</p>
-                        <span class="price">5.000 DT</span>
-                    </div>
-
-                </article>
-
-
-                <article class="menu-card">
-
-                    <div class="menu-image">
-                        <img
-                            src="https://img3.restaurantguru.com/w550/h367/r591-Restaurant-BABA-ALI-interior.jpg"
-                            alt="Restaurant Baba Ali"
-                            loading="lazy">
-                    </div>
-
-                    <div class="menu-card-content">
-                        <span class="dish-number">02</span>
-                        <h3 data-i18n="dish2">Pizza au thon</h3>
-                        <p data-i18n="dish2Text">Une pizza à partager.</p>
-                        <span class="price">12.000 DT</span>
-                    </div>
-
-                </article>
-
-
-                <article class="menu-card">
-
-                    <div class="menu-image">
-                        <img
-                            src="https://travelpal.ai/img/resize?output=webp&amp;q=75&amp;url=https%3A%2F%2Fcdn.travelpal.ai%2Fprod%2Fplaces%2F1gw0qMtg_58tXV3kIcjUO7dWwGx%2Fphotos%2Fgoogle%2Fwebp%2F13f9e37f5d12880f68a6e06f.webp&amp;w=1440"
-                            alt="Restaurant Baba Ali entrance"
-                            loading="lazy">
-                    </div>
-
-                    <div class="menu-card-content">
-                        <span class="dish-number">03</span>
-                        <h3 data-i18n="dish3">Makloub Escalope</h3>
-                        <p data-i18n="dish3Text">Un classique gourmand.</p>
-                        <span class="price">6.000 DT</span>
-                    </div>
-
-                </article>
-
-            </div>
-
-            <p class="menu-disclaimer" data-i18n="menuDisclaimer">
-                Prix et disponibilité à confirmer auprès du restaurant.
-            </p>
-
-            <div class="center-button">
-                <a
-                    href="https://take.app/babalirest"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="btn btn-dark"
-                    data-i18n="fullMenu">
-                    Voir la page de commande
-                </a>
-            </div>
-
         </section>
 
+        <!-- CTA -->
+        <section class="cta-section">
+            <div class="cta-background"></div>
+            <div class="container cta-content">
+                <p class="eyebrow" data-i18n="ctaEyebrow">UNE PETITE ENVIE ?</p>
+                <h2 data-i18n="ctaTitle">Votre prochain repas vous attend.</h2>
+                <p data-i18n="ctaText">Découvrez le menu et passez votre commande.</p>
+                <a href="https://take.app/babalirest" target="_blank" rel="noopener noreferrer" class="button button-light">
+                    <span data-i18n="ctaButton">Voir les commandes</span>
+                    <span>↗</span>
+                </a>
+            </div>
+        </section>
 
         <!-- GALLERY -->
         <section class="gallery-section section" id="gallery">
+            <div class="container">
 
-            <div class="section-heading">
+                <div class="section-heading">
+                    <p class="eyebrow" data-i18n="galleryEyebrow">EN IMAGES</p>
+                    <h2 data-i18n="galleryTitle">Un aperçu gourmand.</h2>
+                    <p data-i18n="gallerySubtitle">Découvrez quelques images d'ambiance et de cuisine.</p>
+                </div>
 
-                <p class="section-label" data-i18n="galleryLabel">
-                    NOTRE UNIVERS
-                </p>
+                <div class="gallery-grid">
+                    <img
+                        src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1000&q=85"
+                        alt="Pizza"
+                        loading="lazy">
 
-                <h2 data-i18n="galleryTitle">
-                    Un aperçu de Baba Ali
-                </h2>
+                    <img
+                        src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=85"
+                        alt="Burger"
+                        loading="lazy">
 
-                <p data-i18n="galleryText">
-                    Découvrez quelques images du restaurant.
+                    <img
+                        src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=800&q=85"
+                        alt="Fresh food"
+                        loading="lazy">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1548369937-47519962c11a?auto=format&fit=crop&w=800&q=85"
+                        alt="Pizza slices"
+                        loading="lazy">
+                </div>
+
+                <p class="gallery-disclaimer" data-i18n="galleryDisclaimer">
+                    Images illustratives — elles ne représentent pas nécessairement les plats ou les locaux du restaurant.
                 </p>
 
             </div>
-
-
-            <div class="gallery-grid">
-
-                <div class="gallery-item gallery-large">
-                    <img
-                        src="https://travelpal.ai/img/resize?output=webp&amp;q=75&amp;url=https%3A%2F%2Fcdn.travelpal.ai%2Fprod%2Fplaces%2F1gw0qMtg_58tXV3kIcjUO7dWwGx%2Fphotos%2Fgoogle%2Fwebp%2F3c7a720bf60ce94eaf7fe49e.webp&amp;w=1440"
-                        alt="Baba Ali restaurant courtyard"
-                        loading="lazy">
-                </div>
-
-                <div class="gallery-item">
-                    <img
-                        src="https://travelpal.ai/img/resize?output=webp&amp;q=75&amp;url=https%3A%2F%2Fcdn.travelpal.ai%2Fprod%2Fplaces%2F1gw0qMtg_58tXV3kIcjUO7dWwGx%2Fphotos%2Fgoogle%2Fwebp%2Fc6ca01f4d79c4a3703b77e99.webp&amp;w=1440"
-                        alt="Food at Baba Ali"
-                        loading="lazy">
-                </div>
-
-                <div class="gallery-item">
-                    <img
-                        src="https://travelpal.ai/img/resize?output=webp&amp;q=75&amp;url=https%3A%2F%2Fcdn.travelpal.ai%2Fprod%2Fplaces%2F1gw0qMtg_58tXV3kIcjUO7dWwGx%2Fphotos%2Fgoogle%2Fwebp%2F13f9e37f5d12880f68a6e06f.webp&amp;w=1440"
-                        alt="Baba Ali restaurant exterior"
-                        loading="lazy">
-                </div>
-
-            </div>
-
         </section>
-
-
-        <!-- CALL TO ACTION -->
-        <section class="cta">
-
-            <p class="section-label" data-i18n="ctaLabel">
-                ON VOUS ATTEND
-            </p>
-
-            <h2 data-i18n="ctaTitle">
-                Votre prochaine pause gourmande commence ici.
-            </h2>
-
-            <a href="#contact" class="btn btn-primary" data-i18n="ctaButton">
-                Nous contacter
-            </a>
-
-        </section>
-
 
         <!-- CONTACT -->
         <section class="contact-section section" id="contact">
+            <div class="container contact-grid">
 
-            <div class="contact-info">
+                <div class="contact-content">
+                    <p class="eyebrow" data-i18n="contactEyebrow">VENEZ NOUS VOIR</p>
+                    <h2 data-i18n="contactTitle">On vous attend chez BABA ALI.</h2>
+                    <p data-i18n="contactText">
+                        Retrouvez-nous à Sousse ou passez votre commande en ligne.
+                    </p>
 
-                <p class="section-label" data-i18n="contactLabel">
-                    RESTONS EN CONTACT
-                </p>
+                    <div class="contact-details">
 
-                <h2 data-i18n="contactTitle">
-                    Venez nous rendre visite.
-                </h2>
+                        <div class="contact-detail">
+                            <span class="detail-icon">⌖</span>
+                            <div>
+                                <h3 data-i18n="addressLabel">Adresse</h3>
+                                <p>RJGQ+78G, Sousse, Tunisie</p>
+                            </div>
+                        </div>
 
-                <p data-i18n="contactText">
-                    Retrouvez Baba Ali à Sousse et contactez-nous
-                    pour toute information.
-                </p>
+                        <div class="contact-detail">
+                            <span class="detail-icon">☎</span>
+                            <div>
+                                <h3 data-i18n="phoneLabel">Téléphone</h3>
+                                <a href="tel:+21627118018">+216 27 118 018</a>
+                            </div>
+                        </div>
 
+                        <div class="contact-detail">
+                            <span class="detail-icon">↗</span>
+                            <div>
+                                <h3 data-i18n="orderLabel">Commande en ligne</h3>
+                                <a href="https://take.app/babalirest" target="_blank" rel="noopener noreferrer" data-i18n="orderLink">Accéder à la commande</a>
+                            </div>
+                        </div>
 
-                <div class="contact-detail">
-                    <span class="detail-icon">⌖</span>
-                    <div>
-                        <strong data-i18n="addressLabel">Adresse</strong>
-                        <p>RJGQ+78G, Sousse, Tunisie</p>
                     </div>
-                </div>
-
-
-                <div class="contact-detail">
-                    <span class="detail-icon">☎</span>
-                    <div>
-                        <strong data-i18n="phoneLabel">Téléphone</strong>
-                        <a href="tel:+21627118018">+216 27 118 018</a>
-                    </div>
-                </div>
-
-
-                <div class="contact-buttons">
 
                     <a
-                        href="tel:+21627118018"
-                        class="btn btn-dark"
-                        data-i18n="callButton">
-                        Appeler
-                    </a>
-
-                    <a
-                        href="https://www.google.com/maps/search/?api=1&amp;query=Restaurant+BABA+ALI+Sousse+Tunisia"
+                        class="button button-dark"
+                        href="https://www.google.com/maps/search/?api=1&query=RJGQ%2B78G%2C%20Sousse%2C%20Tunisia"
                         target="_blank"
-                        rel="noopener noreferrer"
-                        class="btn btn-outline-dark"
-                        data-i18n="mapButton">
-                        Voir sur la carte
+                        rel="noopener noreferrer">
+                        <span data-i18n="directions">Obtenir l'itinéraire</span>
+                        <span>↗</span>
                     </a>
+                </div>
 
+                <div class="map-container">
+                    <iframe
+                        title="Map showing BABA ALI in Sousse"
+                        src="https://www.google.com/maps?q=RJGQ%2B78G%2C%20Sousse%2C%20Tunisia&output=embed"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        allowfullscreen>
+                    </iframe>
                 </div>
 
             </div>
-
-
-            <div class="map-container">
-                <iframe
-                    title="Restaurant Baba Ali location map"
-                    src="https://maps.google.com/maps?q=Restaurant%20BABA%20ALI%20Sousse%20Tunisia&amp;output=embed"
-                    loading="lazy"
-                    referrerpolicy="no-referrer-when-downgrade">
-                </iframe>
-            </div>
-
         </section>
 
     </main>
 
-
     <!-- FOOTER -->
     <footer class="footer">
+        <div class="container">
 
-        <a href="#home" class="footer-logo">BABA ALI</a>
+            <div class="footer-main">
+                <a href="#home" class="brand footer-brand">
+                    <span class="brand-mark">BA</span>
+                    <span class="brand-name">BABA ALI<small>RESTAURANT</small></span>
+                </a>
 
-        <p data-i18n="footerText">
-            Une cuisine généreuse au cœur de Sousse.
-        </p>
+                <p data-i18n="footerText">De bons moments commencent autour d'un bon repas.</p>
 
-        <div class="footer-line"></div>
+                <a href="#home" class="back-top" data-i18n="backTop">Retour en haut ↑</a>
+            </div>
 
-        <p class="copyright">
-            © <span id="currentYear">2026</span> BABA ALI ·
-            <span data-i18n="rights">Tous droits réservés</span>
-        </p>
+            <div class="footer-bottom">
+                <p>© <span id="currentYear"></span> BABA ALI.</p>
+                <p class="footer-credit">
+                    <span data-i18n="createdBy">Concept de démonstration créé par</span>
+                    <a href="https://maiserrim.github.io/nova-web/" target="_blank" rel="noopener noreferrer">ERRIX</a>
+                </p>
+            </div>
 
-        <p class="made-by">
-            Concept website by <strong>NOVA Web</strong>
-        </p>
-
+        </div>
     </footer>
 
 </body>
