@@ -1,10 +1,12 @@
 
-/* =========================
-   GLOBAL
-========================= */
+/* =====================================
+   BABA ALI — RESTAURANT WEBSITE
+   Design by NOVA Web
+===================================== */
 
 :root {
     --cream: #f8f5ed;
+    --cream-dark: #f0ece2;
     --dark: #173b35;
     --dark-light: #24554b;
     --terracotta: #bd704e;
@@ -12,6 +14,9 @@
     --text: #333b35;
     --muted: #777d75;
     --white: #ffffff;
+
+    --heading-font: "Playfair Display", Georgia, serif;
+    --body-font: "DM Sans", Arial, sans-serif;
 }
 
 * {
@@ -22,11 +27,11 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 90px;
+    scroll-padding-top: 95px;
 }
 
 body {
-    font-family: "DM Sans", Arial, sans-serif;
+    font-family: var(--body-font);
     background: var(--cream);
     color: var(--text);
     line-height: 1.7;
@@ -34,6 +39,7 @@ body {
 
 img {
     display: block;
+    width: 100%;
     max-width: 100%;
 }
 
@@ -51,19 +57,23 @@ button {
 }
 
 .section-heading {
-    text-align: center;
     max-width: 650px;
     margin: 0 auto 48px;
+    text-align: center;
 }
 
 .section-heading h2,
 .story-content h2,
 .contact-info h2 {
-    font-family: "Playfair Display", Georgia, serif;
+    font-family: var(--heading-font);
     color: var(--dark);
     font-size: clamp(2rem, 4vw, 3.2rem);
     line-height: 1.2;
-    margin: 10px 0 18px;
+    margin: 12px 0 18px;
+}
+
+.section-heading > p:last-child {
+    color: var(--muted);
 }
 
 .section-label,
@@ -74,16 +84,14 @@ button {
     letter-spacing: 3px;
 }
 
-.section-heading > p:last-child {
-    color: var(--muted);
-}
 
-
-/* =========================
+/* =====================================
    DEMO NOTICE
-========================= */
+===================================== */
 
 .demo-notice {
+    position: relative;
+    z-index: 1001;
     background: var(--dark);
     color: white;
     text-align: center;
@@ -93,9 +101,9 @@ button {
 }
 
 
-/* =========================
+/* =====================================
    HEADER
-========================= */
+===================================== */
 
 .header {
     position: sticky;
@@ -122,7 +130,7 @@ button {
 }
 
 .logo-main {
-    font-family: "Playfair Display", Georgia, serif;
+    font-family: var(--heading-font);
     font-size: 1.8rem;
     font-weight: 700;
     letter-spacing: 2px;
@@ -140,14 +148,30 @@ button {
 }
 
 .nav-link {
+    position: relative;
     font-size: 0.85rem;
     font-weight: 600;
     color: var(--dark);
     transition: color 0.2s;
 }
 
+.nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0;
+    height: 1px;
+    background: var(--terracotta);
+    transition: width 0.25s;
+}
+
 .nav-link:hover {
     color: var(--terracotta);
+}
+
+.nav-link:hover::after {
+    width: 100%;
 }
 
 .language-switcher {
@@ -168,6 +192,7 @@ button {
     font-size: 0.75rem;
     font-weight: 700;
     color: var(--dark);
+    transition: 0.2s;
 }
 
 .lang-btn.active,
@@ -178,17 +203,38 @@ button {
 
 .menu-toggle {
     display: none;
+    width: 42px;
+    height: 42px;
     background: transparent;
-    color: var(--dark);
     border: 0;
-    font-size: 1.8rem;
     cursor: pointer;
 }
 
+.menu-toggle span {
+    display: block;
+    width: 25px;
+    height: 2px;
+    margin: 5px auto;
+    background: var(--dark);
+    transition: 0.25s;
+}
 
-/* =========================
+.menu-toggle.active span:first-child {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-toggle.active span:last-child {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+
+/* =====================================
    HERO
-========================= */
+===================================== */
 
 .hero {
     min-height: 680px;
@@ -197,6 +243,7 @@ button {
     position: relative;
     display: flex;
     align-items: center;
+
     background:
         url("https://travelpal.ai/img/resize?output=webp&q=75&url=https%3A%2F%2Fcdn.travelpal.ai%2Fprod%2Fplaces%2F1gw0qMtg_58tXV3kIcjUO7dWwGx%2Fphotos%2Fgoogle%2Fwebp%2F3c7a720bf60ce94eaf7fe49e.webp&w=1440")
         center 55% / cover no-repeat;
@@ -226,7 +273,7 @@ button {
 }
 
 .hero h1 {
-    font-family: "Playfair Display", Georgia, serif;
+    font-family: var(--heading-font);
     font-size: clamp(3rem, 7vw, 5.8rem);
     line-height: 1.08;
     margin: 20px 0;
@@ -290,10 +337,46 @@ button {
     letter-spacing: 2px;
 }
 
+.scroll-indicator {
+    position: absolute;
+    z-index: 2;
+    bottom: 20px;
+    left: 50%;
+    width: 25px;
+    height: 40px;
+    border: 1px solid rgba(255,255,255,0.65);
+    border-radius: 20px;
+    transform: translateX(-50%);
+}
 
-/* =========================
+.scroll-indicator span {
+    display: block;
+    width: 3px;
+    height: 7px;
+    margin: 8px auto;
+    border-radius: 5px;
+    background: white;
+    animation: scrollMove 1.5s infinite;
+}
+
+@keyframes scrollMove {
+    0% {
+        opacity: 0;
+        transform: translateY(0);
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+
+/* =====================================
    STORY
-========================= */
+===================================== */
 
 .story {
     display: grid;
@@ -312,6 +395,11 @@ button {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.story-image:hover img {
+    transform: scale(1.04);
 }
 
 .story-content p:not(.section-label) {
@@ -329,9 +417,9 @@ button {
 }
 
 
-/* =========================
+/* =====================================
    HIGHLIGHTS
-========================= */
+===================================== */
 
 .highlights {
     display: grid;
@@ -351,7 +439,7 @@ button {
 }
 
 .highlight h3 {
-    font-family: "Playfair Display", Georgia, serif;
+    font-family: var(--heading-font);
     font-size: 1.35rem;
     margin-bottom: 8px;
 }
@@ -362,12 +450,12 @@ button {
 }
 
 
-/* =========================
+/* =====================================
    MENU
-========================= */
+===================================== */
 
 .menu-section {
-    background: #f0ece2;
+    background: var(--cream-dark);
 }
 
 .menu-grid {
@@ -381,26 +469,47 @@ button {
     overflow: hidden;
     border-radius: 5px;
     box-shadow: 0 10px 30px rgba(20, 40, 30, 0.06);
-    transition: transform 0.25s;
+    transition: transform 0.25s, box-shadow 0.25s;
 }
 
 .menu-card:hover {
     transform: translateY(-6px);
+    box-shadow: 0 18px 35px rgba(20, 40, 30, 0.10);
 }
 
-.menu-card img {
-    width: 100%;
+.menu-image {
     height: 240px;
+    overflow: hidden;
+}
+
+.menu-image img {
+    width: 100%;
+    height: 100%;
     object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.menu-card:hover .menu-image img {
+    transform: scale(1.06);
 }
 
 .menu-card-content {
+    position: relative;
     padding: 24px;
+}
+
+.dish-number {
+    display: block;
+    color: var(--terracotta);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
 }
 
 .menu-card h3 {
     color: var(--dark);
-    font-family: "Playfair Display", Georgia, serif;
+    font-family: var(--heading-font);
     font-size: 1.4rem;
 }
 
@@ -448,9 +557,9 @@ button {
 }
 
 
-/* =========================
+/* =====================================
    GALLERY
-========================= */
+===================================== */
 
 .gallery-section {
     background: var(--cream);
@@ -484,9 +593,9 @@ button {
 }
 
 
-/* =========================
+/* =====================================
    CALL TO ACTION
-========================= */
+===================================== */
 
 .cta {
     background: var(--dark);
@@ -500,7 +609,7 @@ button {
 }
 
 .cta h2 {
-    font-family: "Playfair Display", Georgia, serif;
+    font-family: var(--heading-font);
     font-size: clamp(2rem, 4vw, 3.4rem);
     max-width: 750px;
     margin: 15px auto 30px;
@@ -508,9 +617,9 @@ button {
 }
 
 
-/* =========================
+/* =====================================
    CONTACT
-========================= */
+===================================== */
 
 .contact-section {
     display: grid;
@@ -546,9 +655,14 @@ button {
     color: var(--dark);
 }
 
-.contact-detail p {
+.contact-detail p,
+.contact-detail a {
     color: var(--muted);
     font-size: 0.9rem;
+}
+
+.contact-detail a:hover {
+    color: var(--terracotta);
 }
 
 .contact-buttons {
@@ -572,9 +686,9 @@ button {
 }
 
 
-/* =========================
+/* =====================================
    FOOTER
-========================= */
+===================================== */
 
 .footer {
     background: #102b26;
@@ -584,7 +698,7 @@ button {
 }
 
 .footer-logo {
-    font-family: "Playfair Display", Georgia, serif;
+    font-family: var(--heading-font);
     font-size: 2rem;
     letter-spacing: 3px;
     font-weight: 700;
@@ -616,9 +730,9 @@ button {
 }
 
 
-/* =========================
+/* =====================================
    ARABIC / RTL
-========================= */
+===================================== */
 
 html[dir="rtl"] body {
     font-family: Tahoma, Arial, sans-serif;
@@ -661,10 +775,15 @@ html[dir="rtl"] .language-switcher {
     direction: ltr;
 }
 
+html[dir="rtl"] .hero-buttons,
+html[dir="rtl"] .contact-buttons {
+    justify-content: flex-start;
+}
 
-/* =========================
+
+/* =====================================
    RESPONSIVE
-========================= */
+===================================== */
 
 @media (max-width: 950px) {
 
@@ -691,6 +810,7 @@ html[dir="rtl"] .language-switcher {
     .contact-section {
         gap: 35px;
     }
+
 }
 
 
@@ -740,6 +860,10 @@ html[dir="rtl"] .language-switcher {
         right: 7%;
     }
 
+    .scroll-indicator {
+        display: none;
+    }
+
     .story {
         grid-template-columns: 1fr;
     }
@@ -776,6 +900,7 @@ html[dir="rtl"] .language-switcher {
     .map-container {
         height: 350px;
     }
+
 }
 
 
@@ -815,4 +940,28 @@ html[dir="rtl"] .language-switcher {
         flex-direction: column;
         align-items: stretch;
     }
+
+    .hero-bottom {
+        font-size: 0.6rem;
+    }
+
+}
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
 }
