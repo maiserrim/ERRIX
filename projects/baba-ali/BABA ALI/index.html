@@ -5,9 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description" content="Restaurant Baba Ali à Sousse. Découvrez notre cuisine, nos pizzas et nos sandwichs.">
+    <meta name="description" content="Découvrez le concept de site web Restaurant BABA ALI à Sousse : menu, galerie et informations pratiques.">
+    <meta name="theme-color" content="#173b35">
 
-    <title>Restaurant Baba Ali | Sousse</title>
+    <title>BABA ALI | Restaurant · Sousse</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,42 +23,41 @@
 
     <!-- DEMO NOTICE -->
     <div class="demo-notice">
-        <span data-i18n="demo">
-            Concept de démonstration créé par NOVA Web
-        </span>
+        <span data-i18n="demo">Concept de démonstration créé par NOVA Web</span>
     </div>
 
     <!-- HEADER -->
     <header class="header">
         <nav class="navbar">
 
-            <a href="#home" class="logo">
+            <a href="#home" class="logo" aria-label="BABA ALI - Accueil">
                 <span class="logo-main">BABA ALI</span>
                 <span class="logo-sub" data-i18n="logoSub">RESTAURANT · SOUSSE</span>
             </a>
 
-            <button class="menu-toggle" id="menuToggle"
-                    aria-label="Open navigation"
-                    aria-expanded="false">
-                ☰
+            <button
+                class="menu-toggle"
+                id="menuToggle"
+                aria-label="Ouvrir le menu"
+                aria-expanded="false"
+                aria-controls="navMenu">
+                <span></span>
+                <span></span>
+                <span></span>
             </button>
 
             <div class="nav-menu" id="navMenu">
 
                 <a href="#home" class="nav-link" data-i18n="navHome">Accueil</a>
-
                 <a href="#story" class="nav-link" data-i18n="navStory">Notre histoire</a>
-
                 <a href="#menu" class="nav-link" data-i18n="navMenu">Menu</a>
-
                 <a href="#gallery" class="nav-link" data-i18n="navGallery">Galerie</a>
-
                 <a href="#contact" class="nav-link" data-i18n="navContact">Contact</a>
 
-                <div class="language-switcher">
-                    <button class="lang-btn active" data-lang="fr">FR</button>
-                    <button class="lang-btn" data-lang="en">EN</button>
-                    <button class="lang-btn" data-lang="ar">عربي</button>
+                <div class="language-switcher" aria-label="Choose language">
+                    <button class="lang-btn active" type="button" data-lang="fr">FR</button>
+                    <button class="lang-btn" type="button" data-lang="en">EN</button>
+                    <button class="lang-btn" type="button" data-lang="ar">عربي</button>
                 </div>
 
             </div>
@@ -93,11 +93,12 @@
                         Découvrir le menu
                     </a>
 
-                    <a href="https://take.app/babalirest"
-                       target="_blank"
-                       rel="noopener"
-                       class="btn btn-outline"
-                       data-i18n="orderButton">
+                    <a
+                        href="https://take.app/babalirest"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="btn btn-outline"
+                        data-i18n="orderButton">
                         Commander
                     </a>
 
@@ -109,16 +110,20 @@
                 <span data-i18n="heroBottom">BABA ALI · SOUSSE · TUNISIE</span>
             </div>
 
+            <a href="#story" class="scroll-indicator" aria-label="Scroll down">
+                <span></span>
+            </a>
+
         </section>
 
 
-        <!-- INTRO / STORY -->
+        <!-- STORY -->
         <section class="story section" id="story">
 
             <div class="story-image">
                 <img
                     src="https://travelpal.ai/img/resize?output=webp&amp;q=75&amp;url=https%3A%2F%2Fcdn.travelpal.ai%2Fprod%2Fplaces%2F1gw0qMtg_58tXV3kIcjUO7dWwGx%2Fphotos%2Fgoogle%2Fwebp%2F3c7a720bf60ce94eaf7fe49e.webp&amp;w=1440"
-                    alt="Courtyard of Restaurant Baba Ali in Sousse"
+                    alt="Restaurant Baba Ali à Sousse"
                     loading="lazy">
             </div>
 
@@ -155,23 +160,23 @@
         <!-- HIGHLIGHTS -->
         <section class="highlights">
 
-            <div class="highlight">
+            <article class="highlight">
                 <span class="highlight-icon">✦</span>
                 <h3 data-i18n="highlight1Title">Cuisine généreuse</h3>
                 <p data-i18n="highlight1Text">Des repas préparés avec soin.</p>
-            </div>
+            </article>
 
-            <div class="highlight">
+            <article class="highlight">
                 <span class="highlight-icon">⌂</span>
                 <h3 data-i18n="highlight2Title">Ambiance conviviale</h3>
                 <p data-i18n="highlight2Text">Un endroit pour se retrouver.</p>
-            </div>
+            </article>
 
-            <div class="highlight">
+            <article class="highlight">
                 <span class="highlight-icon">♡</span>
                 <h3 data-i18n="highlight3Title">Accueil chaleureux</h3>
                 <p data-i18n="highlight3Text">Le plaisir de bien vous recevoir.</p>
-            </div>
+            </article>
 
         </section>
 
@@ -201,12 +206,15 @@
 
                 <article class="menu-card">
 
-                    <img
-                        src="https://travelpal.ai/img/resize?output=webp&amp;q=75&amp;url=https%3A%2F%2Fcdn.travelpal.ai%2Fprod%2Fplaces%2F1gw0qMtg_58tXV3kIcjUO7dWwGx%2Fphotos%2Fgoogle%2Fwebp%2Fc6ca01f4d79c4a3703b77e99.webp&amp;w=1440"
-                        alt="Sandwich and fries at Baba Ali"
-                        loading="lazy">
+                    <div class="menu-image">
+                        <img
+                            src="https://travelpal.ai/img/resize?output=webp&amp;q=75&amp;url=https%3A%2F%2Fcdn.travelpal.ai%2Fprod%2Fplaces%2F1gw0qMtg_58tXV3kIcjUO7dWwGx%2Fphotos%2Fgoogle%2Fwebp%2Fc6ca01f4d79c4a3703b77e99.webp&amp;w=1440"
+                            alt="Sandwich escalope"
+                            loading="lazy">
+                    </div>
 
                     <div class="menu-card-content">
+                        <span class="dish-number">01</span>
                         <h3 data-i18n="dish1">Sandwich Escalope</h3>
                         <p data-i18n="dish1Text">Un sandwich généreux.</p>
                         <span class="price">5.000 DT</span>
@@ -217,12 +225,15 @@
 
                 <article class="menu-card">
 
-                    <img
-                        src="https://img3.restaurantguru.com/w550/h367/r591-Restaurant-BABA-ALI-interior.jpg"
-                        alt="Baba Ali restaurant courtyard"
-                        loading="lazy">
+                    <div class="menu-image">
+                        <img
+                            src="https://img3.restaurantguru.com/w550/h367/r591-Restaurant-BABA-ALI-interior.jpg"
+                            alt="Restaurant Baba Ali"
+                            loading="lazy">
+                    </div>
 
                     <div class="menu-card-content">
+                        <span class="dish-number">02</span>
                         <h3 data-i18n="dish2">Pizza au thon</h3>
                         <p data-i18n="dish2Text">Une pizza à partager.</p>
                         <span class="price">12.000 DT</span>
@@ -233,12 +244,15 @@
 
                 <article class="menu-card">
 
-                    <img
-                        src="https://travelpal.ai/img/resize?output=webp&amp;q=75&amp;url=https%3A%2F%2Fcdn.travelpal.ai%2Fprod%2Fplaces%2F1gw0qMtg_58tXV3kIcjUO7dWwGx%2Fphotos%2Fgoogle%2Fwebp%2F13f9e37f5d12880f68a6e06f.webp&amp;w=1440"
-                        alt="Baba Ali restaurant entrance"
-                        loading="lazy">
+                    <div class="menu-image">
+                        <img
+                            src="https://travelpal.ai/img/resize?output=webp&amp;q=75&amp;url=https%3A%2F%2Fcdn.travelpal.ai%2Fprod%2Fplaces%2F1gw0qMtg_58tXV3kIcjUO7dWwGx%2Fphotos%2Fgoogle%2Fwebp%2F13f9e37f5d12880f68a6e06f.webp&amp;w=1440"
+                            alt="Restaurant Baba Ali entrance"
+                            loading="lazy">
+                    </div>
 
                     <div class="menu-card-content">
+                        <span class="dish-number">03</span>
                         <h3 data-i18n="dish3">Makloub Escalope</h3>
                         <p data-i18n="dish3Text">Un classique gourmand.</p>
                         <span class="price">6.000 DT</span>
@@ -253,11 +267,12 @@
             </p>
 
             <div class="center-button">
-                <a href="https://take.app/babalirest"
-                   target="_blank"
-                   rel="noopener"
-                   class="btn btn-dark"
-                   data-i18n="fullMenu">
+                <a
+                    href="https://take.app/babalirest"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-dark"
+                    data-i18n="fullMenu">
                     Voir la page de commande
                 </a>
             </div>
@@ -290,21 +305,21 @@
                 <div class="gallery-item gallery-large">
                     <img
                         src="https://travelpal.ai/img/resize?output=webp&amp;q=75&amp;url=https%3A%2F%2Fcdn.travelpal.ai%2Fprod%2Fplaces%2F1gw0qMtg_58tXV3kIcjUO7dWwGx%2Fphotos%2Fgoogle%2Fwebp%2F3c7a720bf60ce94eaf7fe49e.webp&amp;w=1440"
-                        alt="Baba Ali outdoor courtyard"
+                        alt="Baba Ali restaurant courtyard"
                         loading="lazy">
                 </div>
 
                 <div class="gallery-item">
                     <img
                         src="https://travelpal.ai/img/resize?output=webp&amp;q=75&amp;url=https%3A%2F%2Fcdn.travelpal.ai%2Fprod%2Fplaces%2F1gw0qMtg_58tXV3kIcjUO7dWwGx%2Fphotos%2Fgoogle%2Fwebp%2Fc6ca01f4d79c4a3703b77e99.webp&amp;w=1440"
-                        alt="Food served at Baba Ali"
+                        alt="Food at Baba Ali"
                         loading="lazy">
                 </div>
 
                 <div class="gallery-item">
                     <img
                         src="https://travelpal.ai/img/resize?output=webp&amp;q=75&amp;url=https%3A%2F%2Fcdn.travelpal.ai%2Fprod%2Fplaces%2F1gw0qMtg_58tXV3kIcjUO7dWwGx%2Fphotos%2Fgoogle%2Fwebp%2F13f9e37f5d12880f68a6e06f.webp&amp;w=1440"
-                        alt="Baba Ali entrance"
+                        alt="Baba Ali restaurant exterior"
                         loading="lazy">
                 </div>
 
@@ -349,6 +364,7 @@
                     pour toute information.
                 </p>
 
+
                 <div class="contact-detail">
                     <span class="detail-icon">⌖</span>
                     <div>
@@ -357,27 +373,31 @@
                     </div>
                 </div>
 
+
                 <div class="contact-detail">
                     <span class="detail-icon">☎</span>
                     <div>
                         <strong data-i18n="phoneLabel">Téléphone</strong>
-                        <p>+216 27 118 018</p>
+                        <a href="tel:+21627118018">+216 27 118 018</a>
                     </div>
                 </div>
 
+
                 <div class="contact-buttons">
 
-                    <a href="tel:+21627118018"
-                       class="btn btn-dark"
-                       data-i18n="callButton">
+                    <a
+                        href="tel:+21627118018"
+                        class="btn btn-dark"
+                        data-i18n="callButton">
                         Appeler
                     </a>
 
-                    <a href="https://www.google.com/maps/search/?api=1&query=Restaurant+BABA+ALI+Sousse+Tunisia"
-                       target="_blank"
-                       rel="noopener"
-                       class="btn btn-outline-dark"
-                       data-i18n="mapButton">
+                    <a
+                        href="https://www.google.com/maps/search/?api=1&amp;query=Restaurant+BABA+ALI+Sousse+Tunisia"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="btn btn-outline-dark"
+                        data-i18n="mapButton">
                         Voir sur la carte
                     </a>
 
@@ -412,7 +432,7 @@
         <div class="footer-line"></div>
 
         <p class="copyright">
-            © 2026 Baba Ali ·
+            © <span id="currentYear">2026</span> BABA ALI ·
             <span data-i18n="rights">Tous droits réservés</span>
         </p>
 
