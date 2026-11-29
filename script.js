@@ -1,7 +1,7 @@
 
-/* =========================================
-   NOVA WEB — JAVASCRIPT
-========================================= */
+/* ==============================
+   ERRIX — JAVASCRIPT
+============================== */
 
 
 /* MOBILE NAVIGATION */
@@ -42,13 +42,9 @@ if (menuToggle && navLinks) {
 
     });
 
-
     navigationLinks.forEach(link => {
-
         link.addEventListener("click", closeMobileMenu);
-
     });
-
 
     document.addEventListener("click", event => {
 
@@ -93,7 +89,10 @@ if ("IntersectionObserver" in window && sections.length > 0) {
 
                 if (linkTarget === `#${currentId}`) {
                     link.classList.add("active");
-                } else if (linkTarget && linkTarget.startsWith("#")) {
+                } else if (
+                    linkTarget &&
+                    linkTarget.startsWith("#")
+                ) {
                     link.classList.remove("active");
                 }
 
@@ -105,7 +104,6 @@ if ("IntersectionObserver" in window && sections.length > 0) {
         rootMargin: "-35% 0px -55% 0px"
     });
 
-
     sections.forEach(section => {
         sectionObserver.observe(section);
     });
@@ -113,9 +111,9 @@ if ("IntersectionObserver" in window && sections.length > 0) {
 }
 
 
-/* =========================================
+/* ==============================
    FORMSPREE CONTACT FORM
-========================================= */
+============================== */
 
 const contactForm = document.getElementById("contactForm");
 
@@ -126,25 +124,17 @@ if (contactForm) {
 
     const originalButtonText = "Send project inquiry ↗";
 
-
     contactForm.addEventListener("submit", async event => {
 
         event.preventDefault();
 
         if (!submitButton || !formStatus) return;
 
-
-        // Clear previous messages.
-
         formStatus.textContent = "";
         formStatus.className = "form-status";
 
-
-        // Prevent multiple submissions.
-
         submitButton.disabled = true;
         submitButton.textContent = "Sending...";
-
 
         try {
 
@@ -159,7 +149,6 @@ if (contactForm) {
                 }
 
             });
-
 
             if (response.ok) {
 
@@ -191,7 +180,6 @@ if (contactForm) {
                     // Keep the default error message.
                 }
 
-
                 formStatus.textContent = errorMessage;
                 formStatus.classList.add("error");
 
@@ -205,7 +193,6 @@ if (contactForm) {
             formStatus.classList.add("error");
 
         }
-
 
         submitButton.disabled = false;
         submitButton.textContent = originalButtonText;
