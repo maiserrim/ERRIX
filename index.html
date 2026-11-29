@@ -1,73 +1,66 @@
 
 <!DOCTYPE html>
-<html lang="fr" dir="ltr">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#183b2d">
-    <meta name="description" content="Découvrez BABA ALI à Sousse : cuisine généreuse, pizzas et sandwichs.">
 
-    <title>BABA ALI | Restaurant à Sousse</title>
+    <meta name="description" content="ERRIX creates modern, responsive websites for businesses, brands and individuals.">
+    <meta name="theme-color" content="#0b1020">
+
+    <title>ERRIX | Your Vision. Our Digital Craft.</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="./style.css">
-    <script src="./script.js" defer></script>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 
 <body>
 
-    <!-- DEMO NOTICE -->
-    <div class="demo-notice">
-        <span data-i18n="demoNotice">Site conceptuel créé par ERRIX — non officiel.</span>
-        <a href="https://maiserrim.github.io/nova-web/" target="_blank" rel="noopener noreferrer">ERRIX ↗</a>
-    </div>
+    <!-- NAVIGATION -->
+    <header class="site-header">
 
-
-    <!-- HEADER -->
-    <header class="header">
         <nav class="navbar container">
 
-            <a href="#home" class="brand">
-                <span class="brand-mark">BA</span>
-                <span class="brand-name">
-                    BABA ALI
-                    <small>RESTAURANT</small>
-                </span>
+            <a href="#home" class="logo" aria-label="ERRIX home">
+                ERRIX<span>.</span>
             </a>
 
-            <button class="menu-toggle" id="menuToggle"
-                    type="button" aria-label="Open menu"
-                    aria-expanded="false" aria-controls="navLinks">
+            <button class="menu-toggle"
+                    id="menuToggle"
+                    type="button"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false"
+                    aria-controls="navLinks">
+
                 <span></span>
                 <span></span>
                 <span></span>
+
             </button>
 
             <div class="nav-links" id="navLinks">
 
-                <a href="#home" data-i18n="navHome">Accueil</a>
-                <a href="#story" data-i18n="navStory">Notre histoire</a>
-                <a href="#menu" data-i18n="navMenu">Menu</a>
-                <a href="#gallery" data-i18n="navGallery">Galerie</a>
-                <a href="#contact" data-i18n="navContact">Contact</a>
+                <a href="#home" class="nav-link active">Home</a>
 
-                <div class="language-switcher">
-                    <button type="button" class="lang-btn active" data-lang="fr">FR</button>
-                    <button type="button" class="lang-btn" data-lang="en">EN</button>
-                    <button type="button" class="lang-btn" data-lang="ar">AR</button>
-                </div>
+                <a href="#services" class="nav-link">Services</a>
 
-                <a class="nav-order"
-                   href="https://take.app/babalirest"
-                   target="_blank" rel="noopener noreferrer"
-                   data-i18n="orderNow">Commander ↗</a>
+                <a href="projects.html" class="nav-link">Some of Our Work</a>
+
+                <a href="#about" class="nav-link">About</a>
+
+                <a href="#contact" class="nav-cta">
+                    Let's Talk <span>↗</span>
+                </a>
 
             </div>
+
         </nav>
+
     </header>
 
 
@@ -76,550 +69,325 @@
         <!-- HERO -->
         <section class="hero" id="home">
 
-            <div class="hero-image"></div>
-            <div class="hero-overlay"></div>
+            <div class="hero-glow hero-glow-one"></div>
+            <div class="hero-glow hero-glow-two"></div>
 
             <div class="container hero-content">
 
-                <p class="eyebrow hero-eyebrow" data-i18n="heroEyebrow">
-                    BON GOÛT. BON MOMENT.
-                </p>
+                <div class="hero-label">
 
-                <h1 data-i18n="heroTitle">
-                    Le plaisir de bien manger.
+                    <span class="status-dot"></span>
+
+                    DIGITAL EXPERIENCES, BUILT WITH PURPOSE
+
+                </div>
+
+
+                <h1>
+                    Your vision.<br>
+                    Our <span class="gradient-text">digital craft.</span>
                 </h1>
 
-                <p class="hero-description" data-i18n="heroText">
-                    Des saveurs généreuses, des ingrédients soigneusement choisis
-                    et un moment à partager.
+
+                <p class="hero-description">
+
+                    We design and develop modern websites that help
+                    businesses stand out, connect with people and grow
+                    in the digital world.
+
                 </p>
 
-                <div class="hero-actions">
 
-                    <a href="#menu" class="button button-primary"
-                       data-i18n="discoverMenu">
-                        Découvrir le menu
+                <div class="hero-buttons">
+
+                    <a href="projects.html" class="primary-button">
+
+                        Some of Our Work <span>↗</span>
+
                     </a>
 
-                    <a href="#contact" class="button button-outline"
-                       data-i18n="findUs">
-                        Nous trouver
-                    </a>
+                    <a href="#contact" class="secondary-button">
 
-                </div>
-
-                <div class="hero-location">
-                    <span class="location-dot"></span>
-                    <span data-i18n="locationLabel">Sousse, Tunisie</span>
-                </div>
-
-            </div>
-
-            <a href="#story" class="scroll-indicator" aria-label="Scroll down">↓</a>
-
-        </section>
-
-
-        <!-- STORY -->
-        <section class="story section" id="story">
-
-            <div class="container story-grid">
-
-                <div class="story-images">
-
-                    <img
-                        class="story-main-image"
-                        src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1000&q=85"
-                        alt="Restaurant interior"
-                        loading="lazy"
-                    >
-
-                    <div class="story-image-note">
-                        <span class="note-symbol">✳</span>
-                        <span data-i18n="storyNote">Un moment à savourer</span>
-                    </div>
-
-                </div>
-
-                <div class="story-content">
-
-                    <p class="eyebrow" data-i18n="storyEyebrow">
-                        BIENVENUE CHEZ BABA ALI
-                    </p>
-
-                    <h2 data-i18n="storyTitle">
-                        La simplicité des bonnes choses.
-                    </h2>
-
-                    <p data-i18n="storyText1">
-                        Chez BABA ALI, chaque repas est une occasion de se retrouver
-                        autour de saveurs généreuses et de recettes appréciées.
-                    </p>
-
-                    <p data-i18n="storyText2">
-                        Que vous ayez envie d'un sandwich, d'une pizza ou d'un repas
-                        à partager, découvrez une adresse gourmande à Sousse.
-                    </p>
-
-                    <a href="#menu" class="text-link">
-                        <span data-i18n="exploreFood">Explorer nos spécialités</span>
-                        <span>↗</span>
-                    </a>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- HIGHLIGHTS -->
-        <section class="highlights">
-
-            <div class="container highlights-grid">
-
-                <div class="highlight">
-                    <span class="highlight-icon">✦</span>
-                    <h3 data-i18n="highlight1Title">Saveurs généreuses</h3>
-                    <p data-i18n="highlight1Text">Des plats faits pour être appréciés.</p>
-                </div>
-
-                <div class="highlight">
-                    <span class="highlight-icon">⌂</span>
-                    <h3 data-i18n="highlight2Title">À Sousse</h3>
-                    <p data-i18n="highlight2Text">Une adresse gourmande en ville.</p>
-                </div>
-
-                <div class="highlight">
-                    <span class="highlight-icon">♡</span>
-                    <h3 data-i18n="highlight3Title">À partager</h3>
-                    <p data-i18n="highlight3Text">Des moments simples autour d'un repas.</p>
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- MENU -->
-        <section class="menu-section section" id="menu">
-
-            <div class="container">
-
-                <div class="section-heading centered">
-
-                    <p class="eyebrow" data-i18n="menuEyebrow">À DÉCOUVRIR</p>
-
-                    <h2 data-i18n="menuTitle">Nos incontournables</h2>
-
-                    <p data-i18n="menuSubtitle">
-                        Quelques idées pour vous mettre en appétit.
-                    </p>
-
-                </div>
-
-
-                <div class="menu-grid">
-
-                    <article class="menu-card">
-
-                        <div class="menu-card-image">
-
-                            <img
-                                src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=85"
-                                alt="Sandwich"
-                                loading="lazy"
-                            >
-
-                            <span class="menu-number">01</span>
-
-                        </div>
-
-                        <div class="menu-card-content">
-
-                            <div class="menu-card-title">
-                                <h3 data-i18n="dish1">Sandwich Escalope</h3>
-                                <span class="price">5.000 DT</span>
-                            </div>
-
-                            <p data-i18n="dish1Text">
-                                Un sandwich généreux pour une pause gourmande.
-                            </p>
-
-                        </div>
-
-                    </article>
-
-
-                    <article class="menu-card">
-
-                        <div class="menu-card-image">
-
-                            <img
-                                src="https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&w=800&q=85"
-                                alt="Pizza"
-                                loading="lazy"
-                            >
-
-                            <span class="menu-number">02</span>
-
-                        </div>
-
-                        <div class="menu-card-content">
-
-                            <div class="menu-card-title">
-                                <h3 data-i18n="dish2">Pizza au thon</h3>
-                                <span class="price">12.000 DT</span>
-                            </div>
-
-                            <p data-i18n="dish2Text">
-                                Une pizza savoureuse à partager ou à déguster seul.
-                            </p>
-
-                        </div>
-
-                    </article>
-
-
-                    <article class="menu-card">
-
-                        <div class="menu-card-image">
-
-                            <img
-                                src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=85"
-                                alt="Food"
-                                loading="lazy"
-                            >
-
-                            <span class="menu-number">03</span>
-
-                        </div>
-
-                        <div class="menu-card-content">
-
-                            <div class="menu-card-title">
-                                <h3 data-i18n="dish3">Makloub Escalope</h3>
-                                <span class="price">6.000 DT</span>
-                            </div>
-
-                            <p data-i18n="dish3Text">
-                                Une option gourmande et généreuse.
-                            </p>
-
-                        </div>
-
-                    </article>
-
-                </div>
-
-                <p class="menu-disclaimer" data-i18n="menuDisclaimer">
-                    Menu et prix affichés à titre indicatif dans cette démonstration.
-                </p>
-
-                <div class="menu-action">
-
-                    <a href="https://take.app/babalirest"
-                       target="_blank" rel="noopener noreferrer"
-                       class="button button-dark">
-
-                        <span data-i18n="orderOnline">Commander en ligne</span>
-                        <span>↗</span>
+                        Start a project
 
                     </a>
 
                 </div>
 
-            </div>
 
-        </section>
+                <div class="hero-bottom">
 
+                    <span>DESIGN</span>
 
-        <!-- CTA -->
-        <section class="cta-section">
+                    <span class="hero-line"></span>
 
-            <div class="cta-background"></div>
+                    <span>DEVELOPMENT</span>
 
-            <div class="container cta-content">
+                    <span class="hero-line"></span>
 
-                <p class="eyebrow" data-i18n="ctaEyebrow">UNE PETITE ENVIE ?</p>
+                    <span>DIGITAL CRAFT</span>
 
-                <h2 data-i18n="ctaTitle">
-                    Votre prochain repas vous attend.
-                </h2>
-
-                <p data-i18n="ctaText">
-                    Découvrez le menu et passez votre commande.
-                </p>
-
-                <a href="https://take.app/babalirest"
-                   target="_blank" rel="noopener noreferrer"
-                   class="button button-light">
-
-                    <span data-i18n="ctaButton">Voir les commandes</span>
-                    <span>↗</span>
-
-                </a>
+                </div>
 
             </div>
 
         </section>
 
 
-        <!-- GALLERY -->
-        <section class="gallery-section section" id="gallery">
+
+        <!-- SERVICES -->
+        <section class="section services-section" id="services">
 
             <div class="container">
 
                 <div class="section-heading">
 
-                    <p class="eyebrow" data-i18n="galleryEyebrow">EN IMAGES</p>
+                    <p class="eyebrow">WHAT WE DO</p>
 
-                    <h2 data-i18n="galleryTitle">Un aperçu gourmand.</h2>
+                    <h2>
+                        Digital solutions<br>
+                        for <span>real growth.</span>
+                    </h2>
 
-                    <p data-i18n="gallerySubtitle">
-                        Découvrez quelques images d'ambiance et de cuisine.
+                    <p>
+
+                        From the first idea to the final launch,
+                        we help bring your online presence to life.
+
                     </p>
 
                 </div>
 
 
-                <div class="gallery-grid">
+                <div class="services-grid">
 
-                    <img
-                        src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1000&q=85"
-                        alt="Pizza"
-                        loading="lazy"
-                    >
 
-                    <img
-                        src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=85"
-                        alt="Burger"
-                        loading="lazy"
-                    >
+                    <article class="service-card">
 
-                    <img
-                        src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=800&q=85"
-                        alt="Fresh food"
-                        loading="lazy"
-                    >
+                        <div class="service-number">01</div>
 
-                    <img
-                        src="https://images.unsplash.com/photo-1548369937-47519962c11a?auto=format&fit=crop&w=800&q=85"
-                        alt="Pizza slices"
-                        loading="lazy"
-                    >
+                        <div class="service-icon">✳</div>
+
+                        <h3>Website Design</h3>
+
+                        <p>
+
+                            Clean, modern and user-friendly designs
+                            that give your brand a strong first impression.
+
+                        </p>
+
+                        <span class="service-arrow">↗</span>
+
+                    </article>
+
+
+
+                    <article class="service-card featured-service">
+
+                        <div class="service-number">02</div>
+
+                        <div class="service-icon">⌘</div>
+
+                        <h3>Web Development</h3>
+
+                        <p>
+
+                            Responsive websites built to work smoothly
+                            across phones, tablets and computers.
+
+                        </p>
+
+                        <span class="service-arrow">↗</span>
+
+                    </article>
+
+
+
+                    <article class="service-card">
+
+                        <div class="service-number">03</div>
+
+                        <div class="service-icon">↻</div>
+
+                        <h3>Website Redesign</h3>
+
+                        <p>
+
+                            Give your existing website a fresh look,
+                            better experience and more modern feel.
+
+                        </p>
+
+                        <span class="service-arrow">↗</span>
+
+                    </article>
+
 
                 </div>
-
-                <p class="gallery-disclaimer" data-i18n="galleryDisclaimer">
-                    Images illustratives — elles ne représentent pas nécessairement
-                    les plats ou les locaux du restaurant.
-                </p>
 
             </div>
 
         </section>
 
 
-        <!-- CONTACT -->
-        <section class="contact-section section" id="contact">
 
-            <div class="container contact-grid">
+        <!-- SOME OF OUR WORK -->
+        <section class="section projects-section" id="projects">
 
+            <div class="container">
 
-                <!-- CONTACT INFORMATION -->
-                <div class="contact-content">
+                <div class="projects-heading">
 
-                    <p class="eyebrow" data-i18n="contactEyebrow">
-                        VENEZ NOUS VOIR
-                    </p>
+                    <div class="section-heading">
 
-                    <h2 data-i18n="contactTitle">
-                        On vous attend chez BABA ALI.
-                    </h2>
+                        <p class="eyebrow">OUR PROJECTS</p>
 
-                    <p data-i18n="contactText">
-                        Retrouvez-nous à Sousse ou passez votre commande en ligne.
-                    </p>
+                        <h2>
+                            Some of<br>
+                            <span>our work.</span>
+                        </h2>
 
+                        <p>
 
-                    <div class="contact-details">
+                            Explore the websites and digital experiences
+                            we've been creating.
 
-                        <div class="contact-detail">
-                            <span class="detail-icon">⌖</span>
-                            <div>
-                                <h3 data-i18n="addressLabel">Adresse</h3>
-                                <p>RJGQ+78G, Sousse, Tunisie</p>
-                            </div>
-                        </div>
-
-                        <div class="contact-detail">
-                            <span class="detail-icon">☎</span>
-                            <div>
-                                <h3 data-i18n="phoneLabel">Téléphone</h3>
-                                <a href="tel:+21627118018">+216 27 118 018</a>
-                            </div>
-                        </div>
-
-                        <div class="contact-detail">
-                            <span class="detail-icon">↗</span>
-                            <div>
-                                <h3 data-i18n="orderLabel">Commande en ligne</h3>
-                                <a href="https://take.app/babalirest"
-                                   target="_blank" rel="noopener noreferrer"
-                                   data-i18n="orderLink">
-                                    Accéder à la commande
-                                </a>
-                            </div>
-                        </div>
+                        </p>
 
                     </div>
 
+                </div>
 
-                    <a class="button button-dark"
-                       href="https://www.google.com/maps/search/?api=1&query=RJGQ%2B78G%2C%20Sousse%2C%20Tunisia"
-                       target="_blank" rel="noopener noreferrer">
 
-                        <span data-i18n="directions">Obtenir l'itinéraire</span>
-                        <span>↗</span>
+                <div class="portfolio-note">
+
+                    <span class="portfolio-note-icon">✦</span>
+
+                    <p>
+
+                        Discover our projects and explore what
+                        we've been working on.
+
+                    </p>
+
+                    <a href="projects.html">
+
+                        Explore our work ↗
 
                     </a>
 
                 </div>
 
 
-                <!-- CONTACT FORM -->
-                <div class="contact-form-wrapper">
+            </div>
 
-                    <div class="form-heading">
+        </section>
 
-                        <p class="eyebrow" data-i18n="formEyebrow">CONTACT</p>
 
-                        <h3 data-i18n="formTitle">
-                            Envoyez-nous un message.
-                        </h3>
 
-                        <p data-i18n="formDescription">
-                            Une question ou une demande ? Écrivez-nous.
-                        </p>
+        <!-- ABOUT -->
+        <section class="section about-section" id="about">
+
+            <div class="container about-grid">
+
+
+                <div class="about-visual">
+
+                    <div class="about-orbit orbit-one"></div>
+
+                    <div class="about-orbit orbit-two"></div>
+
+
+                    <div class="about-center">
+
+                        <span>E</span>
+
+                        <p>ERRIX</p>
 
                     </div>
 
 
-                    <form
-                        id="babaAliContactForm"
-                        action="https://formspree.io/f/mkjraabj"
-                        method="POST"
-                    >
+                    <div class="about-floating floating-one">
+                        DESIGN
+                    </div>
 
-                        <input type="hidden" name="_subject"
-                               value="New message from BABA ALI website">
+                    <div class="about-floating floating-two">
+                        CODE
+                    </div>
 
-                        <input type="hidden" name="website"
-                               value="BABA ALI">
+                    <div class="about-floating floating-three">
+                        CREATE
+                    </div>
 
-
-                        <!-- SPAM PROTECTION -->
-                        <div class="honeypot" aria-hidden="true">
-                            <label for="contactWebsite">Leave this empty</label>
-                            <input
-                                type="text"
-                                id="contactWebsite"
-                                name="_gotcha"
-                                tabindex="-1"
-                                autocomplete="off"
-                            >
-                        </div>
+                </div>
 
 
-                        <!-- NAME -->
-                        <div class="form-group">
 
-                            <label for="visitorName" data-i18n="formName">
-                                Votre nom *
-                            </label>
+                <div class="about-content">
 
-                            <input
-                                type="text"
-                                id="visitorName"
-                                name="name"
-                                placeholder="Votre nom"
-                                required
-                                minlength="2"
-                                maxlength="100"
-                            >
-
-                        </div>
+                    <p class="eyebrow">A LITTLE ABOUT US</p>
 
 
-                        <!-- EMAIL -->
-                        <div class="form-group">
+                    <h2>
 
-                            <label for="visitorEmail" data-i18n="formEmail">
-                                Adresse e-mail *
-                            </label>
+                        We turn ideas into<br>
 
-                            <input
-                                type="email"
-                                id="visitorEmail"
-                                name="email"
-                                placeholder="vous@exemple.com"
-                                required
-                            >
+                        <span>digital reality.</span>
+
+                    </h2>
+
+
+                    <p>
+
+                        ERRIX is a growing digital web studio focused
+                        on creating thoughtful, modern and accessible
+                        websites.
+
+                    </p>
+
+
+                    <p>
+
+                        We believe every business deserves a strong
+                        online presence. Our goal is to make that
+                        possible through creative design, clean code
+                        and attention to detail.
+
+                    </p>
+
+
+                    <div class="about-values">
+
+
+                        <div>
+
+                            <span>01</span>
+
+                            <p>Creative thinking</p>
 
                         </div>
 
 
-                        <!-- PHONE -->
-                        <div class="form-group">
+                        <div>
 
-                            <label for="visitorPhone" data-i18n="formPhone">
-                                Numéro de téléphone
-                            </label>
+                            <span>02</span>
 
-                            <input
-                                type="tel"
-                                id="visitorPhone"
-                                name="phone"
-                                placeholder="+216 XX XXX XXX"
-                            >
+                            <p>Modern development</p>
 
                         </div>
 
 
-                        <!-- MESSAGE -->
-                        <div class="form-group">
+                        <div>
 
-                            <label for="visitorMessage" data-i18n="formMessage">
-                                Votre message *
-                            </label>
+                            <span>03</span>
 
-                            <textarea
-                                id="visitorMessage"
-                                name="message"
-                                rows="5"
-                                placeholder="Écrivez votre message..."
-                                required
-                                minlength="5"
-                                maxlength="5000"
-                            ></textarea>
+                            <p>Purposeful design</p>
 
                         </div>
 
 
-                        <!-- SUBMIT -->
-                        <button type="submit"
-                                class="button button-dark form-submit">
-
-                            <span data-i18n="formSubmit">
-                                Envoyer le message
-                            </span>
-
-                            <span>↗</span>
-
-                        </button>
-
-                    </form>
+                    </div>
 
                 </div>
 
@@ -627,7 +395,249 @@
 
         </section>
 
+
+
+        <!-- CONTACT -->
+        <section class="section contact-section" id="contact">
+
+            <div class="container">
+
+
+                <div class="contact-intro">
+
+                    <p class="eyebrow">HAVE A PROJECT IN MIND?</p>
+
+
+                    <h2>
+
+                        Let's build<br>
+
+                        <span>something great.</span>
+
+                    </h2>
+
+
+                    <p>
+
+                        Tell us about your idea.
+                        Let's make it happen.
+
+                    </p>
+
+                </div>
+
+
+
+                <!-- CONTACT FORM -->
+                <form class="contact-form"
+                      action="https://formspree.io/f/xqpqoopj"
+                      method="POST"
+                      id="contactForm">
+
+
+                    <input type="hidden"
+                           name="_subject"
+                           value="New project inquiry — ERRIX">
+
+
+                    <!-- SPAM PROTECTION -->
+                    <div class="honeypot" aria-hidden="true">
+
+                        <label for="website">
+                            Leave this field empty
+                        </label>
+
+                        <input type="text"
+                               id="website"
+                               name="_gotcha"
+                               tabindex="-1"
+                               autocomplete="off">
+
+                    </div>
+
+
+
+                    <div class="form-grid">
+
+
+                        <!-- NAME -->
+                        <div class="form-group">
+
+                            <label for="name">
+                                Full name *
+                            </label>
+
+                            <input type="text"
+                                   id="name"
+                                   name="name"
+                                   placeholder="Your full name"
+                                   autocomplete="name"
+                                   required>
+
+                        </div>
+
+
+
+                        <!-- EMAIL -->
+                        <div class="form-group">
+
+                            <label for="email">
+                                Email address *
+                            </label>
+
+                            <input type="email"
+                                   id="email"
+                                   name="email"
+                                   placeholder="you@example.com"
+                                   autocomplete="email"
+                                   required>
+
+                        </div>
+
+
+
+                        <!-- PHONE -->
+                        <div class="form-group">
+
+                            <label for="phone">
+                                Phone number *
+                            </label>
+
+                            <input type="tel"
+                                   id="phone"
+                                   name="phone"
+                                   placeholder="+216 XX XXX XXX"
+                                   autocomplete="tel"
+                                   required>
+
+                        </div>
+
+
+
+                        <!-- BUSINESS -->
+                        <div class="form-group">
+
+                            <label for="business">
+                                Business name
+                            </label>
+
+                            <input type="text"
+                                   id="business"
+                                   name="business"
+                                   placeholder="Your business name (optional)"
+                                   autocomplete="organization">
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <!-- SERVICE -->
+                    <div class="form-group">
+
+                        <label for="service">
+                            What service do you need? *
+                        </label>
+
+
+                        <select id="service"
+                                name="service"
+                                required>
+
+                            <option value="" disabled selected>
+                                Select a service
+                            </option>
+
+                            <option value="Website Design">
+                                Website Design
+                            </option>
+
+                            <option value="Web Development">
+                                Web Development
+                            </option>
+
+                            <option value="Website Redesign">
+                                Website Redesign
+                            </option>
+
+                            <option value="Other">
+                                Other
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <!-- MESSAGE -->
+                    <div class="form-group">
+
+                        <label for="message">
+                            Tell us about your project *
+                        </label>
+
+
+                        <textarea id="message"
+                                  name="message"
+                                  rows="6"
+                                  placeholder="Describe your idea, what you need and what you have in mind..."
+                                  required></textarea>
+
+                    </div>
+
+
+
+                    <!-- SUBMIT -->
+                    <button type="submit"
+                            class="primary-button submit-button"
+                            id="submitButton">
+
+                        Send project inquiry <span>↗</span>
+
+                    </button>
+
+
+                    <p id="formStatus"
+                       class="form-status"
+                       role="status"
+                       aria-live="polite"></p>
+
+
+                    <p class="form-privacy">
+
+                        Your information will only be used to respond
+                        to your inquiry.
+
+                    </p>
+
+
+                </form>
+
+
+
+                <p class="contact-email">
+
+                    Prefer email?
+
+                    <a href="mailto:errix.contact@gmail.com">
+
+                        errix.contact@gmail.com
+
+                    </a>
+
+                </p>
+
+
+            </div>
+
+        </section>
+
+
     </main>
+
 
 
     <!-- FOOTER -->
@@ -635,54 +645,60 @@
 
         <div class="container">
 
-            <div class="footer-main">
 
-                <a href="#home" class="brand footer-brand">
+            <div class="footer-top">
 
-                    <span class="brand-mark">BA</span>
 
-                    <span class="brand-name">
-                        BABA ALI
-                        <small>RESTAURANT</small>
-                    </span>
+                <a href="#home" class="logo footer-logo">
+
+                    ERRIX<span>.</span>
 
                 </a>
 
-                <p data-i18n="footerText">
-                    De bons moments commencent autour d'un bon repas.
+
+                <p>
+
+                    Your vision. Our digital craft.
+
                 </p>
 
-                <a href="#home" class="back-top" data-i18n="backTop">
-                    Retour en haut ↑
+
+                <a href="#home" class="back-to-top">
+
+                    Back to top ↑
+
                 </a>
 
+
             </div>
+
 
 
             <div class="footer-bottom">
 
+
                 <p>
-                    © <span id="currentYear"></span> BABA ALI.
-                </p>
 
-                <p class="footer-credit">
-
-                    <span data-i18n="createdBy">
-                        Concept de démonstration créé par
-                    </span>
-
-                    <a href="https://maiserrim.github.io/nova-web/"
-                       target="_blank" rel="noopener noreferrer">
-                        ERRIX
-                    </a>
+                    © <span id="currentYear"></span> ERRIX.
+                    All rights reserved.
 
                 </p>
+
+
+                <a href="mailto:errix.contact@gmail.com">
+
+                    Get in touch ↗
+
+                </a>
+
 
             </div>
+
 
         </div>
 
     </footer>
+
 
 </body>
 </html>
