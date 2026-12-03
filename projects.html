@@ -1,13 +1,12 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Explore selected projects by ERRIX.">
+    <meta name="description" content="Explore selected web design and development projects by ERRIX.">
     <meta name="theme-color" content="#0b1020">
 
-    <title>Some of Our Work | ERRIX</title>
+    <title>Selected Projects | ERRIX</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,14 +14,376 @@
 
     <link rel="stylesheet" href="./style.css">
     <script src="./script.js" defer></script>
+
+    <style>
+        :root {
+            --portfolio-bg: #0b1020;
+            --portfolio-panel: #111a30;
+            --portfolio-blue: #6d8aff;
+            --portfolio-text: #f4f6fc;
+            --portfolio-muted: #9ba8c0;
+            --portfolio-line: rgba(255, 255, 255, 0.11);
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background: var(--portfolio-bg);
+        }
+
+        body.projects-page {
+            margin: 0;
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: var(--portfolio-text);
+            background:
+                radial-gradient(ellipse at 82% 15%, rgba(49, 94, 251, 0.13), transparent 34rem),
+                radial-gradient(ellipse at 4% 62%, rgba(49, 94, 251, 0.07), transparent 30rem),
+                var(--portfolio-bg);
+        }
+
+        .projects-page .site-header {
+            background: rgba(11, 16, 32, 0.82);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+        }
+
+        .portfolio-main {
+            position: relative;
+            isolation: isolate;
+            min-height: calc(100vh - 180px);
+            padding: 155px 0 105px;
+        }
+
+        .portfolio-container {
+            width: min(1160px, calc(100% - 52px));
+            margin: 0 auto;
+        }
+
+        .portfolio-heading {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(230px, 350px);
+            align-items: end;
+            gap: 44px;
+            margin-bottom: 54px;
+        }
+
+        .portfolio-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 11px;
+            margin: 0 0 22px;
+            color: #9eacc5;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+        }
+
+        .portfolio-eyebrow::before {
+            content: "";
+            width: 23px;
+            height: 1px;
+            background: var(--portfolio-blue);
+        }
+
+        .portfolio-heading h1 {
+            margin: 0;
+            color: var(--portfolio-text);
+            font-family: "Space Grotesk", sans-serif;
+            font-size: clamp(48px, 7vw, 82px);
+            font-weight: 600;
+            line-height: 0.98;
+            letter-spacing: -0.075em;
+        }
+
+        .portfolio-heading h1 span {
+            color: var(--portfolio-blue);
+        }
+
+        .portfolio-heading-copy {
+            margin: 0 0 5px;
+            color: var(--portfolio-muted);
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .portfolio-heading-copy strong {
+            color: #e8edfa;
+            font-weight: 600;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 26px;
+        }
+
+        .portfolio-card {
+            position: relative;
+            display: block;
+            min-width: 0;
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+            isolation: isolate;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 17px;
+            background: var(--portfolio-panel);
+            color: var(--portfolio-text);
+            text-decoration: none;
+            box-shadow: 0 18px 55px rgba(0, 0, 0, 0.2);
+            transform: translateZ(0);
+            transition: border-color 260ms ease, transform 360ms ease, box-shadow 360ms ease;
+        }
+
+        .portfolio-card:hover {
+            border-color: rgba(109, 138, 255, 0.72);
+            box-shadow: 0 28px 75px rgba(0, 0, 0, 0.36), 0 0 0 1px rgba(109, 138, 255, 0.12);
+            transform: translateY(-6px);
+        }
+
+        .portfolio-card:focus-visible {
+            outline: 3px solid var(--portfolio-blue);
+            outline-offset: 5px;
+        }
+
+        .portfolio-card-image {
+            position: absolute;
+            inset: 0;
+            z-index: -2;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            background: #18233e;
+            transition: transform 800ms cubic-bezier(0.2, 0.7, 0.2, 1), filter 450ms ease;
+        }
+
+        .portfolio-card:hover .portfolio-card-image {
+            transform: scale(1.055);
+            filter: saturate(1.06);
+        }
+
+        .portfolio-card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background:
+                linear-gradient(180deg, rgba(7, 12, 25, 0.24) 0%, rgba(7, 12, 25, 0.02) 34%, rgba(7, 12, 25, 0.88) 100%),
+                linear-gradient(90deg, rgba(7, 12, 25, 0.16), transparent 62%);
+            transition: background 300ms ease;
+        }
+
+        .portfolio-card:hover::after {
+            background:
+                linear-gradient(180deg, rgba(7, 12, 25, 0.32) 0%, rgba(7, 12, 25, 0.05) 35%, rgba(7, 12, 25, 0.94) 100%),
+                linear-gradient(90deg, rgba(7, 12, 25, 0.2), transparent 62%);
+        }
+
+        .portfolio-card-content {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: clamp(20px, 3vw, 33px);
+        }
+
+        .portfolio-card-top,
+        .portfolio-card-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .portfolio-card-number {
+            color: rgba(255, 255, 255, 0.92);
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.16em;
+        }
+
+        .portfolio-card-type {
+            display: inline-flex;
+            align-items: center;
+            min-height: 30px;
+            padding: 0 12px;
+            border: 1px solid rgba(255, 255, 255, 0.32);
+            border-radius: 999px;
+            color: rgba(255, 255, 255, 0.95);
+            background: rgba(9, 15, 30, 0.3);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 0.13em;
+        }
+
+        .portfolio-card-label {
+            margin: 0 0 10px;
+            color: #b9c7ff;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+        }
+
+        .portfolio-card-title {
+            margin: 0;
+            color: #fff;
+            font-family: "Space Grotesk", sans-serif;
+            font-size: clamp(31px, 4.2vw, 49px);
+            font-weight: 700;
+            line-height: 1;
+            letter-spacing: -0.065em;
+        }
+
+        .portfolio-card-title span {
+            color: var(--portfolio-blue);
+        }
+
+        .portfolio-card-description {
+            margin: 11px 0 0;
+            color: rgba(255, 255, 255, 0.78);
+            font-size: 12px;
+            line-height: 1.65;
+        }
+
+        .portfolio-card-action {
+            display: grid;
+            width: 47px;
+            height: 47px;
+            flex: 0 0 47px;
+            place-items: center;
+            border: 1px solid rgba(255, 255, 255, 0.62);
+            border-radius: 50%;
+            color: #fff;
+            background: rgba(9, 15, 30, 0.18);
+            backdrop-filter: blur(8px);
+            font-size: 20px;
+            transition: background 260ms ease, border-color 260ms ease, transform 260ms ease;
+        }
+
+        .portfolio-card:hover .portfolio-card-action {
+            border-color: #315efb;
+            background: #315efb;
+            transform: rotate(45deg);
+        }
+
+        .portfolio-card-footer {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 9px 17px;
+            margin-top: 17px;
+            color: #8492ac;
+            font-size: 9px;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .portfolio-card-footer span + span::before {
+            content: "";
+            display: inline-block;
+            width: 3px;
+            height: 3px;
+            margin: 0 17px 2px 0;
+            border-radius: 50%;
+            background: #6d8aff;
+        }
+
+        .portfolio-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            margin-top: 86px;
+            padding: 27px 0 0;
+            border-top: 1px solid var(--portfolio-line);
+        }
+
+        .portfolio-bottom p {
+            margin: 0;
+            color: #a3aec3;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .portfolio-bottom strong {
+            color: #f4f6fc;
+            font-weight: 600;
+        }
+
+        .portfolio-contact-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            color: #dce4ff;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            white-space: nowrap;
+            transition: color 220ms ease;
+        }
+
+        .portfolio-contact-link:hover {
+            color: var(--portfolio-blue);
+        }
+
+        .portfolio-contact-link span {
+            color: var(--portfolio-blue);
+            font-size: 17px;
+        }
+
+        .projects-page .footer {
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        @media (max-width: 800px) {
+            .portfolio-main { padding-top: 130px; }
+            .portfolio-heading { grid-template-columns: 1fr; gap: 20px; margin-bottom: 40px; }
+            .portfolio-heading-copy { max-width: 520px; }
+            .portfolio-grid { gap: 18px; }
+            .portfolio-card-content { padding: 21px; }
+            .portfolio-card-title { font-size: clamp(27px, 4vw, 38px); }
+            .portfolio-card-action { width: 41px; height: 41px; flex-basis: 41px; }
+        }
+
+        @media (max-width: 600px) {
+            .portfolio-container { width: min(100% - 36px, 470px); }
+            .portfolio-main { padding: 112px 0 72px; }
+            .portfolio-heading h1 { font-size: clamp(46px, 13vw, 65px); }
+            .portfolio-heading-copy { font-size: 13px; }
+            .portfolio-grid { grid-template-columns: 1fr; gap: 28px; }
+            .portfolio-card { aspect-ratio: 1 / 1; border-radius: 14px; }
+            .portfolio-card-content { padding: 24px; }
+            .portfolio-card-title { font-size: clamp(36px, 10vw, 46px); }
+            .portfolio-card-footer { margin-top: 12px; font-size: 8px; }
+            .portfolio-bottom { align-items: flex-start; flex-direction: column; gap: 18px; margin-top: 58px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+            }
+        }
+    </style>
 </head>
 
 <body class="projects-page">
 
+    <!-- HEADER -->
     <header class="site-header">
         <nav class="navbar container">
-
-            <a href="./index.html" class="logo">
+            <a href="./index.html" class="logo" aria-label="ERRIX home">
                 ERRIX<span>.</span>
             </a>
 
@@ -42,145 +403,124 @@
                 <a href="./index.html#services" class="nav-link">Services</a>
                 <a href="./projects.html" class="nav-link active">Some of Our Work</a>
                 <a href="./index.html#about" class="nav-link">About</a>
-                <a href="./index.html#contact" class="nav-cta">
-                    Let's Talk <span>↗</span>
-                </a>
+                <a href="./index.html#contact" class="nav-cta">Let's Talk <span>↗</span></a>
             </div>
-
         </nav>
     </header>
 
-    <main>
+    <!-- PROJECTS -->
+    <main class="portfolio-main">
+        <div class="portfolio-container">
 
-        <section class="work-page">
-            <div class="container">
-
-                <a href="./index.html" class="back-link">
-                    ← Back to home
-                </a>
-
-                <div class="work-heading">
-                    <p class="eyebrow">ERRIX / SELECTED PROJECTS</p>
-
-                    <h1>
-                        Some of<br>
-                        <span>our work.</span>
-                    </h1>
-
-                    <p class="work-intro">
-                        A collection of digital experiences,
-                        thoughtfully designed and built with purpose.
-                    </p>
+            <section class="portfolio-heading" aria-labelledby="portfolio-title">
+                <div>
+                    <p class="portfolio-eyebrow">ERRIX / SELECTED PROJECTS</p>
+                    <h1 id="portfolio-title">Digital work,<br><span>made with purpose.</span></h1>
                 </div>
 
-                <section class="work-grid" aria-label="Our projects">
+                <p class="portfolio-heading-copy">
+                    A closer look at selected <strong>website concepts</strong> by ERRIX —
+                    designed around each brand, its audience and the experience it deserves.
+                </p>
+            </section>
 
-                    <!-- BABA ALI -->
-                    <a class="project-card"
+            <section class="portfolio-grid" aria-label="Selected ERRIX projects">
+
+                <!-- BABA ALI -->
+                <div>
+                    <a class="portfolio-card"
                        href="./projects/baba-ali/BABA%20ALI/"
-                       aria-label="Explore BABA ALI">
-
+                       aria-label="Explore the BABA ALI website concept">
                         <img
-                            class="project-card-image"
-                            src="https://img02.restaurantguru.com/c426-Restaurant-BABA-ALI-Sousse-dishes.jpg"
-                            alt="Food at Restaurant BABA ALI in Sousse"
+                            class="portfolio-card-image"
+                            src="https://travelpal-places-prod.s3.amazonaws.com/places/1gw0qMtg_58tXV3kIcjUO7dWwGx/photos/google/webp/13f9e37f5d12880f68a6e06f.webp"
+                            alt="Photo of Restaurant BABA ALI in Sousse"
                             loading="lazy">
 
-                        <div class="project-card-overlay">
-
-                            <div class="project-card-top">
-                                <span class="project-index">01 / 02</span>
-                                <span class="project-category">RESTAURANT</span>
+                        <div class="portfolio-card-content">
+                            <div class="portfolio-card-top">
+                                <span class="portfolio-card-number">01 / 02</span>
+                                <span class="portfolio-card-type">FOOD & HOSPITALITY</span>
                             </div>
 
-                            <div class="project-card-bottom">
+                            <div class="portfolio-card-bottom">
                                 <div>
-                                    <p class="project-label">DIGITAL EXPERIENCE</p>
-                                    <h2>BABA ALI<span>.</span></h2>
-                                    <p class="project-description">
-                                        Restaurant Website · Sousse
-                                    </p>
+                                    <p class="portfolio-card-label">WEBSITE CONCEPT</p>
+                                    <h2 class="portfolio-card-title">BABA ALI<span>.</span></h2>
+                                    <p class="portfolio-card-description">A digital home for a local restaurant in Sousse.</p>
                                 </div>
-
-                                <span class="project-arrow">↗</span>
+                                <span class="portfolio-card-action" aria-hidden="true">↗</span>
                             </div>
-
                         </div>
                     </a>
 
-
-                    <!-- MOMENTO -->
-                    <a class="project-card"
-                       href="./projects/momento%20cafe-resto/"
-                       aria-label="Explore MOMENTO">
-
-                        <img
-                            class="project-card-image"
-                            src="https://blasa.shop/cdn/EbLQej0LxdhHmV0TXIi2G/hero.webp"
-                            alt="Momento café and restaurant in Sousse"
-                            loading="lazy">
-
-                        <div class="project-card-overlay">
-
-                            <div class="project-card-top">
-                                <span class="project-index">02 / 02</span>
-                                <span class="project-category">CAFÉ & RESTO</span>
-                            </div>
-
-                            <div class="project-card-bottom">
-                                <div>
-                                    <p class="project-label">DIGITAL EXPERIENCE</p>
-                                    <h2>MOMENTO<span>.</span></h2>
-                                    <p class="project-description">
-                                        Café & Restaurant Website · Sousse
-                                    </p>
-                                </div>
-
-                                <span class="project-arrow">↗</span>
-                            </div>
-
-                        </div>
-                    </a>
-
-                </section>
-
-                <div class="work-closing">
-                    <span></span>
-                    <p>MORE PROJECTS. MORE POSSIBILITIES.</p>
-                    <span></span>
+                    <div class="portfolio-card-footer">
+                        <span>Web design</span>
+                        <span>Development</span>
+                        <span>FR / EN / AR</span>
+                    </div>
                 </div>
 
-            </div>
-        </section>
+                <!-- MOMENTO -->
+                <div>
+                    <a class="portfolio-card"
+                       href="./projects/momento%20cafe-resto/"
+                       aria-label="Explore the MOMENTO website concept">
+                        <img
+                            class="portfolio-card-image"
+                            src="https://media.thunder-express.com/public/SuppliersCouverture/74318572-ad44-481e-87b1-155fab12adbc.jpg"
+                            alt="Breakfast and coffee at Momento Café Resto in Sousse"
+                            loading="lazy">
 
+                        <div class="portfolio-card-content">
+                            <div class="portfolio-card-top">
+                                <span class="portfolio-card-number">02 / 02</span>
+                                <span class="portfolio-card-type">CAFÉ & RESTAURANT</span>
+                            </div>
+
+                            <div class="portfolio-card-bottom">
+                                <div>
+                                    <p class="portfolio-card-label">WEBSITE CONCEPT</p>
+                                    <h2 class="portfolio-card-title">MOMENTO<span>.</span></h2>
+                                    <p class="portfolio-card-description">A refined online experience for coffee, brunch and dining.</p>
+                                </div>
+                                <span class="portfolio-card-action" aria-hidden="true">↗</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <div class="portfolio-card-footer">
+                        <span>Web design</span>
+                        <span>Development</span>
+                        <span>FR / EN</span>
+                    </div>
+                </div>
+
+            </section>
+
+            <section class="portfolio-bottom" aria-label="Start a project">
+                <p><strong>Have an idea in mind?</strong><br>Let's turn it into a digital experience.</p>
+                <a class="portfolio-contact-link" href="./index.html#contact">
+                    Start a project <span>↗</span>
+                </a>
+            </section>
+
+        </div>
     </main>
 
+    <!-- FOOTER -->
     <footer class="footer">
         <div class="container">
-
             <div class="footer-top">
-                <a href="./index.html" class="logo">
-                    ERRIX<span>.</span>
-                </a>
-
+                <a href="./index.html" class="logo">ERRIX<span>.</span></a>
                 <p>Your vision. Our digital craft.</p>
-
-                <a href="./index.html" class="back-to-top">
-                    Back to home ↑
-                </a>
+                <a href="./index.html" class="back-to-top">Back to home ↑</a>
             </div>
 
             <div class="footer-bottom">
-                <p>
-                    © <span id="currentYear"></span> ERRIX.
-                    All rights reserved.
-                </p>
-
-                <a href="mailto:errix.contact@gmail.com">
-                    Get in touch ↗
-                </a>
+                <p>© <span id="currentYear"></span> ERRIX. All rights reserved.</p>
+                <a href="mailto:errix.contact@gmail.com">Get in touch ↗</a>
             </div>
-
         </div>
     </footer>
 
