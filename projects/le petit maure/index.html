@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#123e9a">
+  <meta name="description" content="Le Petit Café Maure, une pause de caractère au cœur de la médina de Sousse. Café turc, thé à la menthe et douceurs dans un décor tunisien haut en couleur.">
+  <title>Le Petit Café Maure — Une pause au cœur de la médina</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="site-shell">
+    <header class="header" id="top">
+      <a class="brand" href="#top" aria-label="Le Petit Café Maure — accueil">
+        <span class="brand-mark" aria-hidden="true">م</span>
+        <span class="brand-name">LE PETIT<br><b>CAFÉ MAURE</b></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">
+        <span></span><span></span>
+      </button>
+      <nav class="nav" id="mainNav" aria-label="Navigation principale">
+        <a href="#maison" data-i18n="navStory">La maison</a>
+        <a href="#saveurs" data-i18n="navFlavours">Les saveurs</a>
+        <a href="#galerie" data-i18n="navGallery">Galerie</a>
+        <a href="#visite" data-i18n="navVisit">Nous trouver</a>
+      </nav>
+      <div class="header-actions">
+        <div class="language-switch" aria-label="Choose language">
+          <button type="button" class="lang-btn active" data-lang="fr" aria-pressed="true">FR</button>
+          <span>/</span>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+          <span>/</span>
+          <button type="button" class="lang-btn" data-lang="ar" aria-pressed="false">ع</button>
+        </div>
+        <a class="header-cta" href="#visite"><span data-i18n="headerCta">La visite</span><b aria-hidden="true">↗</b></a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="heroTitle">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span><span data-i18n="heroEyebrow">SOUK EL CAID · SOUSSE, TUNISIE</span></p>
+          <h1 id="heroTitle" data-i18n="heroTitle">Une pause<br><em>comme un</em><br>souvenir.</h1>
+          <p class="hero-intro" data-i18n="heroIntro">Au détour des ruelles de la médina, une adresse à part où le bleu rencontre les couleurs des tissages tunisiens.</p>
+          <a class="text-link" href="#maison"><span data-i18n="discover">Découvrir le café</span><b aria-hidden="true">↓</b></a>
+          <div class="hero-index"><span>01</span><i></i><span>04</span><small data-i18n="heroIndex">L'ART DE LA PAUSE</small></div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-photo-frame">
+            <img src="https://ak-d.tripcdn.com/images/1mi6x224x8yj7k9ve0DA2.jpg?proc=source%2Ftrip" data-fallback="https://tunisie.co/uploads/images/content/cafe%CC%81020419-3.jpg" alt="Alcôve bleue et banquettes traditionnelles au Petit Café Maure" fetchpriority="high" decoding="async">
+          </div>
+          <div class="hero-stamp" aria-label="Sousse Medina"><span>SOUSSE</span><b>✳</b><span>MÉDINA</span></div>
+          <p class="photo-note">LE PETIT CAFÉ MAURE <span>—</span> SOUSSE</p>
+        </div>
+        <div class="hero-side-note" aria-hidden="true">35° 49' N &nbsp; 10° 38' E</div>
+      </section>
+
+      <div class="ticker" aria-label="Café, thé et douceurs tunisiennes">
+        <div class="ticker-track">
+          <span>CAFÉ TURC</span><i>✳</i><span>THÉ À LA MENTHE</span><i>✳</i><span>DOUCEURS TUNISIENNES</span><i>✳</i><span>LA MÉDINA DE SOUSSE</span><i>✳</i>
+          <span>CAFÉ TURC</span><i>✳</i><span>THÉ À LA MENTHE</span><i>✳</i><span>DOUCEURS TUNISIENNES</span><i>✳</i><span>LA MÉDINA DE SOUSSE</span><i>✳</i>
+        </div>
+      </div>
+
+      <section class="story section-pad" id="maison">
+        <div class="section-kicker"><span>01</span><i></i><span data-i18n="storyKicker">UNE ADRESSE À PART</span></div>
+        <div class="story-grid">
+          <div class="story-heading">
+            <p class="overline" data-i18n="storyOverline">PLUS QU'UN CAFÉ</p>
+            <h2 data-i18n="storyTitle">Le charme<br>des choses<br><em>qui ont une âme.</em></h2>
+          </div>
+          <div class="story-copy">
+            <p class="story-lead" data-i18n="storyLead">Un petit refuge au cœur de la médina, où chaque détail raconte un peu de la Tunisie.</p>
+            <p data-i18n="storyBody">Le décor mêle arches bleues, banquettes traditionnelles, objets anciens et textiles aux motifs généreux. Ici, l'ambiance est chaleureuse, colorée et intimiste — une parenthèse pour prendre le temps, loin du rythme des rues.</p>
+            <a class="underlined-link" href="#galerie"><span data-i18n="storyLink">Entrer dans l'ambiance</span><b>↗</b></a>
+          </div>
+        </div>
+        <div class="story-image-row">
+          <figure class="story-image story-image-one">
+            <img src="https://tunisie.co/uploads/images/content/sousse020419-4.jpg" data-fallback="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2c/a8/e5/d1/caption.jpg?h=-1&s=1&w=1200" alt="Une grande arche bleue ouvre sur l'intérieur du café" loading="lazy" decoding="async">
+            <figcaption><span>01 / 03</span><span data-i18n="captionArch">L'arche bleue</span></figcaption>
+          </figure>
+          <figure class="story-image story-image-two">
+            <img src="https://ak-d.tripcdn.com/images/1mi2p224x8yj9o70a30BC_R_600_400_R5_Q90.jpg?proc=source%2Ftrip" data-fallback="https://tunisie.co/uploads/images/content/cafe%CC%81020419-6.jpg" alt="Tables rondes bleues et banquettes à coussins traditionnels" loading="lazy" decoding="async">
+            <figcaption><span>02 / 03</span><span data-i18n="captionDetails">Les détails du lieu</span></figcaption>
+          </figure>
+          <div class="story-quote">
+            <span class="quote-star">✳</span>
+            <p data-i18n="quote">« Une atmosphère qui invite à ralentir. »</p>
+            <small data-i18n="quoteSource">L'ESPRIT DU CAFÉ MAURE</small>
+          </div>
+        </div>
+      </section>
+
+      <section class="flavours" id="saveurs">
+        <div class="flavours-inner section-pad">
+          <div class="section-kicker light"><span>02</span><i></i><span data-i18n="flavourKicker">LE PLAISIR DES CHOSES SIMPLES</span></div>
+          <div class="flavours-head">
+            <div>
+              <p class="overline light-text" data-i18n="flavourOverline">À SAVOURER</p>
+              <h2 data-i18n="flavourTitle">Un café.<br>Un thé.<br><em>Un instant.</em></h2>
+            </div>
+            <p data-i18n="flavourIntro">Des classiques appréciés au fil des visites : des boissons préparées avec soin et quelques douceurs qui ont le goût d'ici.</p>
+          </div>
+          <div class="flavour-list">
+            <article class="flavour-item"><span class="flavour-no">01</span><div><h3 data-i18n="itemCoffee">Café turc</h3><p data-i18n="itemCoffeeDesc">Un café intense, à savourer lentement.</p></div><span class="flavour-symbol">قهوة</span></article>
+            <article class="flavour-item"><span class="flavour-no">02</span><div><h3 data-i18n="itemTea">Thé à la menthe</h3><p data-i18n="itemTeaDesc">Une pause parfumée, fraîche et réconfortante.</p></div><span class="flavour-symbol">شاي</span></article>
+            <article class="flavour-item"><span class="flavour-no">03</span><div><h3 data-i18n="itemJuice">Jus frais & citronnade</h3><p data-i18n="itemJuiceDesc">Une touche de fraîcheur au cœur de la médina.</p></div><span class="flavour-symbol">ليمون</span></article>
+            <article class="flavour-item"><span class="flavour-no">04</span><div><h3 data-i18n="itemSweet">Makroudh & douceurs</h3><p data-i18n="itemSweetDesc">Une note sucrée aux saveurs tunisiennes.</p></div><span class="flavour-symbol">مقروض</span></article>
+          </div>
+          <p class="menu-note" data-i18n="menuNote">Sélection inspirée des spécialités mentionnées dans les avis publics. La carte et les disponibilités sont à confirmer auprès du café.</p>
+        </div>
+      </section>
+
+      <section class="gallery section-pad" id="galerie">
+        <div class="section-kicker"><span>03</span><i></i><span data-i18n="galleryKicker">UN LIEU, MILLE DÉTAILS</span></div>
+        <div class="gallery-heading">
+          <h2 data-i18n="galleryTitle">Le bleu en<br><em>signature.</em></h2>
+          <p data-i18n="galleryIntro">Des arches, des étoffes, des objets choisis et des tables bleues. Un décor qui ne ressemble à aucun autre.</p>
+        </div>
+        <div class="gallery-grid">
+          <button class="gallery-shot shot-tall" type="button" data-full="https://tunisie.co/uploads/images/content/cafe%CC%81020419-2.jpg" aria-label="View café passage photo"><img src="https://tunisie.co/uploads/images/content/cafe%CC%81020419-2.jpg" data-fallback="https://tunisie.co/uploads/images/content/cafe%CC%81020419-5.jpg" alt="Le café dans le passage couvert du souk" loading="lazy" decoding="async"><span class="shot-index">01</span></button>
+          <button class="gallery-shot shot-wide" type="button" data-full="https://ak-d.tripcdn.com/images/1mi6x224x8yj7k9ve0DA2.jpg?proc=source%2Ftrip" aria-label="View café interior photo"><img src="https://ak-d.tripcdn.com/images/1mi6x224x8yj7k9ve0DA2.jpg?proc=source%2Ftrip" data-fallback="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2c/a8/e5/d1/caption.jpg?h=-1&s=1&w=1200" alt="Tables bleues, chaises en bois et textiles colorés" loading="lazy" decoding="async"><span class="shot-index">02</span></button>
+          <button class="gallery-shot shot-square" type="button" data-full="https://tunisie.co/uploads/images/content/cafe%CC%81020419-5.jpg" aria-label="View café arcade photo"><img src="https://tunisie.co/uploads/images/content/cafe%CC%81020419-5.jpg" data-fallback="https://tunisie.co/uploads/images/content/cafe%CC%81020419-2.jpg" alt="La galerie du souk devant le café" loading="lazy" decoding="async"><span class="shot-index">03</span></button>
+          <button class="gallery-shot shot-small" type="button" data-full="https://ak-d.tripcdn.com/images/1mi4b224x8yja3dxn7003.jpg?proc=source%2Ftrip" aria-label="View mint tea on a blue café table"><img src="https://ak-d.tripcdn.com/images/1mi4b224x8yja3dxn7003.jpg?proc=source%2Ftrip" data-fallback="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2c/a8/e5/d1/caption.jpg?h=-1&s=1&w=1200" alt="Verre de thé sur une table bleue du café" loading="lazy" decoding="async"><span class="shot-index">04</span></button>
+          <button class="gallery-shot shot-last" type="button" data-full="https://tunisie.co/uploads/images/content/cafe%CC%81020419-6.jpg" aria-label="View traditional seating photo"><img src="https://tunisie.co/uploads/images/content/cafe%CC%81020419-6.jpg" data-fallback="https://tunisie.co/uploads/images/content/cafe%CC%81020419-3.jpg" alt="Banquettes et tables traditionnelles" loading="lazy" decoding="async"><span class="shot-index">05</span></button>
+        </div>
+      </section>
+
+      <section class="visit" id="visite">
+        <div class="visit-pattern" aria-hidden="true"></div>
+        <div class="visit-content section-pad">
+          <div class="section-kicker light"><span>04</span><i></i><span data-i18n="visitKicker">AU CŒUR DE SOUSSE</span></div>
+          <div class="visit-grid">
+            <div class="visit-title"><p class="overline light-text" data-i18n="visitOverline">POUSSEZ LA PORTE</p><h2 data-i18n="visitTitle">On vous<br>garde une<br><em>place.</em></h2></div>
+            <div class="visit-details">
+              <div class="detail-block"><span data-i18n="addressLabel">ADRESSE</span><p>Souk el Caid<br>Sousse 4000, Tunisie</p><a href="https://www.google.com/maps/search/?api=1&query=Le+Petit+Cafe+Maure+Souk+el+Caid+Sousse+Tunisia" target="_blank" rel="noopener" class="map-link"><span data-i18n="mapLink">Voir l'itinéraire</span><b>↗</b></a></div>
+              <div class="detail-block"><span data-i18n="hoursLabel">HORAIRES PUBLIÉS</span><p data-i18n="hoursValue">Tous les jours<br>08:00 — 20:00</p><small data-i18n="hoursNote">Horaires à confirmer avant votre visite.</small></div>
+              <div class="detail-block"><span data-i18n="phoneLabel">TÉLÉPHONE</span><p><a href="tel:+21698607306">+216 98 607 306</a></p><small data-i18n="phoneNote">Numéro indiqué sur la fiche publique actuelle.</small></div>
+            </div>
+          </div>
+          <div class="visit-bottom"><p data-i18n="visitBottom">Au détour des souks, prenez le temps d'une pause.</p><a href="tel:+21698607306" class="call-link"><span data-i18n="callCta">Appeler le café</span><b>↗</b></a></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true">م</span><span class="brand-name">LE PETIT<br><b>CAFÉ MAURE</b></span></a>
+      <p data-i18n="footerLine">Une pause de caractère au cœur de la médina de Sousse.</p>
+      <a class="back-top" href="#top" data-i18n="backTop">Retour en haut ↑</a>
+      <small>© <span id="year"></span> LE PETIT CAFÉ MAURE</small>
+    </footer>
+  </div>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Photo gallery">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close photo">×</button>
+    <img id="lightboxImage" src="" alt="Photo agrandie du Petit Café Maure">
+  </div>
+</body>
+</html>
