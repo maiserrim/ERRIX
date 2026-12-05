@@ -5,55 +5,64 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#073b4c" />
-  <meta name="description" content="Dar Chatt Coffee Shop, à Sousse. Un café au bord de la mer, entre plage, brunch et moments à partager." />
-  <title>Dar Chatt — Un café face à la mer</title>
+  <meta name="description" content="Dar Chatt à Sousse : café, restaurant et moments au bord de la mer." />
+  <meta property="og:title" content="Dar Chatt — Sousse" />
+  <meta property="og:description" content="Une pause face à la mer." />
+  <meta property="og:type" content="website" />
+  <title>Dar Chatt — Sousse</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
+  <link rel="icon" href="assets/dar-chatt-logo.png" type="image/png" />
   <link rel="stylesheet" href="style.css" />
   <script src="script.js" defer></script>
 </head>
 <body>
+  <div class="announcement">
+    <span data-fr="SOUSSE, TUNISIE" data-en="SOUSSE, TUNISIA">SOUSSE, TUNISIE</span>
+    <span class="announcement-dot"></span>
+    <span data-fr="CAFÉ · RESTAURANT · BORD DE MER" data-en="COFFEE · RESTAURANT · SEASIDE">CAFÉ · RESTAURANT · BORD DE MER</span>
+    <span class="announcement-right">PLAGE BORJ KHADIJA</span>
+  </div>
+
+  <header class="site-header" id="top">
+    <a class="brand" href="#top" aria-label="Dar Chatt, accueil">
+      <img class="brand-logo" src="assets/dar-chatt-logo.png" alt="Logo Dar Chatt" />
+      <span class="brand-word">DAR CHATT<span class="brand-period">.</span><small>COFFEE SHOP · SOUSSE</small></span>
+    </a>
+
+    <button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="main-nav">
+      <span></span><span></span>
+    </button>
+
+    <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
+      <a href="#experience" data-fr="L'expérience" data-en="The experience">L'expérience</a>
+      <a href="#carte" data-fr="À savourer" data-en="To enjoy">À savourer</a>
+      <a href="#galerie" data-fr="Galerie" data-en="Gallery">Galerie</a>
+      <a href="#visite" data-fr="Nous trouver" data-en="Find us">Nous trouver</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="language-switch" type="button" aria-label="Switch language">EN</button>
+      <a class="button button-small button-outline" href="#visite"><span data-fr="Nous trouver" data-en="Find us">Nous trouver</span><span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
   <main>
-    <section class="hero" id="top" aria-labelledby="hero-title">
-      <img class="hero-photo" src="https://img5.restaurants10.com/275/746/1036589542757460.jpg" alt="La terrasse de Dar Chatt au bord de la plage, face à la mer" fetchpriority="high" />
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-image" role="img" aria-label="Dar Chatt et son atmosphère au bord de la mer"></div>
       <div class="hero-shade"></div>
-
-      <header class="header">
-        <a class="brand" href="#top" aria-label="Dar Chatt, accueil">
-          <span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="brand-name">DAR CHATT<span>.</span></span>
-        </a>
-
-        <button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="main-nav">
-          <span></span><span></span>
-        </button>
-
-        <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
-          <a href="#experience" data-fr="L'endroit" data-en="The place">L'endroit</a>
-          <a href="#flavours" data-fr="À savourer" data-en="To enjoy">À savourer</a>
-          <a href="#gallery" data-fr="Galerie" data-en="Gallery">Galerie</a>
-          <a href="#visit" data-fr="Accès" data-en="Find us">Accès</a>
-        </nav>
-
-        <div class="header-tools">
-          <button class="language-toggle" type="button" aria-label="Passer en anglais">EN</button>
-          <a class="header-link" href="#visit"><span data-fr="Nous trouver" data-en="Find us">Nous trouver</span><b>↗</b></a>
-        </div>
-      </header>
-
       <div class="hero-content">
-        <p class="hero-kicker" data-fr="S O U S S E&nbsp;&nbsp; / &nbsp;&nbsp; T U N I S I E" data-en="S O U S S E&nbsp;&nbsp; / &nbsp;&nbsp; T U N I S I A">S O U S S E&nbsp;&nbsp; / &nbsp;&nbsp; T U N I S I E</p>
-        <h1 id="hero-title"><span data-fr="Le café." data-en="Coffee.">Le café.</span><br /><em data-fr="La mer." data-en="The sea.">La mer.</em></h1>
-        <p class="hero-description" data-fr="À Dar Chatt, on s'installe au bord de l'eau et on laisse le temps faire le reste." data-en="At Dar Chatt, take a seat by the water and let the rest of the day unfold.">À Dar Chatt, on s'installe au bord de l'eau et on laisse le temps faire le reste.</p>
+        <p class="eyebrow eyebrow-light"><span class="eyebrow-line"></span><span data-fr="UNE PAUSE FACE À LA MÉDITERRANÉE" data-en="A PAUSE BY THE MEDITERRANEAN">UNE PAUSE FACE À LA MÉDITERRANÉE</span></p>
+        <h1 id="hero-title"><span data-fr="La mer" data-en="The sea">La mer</span><br /><em data-fr="en face." data-en="in front.">en face.</em></h1>
+        <p class="hero-copy" data-fr="Un café, quelque chose à savourer, le bruit des vagues au loin. À Dar Chatt, le décor fait partie du moment." data-en="A coffee, something good to enjoy, the sound of the waves nearby. At Dar Chatt, the setting is part of the moment.">Un café, quelque chose à savourer, le bruit des vagues au loin. À Dar Chatt, le décor fait partie du moment.</p>
         <div class="hero-actions">
-          <a class="button button-coral" href="#experience"><span data-fr="Découvrir l'endroit" data-en="Discover the place">Découvrir l'endroit</span><b>↘</b></a>
-          <a class="hero-text-link" href="https://maps.app.goo.gl/PB9shZ6EPTMYEHUP6" target="_blank" rel="noopener noreferrer"><span data-fr="Voir l'itinéraire" data-en="Get directions">Voir l'itinéraire</span><b>↗</b></a>
+          <a class="button button-coral" href="#experience"><span data-fr="Découvrir Dar Chatt" data-en="Discover Dar Chatt">Découvrir Dar Chatt</span><span class="button-arrow" aria-hidden="true">↗</span></a>
+          <a class="text-link text-link-light" href="#visite"><span data-fr="Préparer ma visite" data-en="Plan your visit">Préparer ma visite</span><span aria-hidden="true">↓</span></a>
         </div>
       </div>
-
-      <div class="hero-edge" aria-hidden="true"><span>PLAGE BORJ KHADIJA&nbsp; · &nbsp;SOUSSE</span><span class="edge-line"></span><span>DAR CHATT / SOUSSE</span></div>
-      <a class="hero-scroll" href="#experience" aria-label="Défiler vers la suite"><span data-fr="DÉFILER" data-en="SCROLL">DÉFILER</span><i></i></a>
+      <div class="hero-side-note"><span>35°49'46.2"N · 10°38'37.0"E</span><span class="side-note-rule"></span><span>SOUSSE · TN</span></div>
+      <div class="hero-bottom"><span>01 / 04</span><span class="hero-bottom-line"></span><span data-fr="LE TEMPS DE PRENDRE LE LARGE" data-en="TIME TO SLOW DOWN">LE TEMPS DE PRENDRE LE LARGE</span></div>
     </section>
 
     <div class="moving-strip" aria-label="Dar Chatt, au bord de la mer">
@@ -63,120 +72,120 @@
       </div>
     </div>
 
-    <section class="experience" id="experience">
-      <div class="experience-heading reveal">
-        <p class="section-number">01 <span>/</span> DAR CHATT</p>
-        <h2 data-fr="La plage n'est pas à côté. <em>Elle est juste là.</em>" data-en="The beach isn't nearby. <em>It's right here.</em>">La plage n'est pas à côté. <em>Elle est juste là.</em></h2>
+    <section class="intro section-pad" id="experience">
+      <div class="intro-kicker"><span class="section-index">01</span><span data-fr="BIENVENUE À DAR CHATT" data-en="WELCOME TO DAR CHATT">BIENVENUE À DAR CHATT</span></div>
+      <div class="intro-main">
+        <h2 data-fr="Le quotidien peut attendre.<br><em>La mer, elle, est juste là.</em>" data-en="The day can wait.<br><em>The sea is right here.</em>">Le quotidien peut attendre.<br><em>La mer, elle, est juste là.</em></h2>
+        <div class="intro-description">
+          <p data-fr="Il y a des endroits où l'on vient pour quelques minutes et où l'on finit par rester. Une table près de l'eau, une boisson fraîche, une conversation qui prend son temps. Dar Chatt, c'est cette parenthèse au bord de la plage." data-en="Some places are meant for a quick stop, then somehow you stay. A table by the water, a refreshing drink, a conversation with nowhere else to be. Dar Chatt is that little pause by the beach.">Il y a des endroits où l'on vient pour quelques minutes et où l'on finit par rester. Une table près de l'eau, une boisson fraîche, une conversation qui prend son temps. Dar Chatt, c'est cette parenthèse au bord de la plage.</p>
+          <a class="underlined-link" href="https://www.instagram.com/dar_chatt_sousse/" target="_blank" rel="noopener noreferrer"><span data-fr="Suivre Dar Chatt" data-en="Follow Dar Chatt">Suivre Dar Chatt</span><span aria-hidden="true">↗</span></a>
+        </div>
       </div>
-      <div class="experience-layout">
-        <div class="experience-image reveal">
-          <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2b/a4/47/20/caption.jpg?h=900&s=1&w=1400" alt="Thé servi sur la terrasse de Dar Chatt avec la plage et la mer en arrière-plan" loading="lazy" />
-        </div>
-        <div class="experience-copy reveal">
-          <span class="vertical-rule"></span>
-          <p data-fr="Il y a les cafés où l'on passe. Et puis il y a ceux où l'on s'attarde, parce que la mer est juste devant soi." data-en="There are cafés you simply pass through. And then there are places where you stay a little longer, because the sea is right in front of you.">Il y a les cafés où l'on passe. Et puis il y a ceux où l'on s'attarde, parce que la mer est juste devant soi.</p>
-          <p data-fr="Un rendez-vous le matin, un brunch qui se prolonge, une pause après la plage. Dar Chatt accompagne les petits moments qui font une belle journée." data-en="A morning catch-up, a brunch that runs long, a pause after the beach. Dar Chatt is part of the little moments that make a good day.">Un rendez-vous le matin, un brunch qui se prolonge, une pause après la plage. Dar Chatt accompagne les petits moments qui font une belle journée.</p>
-          <a class="inline-link" href="https://www.instagram.com/dar_chatt_sousse/" target="_blank" rel="noopener noreferrer"><span data-fr="Retrouver Dar Chatt sur Instagram" data-en="Find Dar Chatt on Instagram">Retrouver Dar Chatt sur Instagram</span><b>↗</b></a>
-        </div>
+      <div class="intro-visual">
+        <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2b/a4/47/20/caption.jpg?h=900&s=1&w=1400" alt="Une pause servie sur la terrasse de Dar Chatt, face à la plage" loading="lazy" />
+        <div class="image-caption"><span data-fr="À QUELQUES PAS DU SABLE." data-en="JUST A FEW STEPS FROM THE SAND.">À QUELQUES PAS DU SABLE.</span><span>DAR CHATT · SOUSSE</span></div>
       </div>
     </section>
 
-    <section class="flavours" id="flavours">
-      <div class="flavours-image reveal">
-        <img src="https://img02.restaurantguru.com/c98f-Cafe-Dar-Chatt-Coffee-Shop-food.jpg" alt="Assortiment de plats servis chez Dar Chatt" loading="lazy" />
-      </div>
-      <div class="flavours-content">
-        <p class="section-number reveal">02 <span>/</span> À TABLE</p>
-        <h2 class="reveal" data-fr="On vient pour la vue. <em>On reste pour le moment.</em>" data-en="Come for the view. <em>Stay for the moment.</em>">On vient pour la vue. <em>On reste pour le moment.</em></h2>
-        <p class="flavours-intro reveal" data-fr="Du premier café aux assiettes à partager, chaque pause trouve sa place face à la mer." data-en="From the first coffee to something good to share, every pause has its place by the sea.">Du premier café aux assiettes à partager, chaque pause trouve sa place face à la mer.</p>
-        <div class="flavour-list">
-          <div class="flavour-row reveal"><span class="row-number">01</span><h3 data-fr="Cafés & boissons" data-en="Coffee & drinks">Cafés & boissons</h3><span class="row-arrow">↗</span></div>
-          <div class="flavour-row reveal"><span class="row-number">02</span><h3 data-fr="Petits-déjeuners & brunch" data-en="Breakfast & brunch">Petits-déjeuners & brunch</h3><span class="row-arrow">↗</span></div>
-          <div class="flavour-row reveal"><span class="row-number">03</span><h3 data-fr="Desserts & gourmandises" data-en="Desserts & sweet treats">Desserts & gourmandises</h3><span class="row-arrow">↗</span></div>
+    <section class="menu-section section-pad" id="carte">
+      <div class="section-heading">
+        <div class="intro-kicker"><span class="section-index">02</span><span data-fr="À SAVOURER" data-en="SOMETHING TO ENJOY">À SAVOURER</span></div>
+        <div class="heading-row">
+          <h2 data-fr="Les bons moments<br><em>ont leur saveur.</em>" data-en="Good moments<br><em>have their flavour.</em>">Les bons moments<br><em>ont leur saveur.</em></h2>
+          <p data-fr="Un café pour commencer, une pause gourmande, quelque chose à partager. Ici, chacun trouve sa bonne raison de s'attarder." data-en="A coffee to start, a little treat, something to share. Everyone has their own reason to stay a little longer.">Un café pour commencer, une pause gourmande, quelque chose à partager. Ici, chacun trouve sa bonne raison de s'attarder.</p>
         </div>
-        <a class="menu-link reveal" href="https://www.instagram.com/dar_chatt_sousse/" target="_blank" rel="noopener noreferrer"><span data-fr="Découvrir les dernières publications" data-en="See the latest posts">Découvrir les dernières publications</span><b>↗</b></a>
+      </div>
+      <div class="menu-grid">
+        <article class="menu-card menu-card-large">
+          <div class="menu-card-image"><img src="https://img4.restaurantguru.com/r95f-interior-Dar-Chatt-Coffee-Shop-2025-12-1.jpg" alt="Espace de Dar Chatt ouvert sur la mer" loading="lazy" /></div>
+          <div class="menu-card-meta"><span>01 / <span data-fr="LA PAUSE" data-en="THE PAUSE">LA PAUSE</span></span><span>COFFEE · DRINKS</span></div>
+          <h3 data-fr="Cafés & boissons" data-en="Coffee & drinks">Cafés & boissons</h3>
+          <p data-fr="Une pause chaude ou fraîche, à savourer tranquillement face à la mer." data-en="Something warm or refreshing, best enjoyed slowly by the sea.">Une pause chaude ou fraîche, à savourer tranquillement face à la mer.</p>
+        </article>
+        <article class="menu-card">
+          <div class="menu-card-image"><img src="https://img05.restaurantguru.com/r3b0-Dar-Chatt-Coffee-Shop-dishes-2025-12.jpg" alt="Sélection de gourmandises servies chez Dar Chatt" loading="lazy" /></div>
+          <div class="menu-card-meta"><span>02 / <span data-fr="À PARTAGER" data-en="TO SHARE">À PARTAGER</span></span><span>FOOD · SWEETS</span></div>
+          <h3 data-fr="Petites faims & douceurs" data-en="Bites & sweet treats">Petites faims & douceurs</h3>
+          <p data-fr="Des envies simples, quelques gourmandises et le plaisir de prendre son temps." data-en="Simple cravings, little treats and the pleasure of taking your time.">Des envies simples, quelques gourmandises et le plaisir de prendre son temps.</p>
+        </article>
+        <article class="menu-card">
+          <div class="menu-card-image"><img src="https://img02.restaurantguru.com/c054-Cafe-Dar-Chatt-Coffee-Shop-meals.jpg" alt="Plat servi à table chez Dar Chatt" loading="lazy" /></div>
+          <div class="menu-card-meta"><span>03 / <span data-fr="À TABLE" data-en="AT THE TABLE">À TABLE</span></span><span>MEALS · MOMENTS</span></div>
+          <h3 data-fr="Repas & rendez-vous" data-en="Meals & meet-ups">Repas & rendez-vous</h3>
+          <p data-fr="Pour se retrouver autour d'une table et laisser la journée suivre son cours." data-en="A place to meet around a table and let the day unfold.">Pour se retrouver autour d'une table et laisser la journée suivre son cours.</p>
+        </article>
+      </div>
+      <p class="menu-note" data-fr="Pour découvrir les propositions du moment, retrouvez Dar Chatt sur Instagram." data-en="For the latest offerings, visit Dar Chatt on Instagram.">Pour découvrir les propositions du moment, retrouvez Dar Chatt sur Instagram.</p>
+      <a class="underlined-link menu-instagram" href="https://www.instagram.com/dar_chatt_sousse/" target="_blank" rel="noopener noreferrer"><span data-fr="Voir les dernières publications" data-en="See the latest posts">Voir les dernières publications</span><span aria-hidden="true">↗</span></a>
+    </section>
+
+    <section class="quote-section">
+      <div class="quote-image"><img src="https://img02.restaurantguru.com/c98f-Cafe-Dar-Chatt-Coffee-Shop-food.jpg" alt="Une préparation servie chez Dar Chatt" loading="lazy" /></div>
+      <div class="quote-content">
+        <span class="quote-mark" aria-hidden="true">“</span>
+        <p data-fr="Il suffit parfois d'une table, d'un café et d'un peu de bleu à l'horizon." data-en="Sometimes all you need is a table, a coffee and a little blue on the horizon.">Il suffit parfois d'une table, d'un café et d'un peu de bleu à l'horizon.</p>
+        <span class="quote-signature">DAR CHATT <i>·</i> SOUSSE</span>
       </div>
     </section>
 
-    <section class="gallery" id="gallery">
-      <div class="gallery-title reveal">
-        <p class="section-number">03 <span>/</span> EN IMAGES</p>
-        <h2 data-fr="Une place au soleil. <em>Une place face au bleu.</em>" data-en="A place in the sun. <em>A seat facing the blue.</em>">Une place au soleil. <em>Une place face au bleu.</em></h2>
+    <section class="gallery-section section-pad" id="galerie">
+      <div class="gallery-heading">
+        <div>
+          <div class="intro-kicker"><span class="section-index">03</span><span data-fr="EN IMAGES" data-en="IN PICTURES">EN IMAGES</span></div>
+          <h2 data-fr="Un aperçu de<br><em>la vie côté mer.</em>" data-en="A glimpse of<br><em>life by the sea.</em>">Un aperçu de<br><em>la vie côté mer.</em></h2>
+        </div>
+        <p data-fr="La terrasse, les assiettes, les petits détails. Faites un tour." data-en="The terrace, the plates, the little details. Take a look around.">La terrasse, les assiettes, les petits détails. Faites un tour.</p>
       </div>
       <div class="gallery-grid">
-        <figure class="gallery-photo gallery-photo-main reveal">
-          <img src="https://img4.restaurantguru.com/r95f-interior-Dar-Chatt-Coffee-Shop-2025-12-1.jpg" alt="Thé servi sur la terrasse face à la plage de Dar Chatt" loading="lazy" />
-        </figure>
-        <figure class="gallery-photo gallery-photo-interior reveal">
-          <img src="https://img4.restaurantguru.com/re7e-design-Dar-Chatt-Coffee-Shop-2025-12.jpg" alt="Salon intérieur de Dar Chatt avec vue vers la mer" loading="lazy" />
-        </figure>
-        <figure class="gallery-photo gallery-photo-platter reveal">
-          <img src="https://img05.restaurantguru.com/r3b0-Dar-Chatt-Coffee-Shop-dishes-2025-12.jpg" alt="Plateau de gourmandises présenté chez Dar Chatt" loading="lazy" />
-        </figure>
-        <figure class="gallery-photo gallery-photo-food reveal">
-          <img src="https://img02.restaurantguru.com/c98f-Cafe-Dar-Chatt-Coffee-Shop-food.jpg" alt="Assiette servie chez Dar Chatt" loading="lazy" />
-        </figure>
-        <figure class="gallery-photo gallery-photo-meal reveal">
-          <img src="https://img02.restaurantguru.com/c054-Cafe-Dar-Chatt-Coffee-Shop-meals.jpg" alt="Repas servi à une table en bord de mer chez Dar Chatt" loading="lazy" />
-        </figure>
-        <figure class="gallery-photo gallery-photo-dessert reveal">
-          <img src="https://img05.restaurantguru.com/rcfa-food-Dar-Chatt-Coffee-Shop.jpg" alt="Plat préparé et servi chez Dar Chatt" loading="lazy" />
-        </figure>
+        <button class="gallery-item gallery-item-tall" type="button" data-full="https://img4.restaurantguru.com/r95f-interior-Dar-Chatt-Coffee-Shop-2025-12-1.jpg" aria-label="Agrandir la photo de la terrasse"><img src="https://img4.restaurantguru.com/r95f-interior-Dar-Chatt-Coffee-Shop-2025-12-1.jpg" alt="Terrasse de Dar Chatt près de la plage" loading="lazy" /><span class="gallery-overlay">01 <b>↗</b></span></button>
+        <button class="gallery-item" type="button" data-full="https://img4.restaurantguru.com/re7e-design-Dar-Chatt-Coffee-Shop-2025-12.jpg" aria-label="Agrandir la photo de l'intérieur"><img src="https://img4.restaurantguru.com/re7e-design-Dar-Chatt-Coffee-Shop-2025-12.jpg" alt="Intérieur de Dar Chatt" loading="lazy" /><span class="gallery-overlay">02 <b>↗</b></span></button>
+        <button class="gallery-item" type="button" data-full="https://img05.restaurantguru.com/r3b0-Dar-Chatt-Coffee-Shop-dishes-2025-12.jpg" aria-label="Agrandir la photo des gourmandises"><img src="https://img05.restaurantguru.com/r3b0-Dar-Chatt-Coffee-Shop-dishes-2025-12.jpg" alt="Gourmandises servies chez Dar Chatt" loading="lazy" /><span class="gallery-overlay">03 <b>↗</b></span></button>
+        <button class="gallery-item gallery-item-wide" type="button" data-full="https://img02.restaurantguru.com/c98f-Cafe-Dar-Chatt-Coffee-Shop-food.jpg" aria-label="Agrandir la photo du plat"><img src="https://img02.restaurantguru.com/c98f-Cafe-Dar-Chatt-Coffee-Shop-food.jpg" alt="Plat de Dar Chatt" loading="lazy" /><span class="gallery-overlay">04 <b>↗</b></span></button>
+        <button class="gallery-item" type="button" data-full="https://img02.restaurantguru.com/c054-Cafe-Dar-Chatt-Coffee-Shop-meals.jpg" aria-label="Agrandir la photo du repas"><img src="https://img02.restaurantguru.com/c054-Cafe-Dar-Chatt-Coffee-Shop-meals.jpg" alt="Repas à table chez Dar Chatt" loading="lazy" /><span class="gallery-overlay">05 <b>↗</b></span></button>
+        <button class="gallery-item" type="button" data-full="https://img05.restaurantguru.com/rcfa-food-Dar-Chatt-Coffee-Shop.jpg" aria-label="Agrandir la photo de la cuisine"><img src="https://img05.restaurantguru.com/rcfa-food-Dar-Chatt-Coffee-Shop.jpg" alt="Cuisine servie chez Dar Chatt" loading="lazy" /><span class="gallery-overlay">06 <b>↗</b></span></button>
       </div>
     </section>
 
-    <section class="visit" id="visit">
-      <div class="visit-main">
-        <p class="section-number section-number-light reveal">04 <span>/</span> NOUS TROUVER</p>
-        <h2 class="reveal" data-fr="À deux pas du sable. <em>Juste au bord de l’eau.</em>" data-en="A few steps from the sand. <em>Right by the water.</em>">À deux pas du sable. <em>Juste au bord de l’eau.</em></h2>
-        <div class="visit-actions reveal">
-          <a class="button button-light" href="https://maps.app.goo.gl/PB9shZ6EPTMYEHUP6" target="_blank" rel="noopener noreferrer"><span data-fr="Ouvrir l'itinéraire" data-en="Open directions">Ouvrir l'itinéraire</span><b>↗</b></a>
-          <a class="visit-phone" href="https://www.instagram.com/dar_chatt_sousse/" target="_blank" rel="noopener noreferrer">@dar_chatt_sousse ↗</a>
+    <section class="visit-section" id="visite">
+      <div class="visit-content">
+        <div class="intro-kicker intro-kicker-light"><span class="section-index">04</span><span data-fr="À BIENTÔT CHEZ NOUS" data-en="SEE YOU SOON">À BIENTÔT CHEZ NOUS</span></div>
+        <h2 data-fr="Votre prochaine<br><em>pause est ici.</em>" data-en="Your next<br><em>pause is here.</em>">Votre prochaine<br><em>pause est ici.</em></h2>
+        <p class="visit-lead" data-fr="À Sousse, au bord de la plage. Gardez l'adresse pour votre prochaine sortie côté mer." data-en="In Sousse, right by the beach. Save the location for your next seaside outing.">À Sousse, au bord de la plage. Gardez l'adresse pour votre prochaine sortie côté mer.</p>
+        <div class="visit-details">
+          <div class="detail-block"><span class="detail-label" data-fr="EMPLACEMENT" data-en="LOCATION">EMPLACEMENT</span><p>Plage Borj Khadija<br />Sousse, Tunisie</p><a class="visit-link" href="https://www.google.com/maps/dir/?api=1&destination=35.8295%2C10.6436" target="_blank" rel="noopener noreferrer"><span data-fr="Itinéraire" data-en="Get directions">Itinéraire</span> ↗</a></div>
+          <div class="detail-block"><span class="detail-label" data-fr="INSTAGRAM" data-en="INSTAGRAM">INSTAGRAM</span><p>@dar_chatt_sousse</p><a class="visit-link" href="https://www.instagram.com/dar_chatt_sousse/" target="_blank" rel="noopener noreferrer"><span data-fr="Voir le profil" data-en="View profile">Voir le profil</span> ↗</a></div>
+          <div class="detail-block"><span class="detail-label" data-fr="TÉLÉPHONE" data-en="PHONE">TÉLÉPHONE</span><p>+216 73 202 242</p><a class="visit-link" href="tel:+21673202242"><span data-fr="Appeler" data-en="Call">Appeler</span> ↗</a></div>
         </div>
       </div>
-      <div class="visit-map-panel reveal">
-        <div class="map-card-heading">
-          <div>
-            <span data-fr="EMPLACEMENT" data-en="LOCATION">EMPLACEMENT</span>
-            <h3>Plage Borj Khadija <small>· Sousse</small></h3>
-          </div>
-          <a href="https://www.google.com/maps/dir/?api=1&destination=35.8295%2C10.6436" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir l'itinéraire dans Google Maps">↗</a>
+      <div class="visit-map-wrap">
+        <div class="map-heading">
+          <div><span data-fr="RETROUVEZ-NOUS" data-en="COME FIND US">RETROUVEZ-NOUS</span><h3>Dar Chatt <small>· Sousse</small></h3></div>
+          <a href="https://www.google.com/maps/dir/?api=1&destination=35.8295%2C10.6436" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir Google Maps">↗</a>
         </div>
-        <div class="map-frame">
-          <iframe
-            title="Carte de localisation de Dar Chatt Coffee Shop à Sousse"
-            src="https://www.openstreetmap.org/export/embed.html?bbox=10.6356%2C35.8255%2C10.6516%2C35.8335&layer=mapnik&marker=35.8295%2C10.6436"
-            loading="lazy"
-            referrerpolicy="no-referrer"
-            allowfullscreen>
-          </iframe>
-        </div>
-        <div class="map-card-details">
-          <div class="map-detail">
-            <span data-fr="HORAIRES" data-en="HOURS">HORAIRES</span>
-            <p data-fr="Tous les jours · 06:00–23:00" data-en="Daily · 06:00–23:00">Tous les jours · 06:00–23:00</p>
-          </div>
-          <div class="map-detail">
-            <span data-fr="TÉLÉPHONE" data-en="PHONE">TÉLÉPHONE</span>
-            <p><a href="tel:+21673202242">+216 73 202 242</a></p>
-          </div>
-          <div class="map-detail map-detail-address">
-            <span data-fr="ADRESSE" data-en="ADDRESS">ADRESSE</span>
-            <p>RJHV+XCG Plage, Sousse, Tunisie</p>
-          </div>
-        </div>
-        <a class="map-directions" href="https://www.google.com/maps/dir/?api=1&destination=35.8295%2C10.6436" target="_blank" rel="noopener noreferrer">
-          <span data-fr="Ouvrir dans Google Maps" data-en="Open in Google Maps">Ouvrir dans Google Maps</span><b>↗</b>
-        </a>
+        <div class="map-frame"><iframe title="Carte de Dar Chatt à Sousse" src="https://www.openstreetmap.org/export/embed.html?bbox=10.6356%2C35.8255%2C10.6516%2C35.8335&layer=mapnik&marker=35.8295%2C10.6436" loading="lazy" referrerpolicy="no-referrer" allowfullscreen></iframe></div>
+        <div class="map-footer"><span>PLAGE BORJ KHADIJA · SOUSSE</span><a href="https://www.google.com/maps/dir/?api=1&destination=35.8295%2C10.6436" target="_blank" rel="noopener noreferrer"><span data-fr="Ouvrir l'itinéraire" data-en="Open directions">Ouvrir l'itinéraire</span> ↗</a></div>
       </div>
+    </section>
+
+    <section class="closing section-pad">
+      <span class="closing-mark">D.</span>
+      <p class="eyebrow"><span class="eyebrow-line"></span><span data-fr="ON GARDE UNE PLACE POUR VOUS" data-en="THERE'S A PLACE FOR YOU">ON GARDE UNE PLACE POUR VOUS</span></p>
+      <h2 data-fr="À très vite<br><em>face à la mer.</em>" data-en="See you soon<br><em>by the sea.</em>">À très vite<br><em>face à la mer.</em></h2>
+      <a class="button button-dark" href="https://www.instagram.com/dar_chatt_sousse/" target="_blank" rel="noopener noreferrer"><span data-fr="Retrouver Dar Chatt" data-en="Find Dar Chatt">Retrouver Dar Chatt</span><span class="button-arrow" aria-hidden="true">↗</span></a>
     </section>
   </main>
 
-  <footer class="footer">
-    <a class="footer-brand" href="#top">DAR CHATT<span>.</span></a>
-    <span class="footer-line"></span>
+  <footer class="site-footer">
+    <a class="footer-brand" href="#top"><img src="assets/dar-chatt-logo.png" alt="" /><span>DAR CHATT<span class="brand-period">.</span><small>COFFEE SHOP · SOUSSE</small></span></a>
+    <span class="footer-copy">© <span id="year"></span> DAR CHATT · SOUSSE</span>
     <a class="footer-instagram" href="https://www.instagram.com/dar_chatt_sousse/" target="_blank" rel="noopener noreferrer">INSTAGRAM ↗</a>
-    <span class="footer-credit">WEBSITE CONCEPT BY <b>ERRIX.</b></span>
+    <span class="footer-credit">WEBSITE CONCEPT BY <strong>ERRIX.</strong></span>
+    <a class="footer-top" href="#top"><span data-fr="RETOUR EN HAUT" data-en="BACK TO TOP">RETOUR EN HAUT</span> ↑</a>
   </footer>
+
+  <div class="lightbox" role="dialog" aria-modal="true" aria-label="Agrandissement de la photo" aria-hidden="true">
+    <button class="lightbox-close" type="button" aria-label="Fermer">×</button>
+    <img src="" alt="" />
+  </div>
 </body>
 </html>
