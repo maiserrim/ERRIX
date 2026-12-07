@@ -1,191 +1,1837 @@
 
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#073b4c" />
-  <meta name="description" content="Dar Chatt à Sousse : café, restaurant et moments au bord de la mer." />
-  <meta property="og:title" content="Dar Chatt — Sousse" />
-  <meta property="og:description" content="Une pause face à la mer." />
-  <meta property="og:type" content="website" />
-  <title>Dar Chatt — Sousse</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
-  <link rel="icon" href="dar-chatt-logo.png" type="image/png" />
-  <link rel="stylesheet" href="style.css" />
-  <script src="script.js" defer></script>
-</head>
-<body>
-  <div class="announcement">
-    <span data-fr="SOUSSE, TUNISIE" data-en="SOUSSE, TUNISIA">SOUSSE, TUNISIE</span>
-    <span class="announcement-dot"></span>
-    <span data-fr="CAFÉ · RESTAURANT · BORD DE MER" data-en="COFFEE · RESTAURANT · SEASIDE">CAFÉ · RESTAURANT · BORD DE MER</span>
-    <span class="announcement-right">PLAGE BORJ KHADIJA</span>
-  </div>
+/* DAR CHATT — Electric Blue Editorial Identity */
 
-  <header class="site-header" id="top">
-    <a class="brand" href="#top" aria-label="Dar Chatt, accueil">
-      <img class="brand-logo" src="dar-chatt-logo.png" alt="Logo Dar Chatt" />
-      <span class="brand-word">DAR CHATT<span class="brand-period">.</span><small>COFFEE SHOP · SOUSSE</small></span>
-    </a>
+:root {
+  --blue: #1606e3;
+  --blue-dark: #1004b8;
+  --blue-pale: #eeedff;
+  --ink: #17181d;
+  --ink-soft: #383941;
+  --paper: #f7f7f5;
+  --white: #ffffff;
+  --mist: #eeeff3;
+  --muted: #777983;
+  --line: #dedfe6;
+  --line-dark: rgba(255,255,255,.2);
+  --serif: "Playfair Display", Georgia, serif;
+  --sans: "DM Sans", Arial, sans-serif;
+  --max: 1440px;
+}
 
-    <button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="main-nav">
-      <span></span><span></span>
-    </button>
+* {
+  box-sizing: border-box;
+}
 
-    <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
-      <a href="#experience" data-fr="L'expérience" data-en="The experience">L'expérience</a>
-      <a href="#carte" data-fr="À savourer" data-en="To enjoy">À savourer</a>
-      <a href="#galerie" data-fr="Galerie" data-en="Gallery">Galerie</a>
-      <a href="#visite" data-fr="Nous trouver" data-en="Find us">Nous trouver</a>
-    </nav>
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
 
-    <div class="header-actions">
-      <button class="language-switch" type="button" aria-label="Switch language">EN</button>
-      <a class="button button-small button-outline" href="#visite"><span data-fr="Nous trouver" data-en="Find us">Nous trouver</span><span aria-hidden="true">↗</span></a>
-    </div>
-  </header>
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
 
-  <main>
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-image" role="img" aria-label="Dar Chatt et son atmosphère au bord de la mer"></div>
-      <div class="hero-shade"></div>
-      <div class="hero-content">
-        <p class="eyebrow eyebrow-light"><span class="eyebrow-line"></span><span data-fr="UNE PAUSE FACE À LA MÉDITERRANÉE" data-en="A PAUSE BY THE MEDITERRANEAN">UNE PAUSE FACE À LA MÉDITERRANÉE</span></p>
-        <h1 id="hero-title"><span data-fr="La mer" data-en="The sea">La mer</span><br /><em data-fr="en face." data-en="in front.">en face.</em></h1>
-        <p class="hero-copy" data-fr="Un café, quelque chose à savourer, le bruit des vagues au loin. À Dar Chatt, le décor fait partie du moment." data-en="A coffee, something good to enjoy, the sound of the waves nearby. At Dar Chatt, the setting is part of the moment.">Un café, quelque chose à savourer, le bruit des vagues au loin. À Dar Chatt, le décor fait partie du moment.</p>
-        <div class="hero-actions">
-          <a class="button button-coral" href="#experience"><span data-fr="Découvrir Dar Chatt" data-en="Discover Dar Chatt">Découvrir Dar Chatt</span><span class="button-arrow" aria-hidden="true">↗</span></a>
-          <a class="text-link text-link-light" href="#visite"><span data-fr="Préparer ma visite" data-en="Plan your visit">Préparer ma visite</span><span aria-hidden="true">↓</span></a>
-        </div>
-      </div>
-      <div class="hero-side-note"><span>35°49'46.2"N · 10°38'37.0"E</span><span class="side-note-rule"></span><span>SOUSSE · TN</span></div>
-      <div class="hero-bottom"><span>01 / 04</span><span class="hero-bottom-line"></span><span data-fr="LE TEMPS DE PRENDRE LE LARGE" data-en="TIME TO SLOW DOWN">LE TEMPS DE PRENDRE LE LARGE</span></div>
-    </section>
+body, button, a {
+  -webkit-tap-highlight-color: transparent;
+}
 
-    <div class="moving-strip" aria-label="Dar Chatt, au bord de la mer">
-      <div class="moving-track" aria-hidden="true">
-        <span>AU BORD DE LA MER</span><b>✳</b><span>FACE À LA MÉDITERRANÉE</span><b>✳</b><span>UN CAFÉ, PUIS ON RESTE</span><b>✳</b>
-        <span>AU BORD DE LA MER</span><b>✳</b><span>FACE À LA MÉDITERRANÉE</span><b>✳</b><span>UN CAFÉ, PUIS ON RESTE</span><b>✳</b>
-      </div>
-    </div>
+a {
+  color: inherit;
+  text-decoration: none;
+}
 
-    <section class="intro section-pad" id="experience">
-      <div class="intro-kicker"><span class="section-index">01</span><span data-fr="BIENVENUE À DAR CHATT" data-en="WELCOME TO DAR CHATT">BIENVENUE À DAR CHATT</span></div>
-      <div class="intro-main">
-        <h2 data-fr="Le quotidien peut attendre.<br><em>La mer, elle, est juste là.</em>" data-en="The day can wait.<br><em>The sea is right here.</em>">Le quotidien peut attendre.<br><em>La mer, elle, est juste là.</em></h2>
-        <div class="intro-description">
-          <p data-fr="Il y a des endroits où l'on vient pour quelques minutes et où l'on finit par rester. Une table près de l'eau, une boisson fraîche, une conversation qui prend son temps. Dar Chatt, c'est cette parenthèse au bord de la plage." data-en="Some places are meant for a quick stop, then somehow you stay. A table by the water, a refreshing drink, a conversation with nowhere else to be. Dar Chatt is that little pause by the beach.">Il y a des endroits où l'on vient pour quelques minutes et où l'on finit par rester. Une table près de l'eau, une boisson fraîche, une conversation qui prend son temps. Dar Chatt, c'est cette parenthèse au bord de la plage.</p>
-          <a class="underlined-link" href="https://www.instagram.com/dar_chatt_sousse/" target="_blank" rel="noopener noreferrer"><span data-fr="Suivre Dar Chatt" data-en="Follow Dar Chatt">Suivre Dar Chatt</span><span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-      <div class="intro-visual">
-        <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2b/a4/47/20/caption.jpg?h=900&s=1&w=1400" alt="Une pause servie sur la terrasse de Dar Chatt, face à la plage" loading="lazy" />
-        <div class="image-caption"><span data-fr="À QUELQUES PAS DU SABLE." data-en="JUST A FEW STEPS FROM THE SAND.">À QUELQUES PAS DU SABLE.</span><span>DAR CHATT · SOUSSE</span></div>
-      </div>
-    </section>
+button {
+  font: inherit;
+}
 
-    <section class="menu-section section-pad" id="carte">
-      <div class="section-heading">
-        <div class="intro-kicker"><span class="section-index">02</span><span data-fr="À SAVOURER" data-en="SOMETHING TO ENJOY">À SAVOURER</span></div>
-        <div class="heading-row">
-          <h2 data-fr="Les bons moments<br><em>ont leur saveur.</em>" data-en="Good moments<br><em>have their flavour.</em>">Les bons moments<br><em>ont leur saveur.</em></h2>
-          <p data-fr="Un café pour commencer, une pause gourmande, quelque chose à partager. Ici, chacun trouve sa bonne raison de s'attarder." data-en="A coffee to start, a little treat, something to share. Everyone has their own reason to stay a little longer.">Un café pour commencer, une pause gourmande, quelque chose à partager. Ici, chacun trouve sa bonne raison de s'attarder.</p>
-        </div>
-      </div>
-      <div class="menu-grid">
-        <article class="menu-card menu-card-large">
-          <div class="menu-card-image"><img src="https://img4.restaurantguru.com/r95f-interior-Dar-Chatt-Coffee-Shop-2025-12-1.jpg" alt="Espace de Dar Chatt ouvert sur la mer" loading="lazy" /></div>
-          <div class="menu-card-meta"><span>01 / <span data-fr="LA PAUSE" data-en="THE PAUSE">LA PAUSE</span></span><span>COFFEE · DRINKS</span></div>
-          <h3 data-fr="Cafés & boissons" data-en="Coffee & drinks">Cafés & boissons</h3>
-          <p data-fr="Une pause chaude ou fraîche, à savourer tranquillement face à la mer." data-en="Something warm or refreshing, best enjoyed slowly by the sea.">Une pause chaude ou fraîche, à savourer tranquillement face à la mer.</p>
-        </article>
-        <article class="menu-card">
-          <div class="menu-card-image"><img src="https://img05.restaurantguru.com/r3b0-Dar-Chatt-Coffee-Shop-dishes-2025-12.jpg" alt="Sélection de gourmandises servies chez Dar Chatt" loading="lazy" /></div>
-          <div class="menu-card-meta"><span>02 / <span data-fr="À PARTAGER" data-en="TO SHARE">À PARTAGER</span></span><span>FOOD · SWEETS</span></div>
-          <h3 data-fr="Petites faims & douceurs" data-en="Bites & sweet treats">Petites faims & douceurs</h3>
-          <p data-fr="Des envies simples, quelques gourmandises et le plaisir de prendre son temps." data-en="Simple cravings, little treats and the pleasure of taking your time.">Des envies simples, quelques gourmandises et le plaisir de prendre son temps.</p>
-        </article>
-        <article class="menu-card">
-          <div class="menu-card-image"><img src="https://img02.restaurantguru.com/c054-Cafe-Dar-Chatt-Coffee-Shop-meals.jpg" alt="Plat servi à table chez Dar Chatt" loading="lazy" /></div>
-          <div class="menu-card-meta"><span>03 / <span data-fr="À TABLE" data-en="AT THE TABLE">À TABLE</span></span><span>MEALS · MOMENTS</span></div>
-          <h3 data-fr="Repas & rendez-vous" data-en="Meals & meet-ups">Repas & rendez-vous</h3>
-          <p data-fr="Pour se retrouver autour d'une table et laisser la journée suivre son cours." data-en="A place to meet around a table and let the day unfold.">Pour se retrouver autour d'une table et laisser la journée suivre son cours.</p>
-        </article>
-      </div>
-      <p class="menu-note" data-fr="Pour découvrir les propositions du moment, retrouvez Dar Chatt sur Instagram." data-en="For the latest offerings, visit Dar Chatt on Instagram.">Pour découvrir les propositions du moment, retrouvez Dar Chatt sur Instagram.</p>
-      <a class="underlined-link menu-instagram" href="https://www.instagram.com/dar_chatt_sousse/" target="_blank" rel="noopener noreferrer"><span data-fr="Voir les dernières publications" data-en="See the latest posts">Voir les dernières publications</span><span aria-hidden="true">↗</span></a>
-    </section>
+img {
+  display: block;
+  max-width: 100%;
+}
 
-    <section class="quote-section">
-      <div class="quote-image"><img src="https://img02.restaurantguru.com/c98f-Cafe-Dar-Chatt-Coffee-Shop-food.jpg" alt="Une préparation servie chez Dar Chatt" loading="lazy" /></div>
-      <div class="quote-content">
-        <span class="quote-mark" aria-hidden="true">“</span>
-        <p data-fr="Il suffit parfois d'une table, d'un café et d'un peu de bleu à l'horizon." data-en="Sometimes all you need is a table, a coffee and a little blue on the horizon.">Il suffit parfois d'une table, d'un café et d'un peu de bleu à l'horizon.</p>
-        <span class="quote-signature">DAR CHATT <i>·</i> SOUSSE</span>
-      </div>
-    </section>
+::selection {
+  color: var(--white);
+  background: var(--blue);
+}
 
-    <section class="gallery-section section-pad" id="galerie">
-      <div class="gallery-heading">
-        <div>
-          <div class="intro-kicker"><span class="section-index">03</span><span data-fr="EN IMAGES" data-en="IN PICTURES">EN IMAGES</span></div>
-          <h2 data-fr="Un aperçu de<br><em>la vie côté mer.</em>" data-en="A glimpse of<br><em>life by the sea.</em>">Un aperçu de<br><em>la vie côté mer.</em></h2>
-        </div>
-        <p data-fr="La terrasse, les assiettes, les petits détails. Faites un tour." data-en="The terrace, the plates, the little details. Take a look around.">La terrasse, les assiettes, les petits détails. Faites un tour.</p>
-      </div>
-      <div class="gallery-grid">
-        <button class="gallery-item gallery-item-tall" type="button" data-full="https://img4.restaurantguru.com/r95f-interior-Dar-Chatt-Coffee-Shop-2025-12-1.jpg" aria-label="Agrandir la photo de la terrasse"><img src="https://img4.restaurantguru.com/r95f-interior-Dar-Chatt-Coffee-Shop-2025-12-1.jpg" alt="Terrasse de Dar Chatt près de la plage" loading="lazy" /><span class="gallery-overlay">01 <b>↗</b></span></button>
-        <button class="gallery-item" type="button" data-full="https://img4.restaurantguru.com/re7e-design-Dar-Chatt-Coffee-Shop-2025-12.jpg" aria-label="Agrandir la photo de l'intérieur"><img src="https://img4.restaurantguru.com/re7e-design-Dar-Chatt-Coffee-Shop-2025-12.jpg" alt="Intérieur de Dar Chatt" loading="lazy" /><span class="gallery-overlay">02 <b>↗</b></span></button>
-        <button class="gallery-item" type="button" data-full="https://img05.restaurantguru.com/r3b0-Dar-Chatt-Coffee-Shop-dishes-2025-12.jpg" aria-label="Agrandir la photo des gourmandises"><img src="https://img05.restaurantguru.com/r3b0-Dar-Chatt-Coffee-Shop-dishes-2025-12.jpg" alt="Gourmandises servies chez Dar Chatt" loading="lazy" /><span class="gallery-overlay">03 <b>↗</b></span></button>
-        <button class="gallery-item gallery-item-wide" type="button" data-full="https://img02.restaurantguru.com/c98f-Cafe-Dar-Chatt-Coffee-Shop-food.jpg" aria-label="Agrandir la photo du plat"><img src="https://img02.restaurantguru.com/c98f-Cafe-Dar-Chatt-Coffee-Shop-food.jpg" alt="Plat de Dar Chatt" loading="lazy" /><span class="gallery-overlay">04 <b>↗</b></span></button>
-        <button class="gallery-item" type="button" data-full="https://img02.restaurantguru.com/c054-Cafe-Dar-Chatt-Coffee-Shop-meals.jpg" aria-label="Agrandir la photo du repas"><img src="https://img02.restaurantguru.com/c054-Cafe-Dar-Chatt-Coffee-Shop-meals.jpg" alt="Repas à table chez Dar Chatt" loading="lazy" /><span class="gallery-overlay">05 <b>↗</b></span></button>
-        <button class="gallery-item" type="button" data-full="https://img05.restaurantguru.com/rcfa-food-Dar-Chatt-Coffee-Shop.jpg" aria-label="Agrandir la photo de la cuisine"><img src="https://img05.restaurantguru.com/rcfa-food-Dar-Chatt-Coffee-Shop.jpg" alt="Cuisine servie chez Dar Chatt" loading="lazy" /><span class="gallery-overlay">06 <b>↗</b></span></button>
-      </div>
-    </section>
+/* Announcement and navigation */
 
-    <section class="visit-section" id="visite">
-      <div class="visit-content">
-        <div class="intro-kicker intro-kicker-light"><span class="section-index">04</span><span data-fr="À BIENTÔT CHEZ NOUS" data-en="SEE YOU SOON">À BIENTÔT CHEZ NOUS</span></div>
-        <h2 data-fr="Votre prochaine<br><em>pause est ici.</em>" data-en="Your next<br><em>pause is here.</em>">Votre prochaine<br><em>pause est ici.</em></h2>
-        <p class="visit-lead" data-fr="À Sousse, au bord de la plage. Gardez l'adresse pour votre prochaine sortie côté mer." data-en="In Sousse, right by the beach. Save the location for your next seaside outing.">À Sousse, au bord de la plage. Gardez l'adresse pour votre prochaine sortie côté mer.</p>
-        <div class="visit-details">
-          <div class="detail-block"><span class="detail-label" data-fr="EMPLACEMENT" data-en="LOCATION">EMPLACEMENT</span><p>Plage Borj Khadija<br />Sousse, Tunisie</p><a class="visit-link" href="https://www.google.com/maps/dir/?api=1&destination=35.8295%2C10.6436" target="_blank" rel="noopener noreferrer"><span data-fr="Itinéraire" data-en="Get directions">Itinéraire</span> ↗</a></div>
-          <div class="detail-block"><span class="detail-label" data-fr="INSTAGRAM" data-en="INSTAGRAM">INSTAGRAM</span><p>@dar_chatt_sousse</p><a class="visit-link" href="https://www.instagram.com/dar_chatt_sousse/" target="_blank" rel="noopener noreferrer"><span data-fr="Voir le profil" data-en="View profile">Voir le profil</span> ↗</a></div>
-          <div class="detail-block"><span class="detail-label" data-fr="TÉLÉPHONE" data-en="PHONE">TÉLÉPHONE</span><p>+216 73 202 242</p><a class="visit-link" href="tel:+21673202242"><span data-fr="Appeler" data-en="Call">Appeler</span> ↗</a></div>
-        </div>
-      </div>
-      <div class="visit-map-wrap">
-        <div class="map-heading">
-          <div><span data-fr="RETROUVEZ-NOUS" data-en="COME FIND US">RETROUVEZ-NOUS</span><h3>Dar Chatt <small>· Sousse</small></h3></div>
-          <a href="https://www.google.com/maps/dir/?api=1&destination=35.8295%2C10.6436" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir Google Maps">↗</a>
-        </div>
-        <div class="map-frame"><iframe title="Carte de Dar Chatt à Sousse" src="https://www.openstreetmap.org/export/embed.html?bbox=10.6356%2C35.8255%2C10.6516%2C35.8335&layer=mapnik&marker=35.8295%2C10.6436" loading="lazy" referrerpolicy="no-referrer" allowfullscreen></iframe></div>
-        <div class="map-footer"><span>PLAGE BORJ KHADIJA · SOUSSE</span><a href="https://www.google.com/maps/dir/?api=1&destination=35.8295%2C10.6436" target="_blank" rel="noopener noreferrer"><span data-fr="Ouvrir l'itinéraire" data-en="Open directions">Ouvrir l'itinéraire</span> ↗</a></div>
-      </div>
-    </section>
+.announcement {
+  position: relative;
+  z-index: 30;
+  min-height: 34px;
+  padding: 0 5.5%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  color: var(--white);
+  background: var(--blue);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .17em;
+  text-transform: uppercase;
+}
 
-    <section class="closing section-pad">
-      <span class="closing-mark">D.</span>
-      <p class="eyebrow"><span class="eyebrow-line"></span><span data-fr="ON GARDE UNE PLACE POUR VOUS" data-en="THERE'S A PLACE FOR YOU">ON GARDE UNE PLACE POUR VOUS</span></p>
-      <h2 data-fr="À très vite<br><em>face à la mer.</em>" data-en="See you soon<br><em>by the sea.</em>">À très vite<br><em>face à la mer.</em></h2>
-      <a class="button button-dark" href="https://www.instagram.com/dar_chatt_sousse/" target="_blank" rel="noopener noreferrer"><span data-fr="Retrouver Dar Chatt" data-en="Find Dar Chatt">Retrouver Dar Chatt</span><span class="button-arrow" aria-hidden="true">↗</span></a>
-    </section>
-  </main>
+.announcement-dot {
+  width: 4px;
+  height: 4px;
+  flex: 0 0 4px;
+  background: white;
+}
 
-  <footer class="site-footer">
-    <a class="footer-brand" href="#top"><img src="dar-chatt-logo.png" alt="" /><span>DAR CHATT<span class="brand-period">.</span><small>COFFEE SHOP · SOUSSE</small></span></a>
-    <span class="footer-copy">© <span id="year"></span> DAR CHATT · SOUSSE</span>
-    <a class="footer-instagram" href="https://www.instagram.com/dar_chatt_sousse/" target="_blank" rel="noopener noreferrer">INSTAGRAM ↗</a>
-    <span class="footer-credit">WEBSITE CONCEPT BY <strong>ERRIX.</strong></span>
-    <a class="footer-top" href="#top"><span data-fr="RETOUR EN HAUT" data-en="BACK TO TOP">RETOUR EN HAUT</span> ↑</a>
-  </footer>
+.announcement-right {
+  position: absolute;
+  right: 5.5%;
+  color: rgba(255,255,255,.7);
+  letter-spacing: .12em;
+}
 
-  <div class="lightbox" role="dialog" aria-modal="true" aria-label="Agrandissement de la photo" aria-hidden="true">
-    <button class="lightbox-close" type="button" aria-label="Fermer">×</button>
-    <img src="" alt="" />
-  </div>
-</body>
-</html>
+.site-header {
+  position: absolute;
+  z-index: 25;
+  top: 34px;
+  left: 0;
+  width: 100%;
+  min-height: 96px;
+  padding: 0 6.5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--white);
+  border-bottom: 1px solid rgba(255,255,255,.24);
+  transition:
+    background .3s ease,
+    color .3s ease,
+    min-height .3s ease,
+    box-shadow .3s ease;
+}
+
+.site-header.scrolled {
+  position: fixed;
+  top: 0;
+  min-height: 76px;
+  color: var(--ink);
+  background: rgba(255,255,255,.97);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 8px 30px rgba(15,16,28,.07);
+  backdrop-filter: blur(14px);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: inherit;
+  flex: 0 0 auto;
+}
+
+.brand-logo {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border: 1px solid rgba(255,255,255,.65);
+  background: white;
+}
+
+.brand-word {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: .17em;
+  line-height: 1;
+}
+
+.brand-period {
+  color: var(--blue);
+}
+
+.brand-word small {
+  display: block;
+  margin-top: 6px;
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: .22em;
+  opacity: .76;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 3vw, 46px);
+}
+
+.main-nav > a {
+  position: relative;
+  padding: 8px 0;
+  color: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  opacity: .9;
+}
+
+.main-nav > a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: var(--blue);
+  transition: width .25s ease;
+}
+
+.main-nav > a:hover {
+  opacity: 1;
+}
+
+.main-nav > a:hover::after {
+  width: 100%;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.language-switch {
+  padding: 8px 0;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  cursor: pointer;
+}
+
+.button {
+  min-height: 52px;
+  padding: 0 23px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 26px;
+  border: 1px solid transparent;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  transition:
+    color .25s ease,
+    background .25s ease,
+    border-color .25s ease,
+    transform .25s ease;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+
+.button-small {
+  min-height: 41px;
+  padding: 0 15px;
+  gap: 18px;
+  font-size: 8px;
+}
+
+.button-outline {
+  color: inherit;
+  border-color: currentColor;
+  background: transparent;
+}
+
+.button-outline:hover {
+  color: var(--white);
+  border-color: var(--blue);
+  background: var(--blue);
+}
+
+.button-coral {
+  min-width: 220px;
+  color: var(--white);
+  background: var(--blue);
+}
+
+.button-coral:hover {
+  background: var(--blue-dark);
+}
+
+.button-dark {
+  color: var(--white);
+  background: var(--ink);
+}
+
+.button-dark:hover {
+  background: var(--blue);
+}
+
+.button-arrow {
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 0;
+}
+
+.menu-toggle {
+  display: none;
+}
+
+/* Hero */
+
+.hero {
+  position: relative;
+  min-height: min(850px, calc(100svh - 34px));
+  height: 790px;
+  max-height: 900px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--white);
+  background: #17181d;
+}
+
+.hero-image,
+.hero-shade {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-image {
+  z-index: -3;
+  background-image: url("https://img5.restaurants10.com/275/746/1036589542757460.jpg");
+  background-position: center 48%;
+  background-size: cover;
+  transform: scale(1.025);
+  animation: heroSettle 1.5s ease-out both;
+}
+
+.hero-shade {
+  z-index: -2;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(12,12,19,.82) 0%,
+      rgba(12,12,19,.62) 43%,
+      rgba(12,12,19,.14) 100%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(12,12,19,.48),
+      transparent 52%
+    );
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  width: min(760px, 74%);
+  margin-left: max(9.5%, calc((100% - var(--max))/2));
+  padding-top: 75px;
+  animation: copyArrive 1s .12s both;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 25px;
+  color: var(--blue);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .2em;
+}
+
+.eyebrow-light {
+  color: rgba(255,255,255,.88);
+}
+
+.eyebrow-line {
+  width: 34px;
+  height: 2px;
+  display: inline-block;
+  background: var(--blue);
+}
+
+.eyebrow-light .eyebrow-line {
+  background: white;
+}
+
+h1, h2, h3, p {
+  margin-top: 0;
+}
+
+.hero h1 {
+  margin: 0;
+  color: var(--white);
+  font-family: var(--serif);
+  font-size: clamp(68px, 8.5vw, 120px);
+  font-weight: 400;
+  letter-spacing: -.055em;
+  line-height: .98;
+}
+
+.hero h1 em {
+  color: #bcb7ff;
+  font-weight: 400;
+}
+
+.hero-copy {
+  max-width: 440px;
+  margin: 28px 0 32px;
+  color: rgba(255,255,255,.84);
+  font-size: 13px;
+  line-height: 1.95;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .07em;
+}
+
+.text-link-light {
+  color: white;
+}
+
+.text-link-light span:last-child {
+  color: #c6c2ff;
+  font-size: 17px;
+}
+
+.hero-side-note {
+  position: absolute;
+  right: 5.5%;
+  bottom: 91px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: rgba(255,255,255,.82);
+  font-size: 8px;
+  letter-spacing: .15em;
+}
+
+.side-note-rule {
+  width: 55px;
+  height: 1px;
+  background: white;
+}
+
+.hero-bottom {
+  position: absolute;
+  left: 6.5%;
+  right: 6.5%;
+  bottom: 29px;
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  color: rgba(255,255,255,.82);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .16em;
+}
+
+.hero-bottom-line {
+  width: 80px;
+  height: 1px;
+  background: rgba(255,255,255,.52);
+}
+
+/* Moving brand line */
+
+.moving-strip {
+  overflow: hidden;
+  color: white;
+  background: var(--blue);
+}
+
+.moving-track {
+  width: max-content;
+  min-height: 55px;
+  padding-left: 25px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  animation: marquee 34s linear infinite;
+}
+
+.moving-track span {
+  font-family: var(--serif);
+  font-size: 21px;
+  font-weight: 500;
+  letter-spacing: .04em;
+  white-space: nowrap;
+}
+
+.moving-track b {
+  color: #d9d6ff;
+  font-size: 17px;
+}
+
+/* Intro */
+
+.section-pad {
+  padding: 120px 7% 130px;
+}
+
+.intro {
+  background: var(--white);
+}
+
+.intro-kicker {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  color: var(--ink-soft);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .18em;
+}
+
+.section-index {
+  color: var(--blue);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.intro-main {
+  display: grid;
+  grid-template-columns: 1.1fr .7fr;
+  align-items: end;
+  gap: 8%;
+  margin-top: 32px;
+}
+
+.intro-main h2,
+.heading-row h2,
+.gallery-heading h2,
+.visit-content h2,
+.closing h2 {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(48px, 6vw, 82px);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -.05em;
+}
+
+.intro-main h2 em,
+.heading-row h2 em,
+.gallery-heading h2 em {
+  color: var(--blue);
+  font-weight: 400;
+}
+
+.intro-description {
+  max-width: 455px;
+  padding-bottom: 5px;
+}
+
+.intro-description p {
+  margin: 0 0 22px;
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 2;
+}
+
+.underlined-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--blue);
+  color: var(--blue);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+
+.underlined-link span:last-child {
+  color: var(--ink);
+  font-size: 16px;
+}
+
+.intro-visual {
+  position: relative;
+  height: clamp(320px, 43vw, 570px);
+  margin-top: 60px;
+  overflow: hidden;
+  background: var(--mist);
+}
+
+.intro-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 48%;
+  transition: transform .9s cubic-bezier(.2,.7,.2,1);
+}
+
+.intro-visual:hover img {
+  transform: scale(1.025);
+}
+
+.image-caption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  min-height: 48px;
+  padding: 0 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  color: white;
+  background: rgba(17,18,28,.76);
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .15em;
+}
+
+.image-caption span:last-child {
+  color: #c9c6ff;
+}
+
+/* Food and drink sections */
+
+.menu-section {
+  background: var(--mist);
+}
+
+.section-heading {
+  margin-bottom: 47px;
+}
+
+.heading-row {
+  display: grid;
+  grid-template-columns: 1fr .55fr;
+  align-items: end;
+  gap: 8%;
+  margin-top: 27px;
+}
+
+.heading-row h2 {
+  font-size: clamp(48px, 6.4vw, 87px);
+}
+
+.heading-row > p {
+  max-width: 370px;
+  margin: 0 0 5px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: 1.18fr .91fr .91fr;
+  gap: 17px;
+  align-items: start;
+}
+
+.menu-card {
+  min-width: 0;
+  border: 0;
+  background: transparent;
+}
+
+.menu-card:nth-child(2) {
+  margin-top: 50px;
+}
+
+.menu-card:nth-child(3) {
+  margin-top: 100px;
+}
+
+.menu-card-image {
+  height: clamp(240px, 27vw, 360px);
+  overflow: hidden;
+  background: #d6d7df;
+}
+
+.menu-card-large .menu-card-image {
+  height: clamp(300px, 34vw, 435px);
+}
+
+.menu-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .8s cubic-bezier(.2,.7,.2,1);
+}
+
+.menu-card:hover .menu-card-image img {
+  transform: scale(1.04);
+}
+
+.menu-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 17px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+  color: var(--blue);
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .13em;
+}
+
+.menu-card-meta > span:last-child {
+  color: var(--muted);
+  font-size: 7px;
+}
+
+.menu-card h3 {
+  margin: 17px 0 8px;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(22px, 2.1vw, 29px);
+  font-weight: 500;
+  letter-spacing: -.025em;
+}
+
+.menu-card > p {
+  max-width: 340px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.85;
+}
+
+.menu-note {
+  margin: 58px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.menu-instagram {
+  margin-top: 13px;
+}
+
+/* Editorial image and quotation */
+
+.quote-section {
+  display: grid;
+  grid-template-columns: 1.08fr .92fr;
+  min-height: 520px;
+  color: white;
+  background: var(--ink);
+}
+
+.quote-image {
+  min-height: 520px;
+  overflow: hidden;
+}
+
+.quote-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .9s cubic-bezier(.2,.7,.2,1);
+}
+
+.quote-image:hover img {
+  transform: scale(1.035);
+}
+
+.quote-content {
+  align-self: center;
+  padding: 80px 12%;
+}
+
+.quote-mark {
+  display: block;
+  height: 52px;
+  color: #aaa4ff;
+  font-family: var(--serif);
+  font-size: 90px;
+  line-height: 1;
+}
+
+.quote-content p {
+  max-width: 470px;
+  margin: 22px 0 30px;
+  color: white;
+  font-family: var(--serif);
+  font-size: clamp(34px, 4vw, 54px);
+  line-height: 1.16;
+  letter-spacing: -.035em;
+}
+
+.quote-signature {
+  color: #bcb9ff;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .17em;
+}
+
+.quote-signature i {
+  padding: 0 7px;
+  color: white;
+  font-style: normal;
+}
+
+/* Gallery — clean rectangular composition */
+
+.gallery-section {
+  background: var(--white);
+}
+
+.gallery-heading {
+  display: grid;
+  grid-template-columns: 1fr .45fr;
+  align-items: end;
+  gap: 8%;
+  margin-bottom: 52px;
+}
+
+.gallery-heading h2 {
+  margin-top: 28px;
+  font-size: clamp(48px, 6.4vw, 86px);
+}
+
+.gallery-heading h2 em {
+  color: var(--blue);
+}
+
+.gallery-heading > p {
+  max-width: 270px;
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: 1.12fr .88fr .88fr;
+  grid-template-rows: 230px 250px;
+  gap: 13px;
+}
+
+.gallery-item {
+  position: relative;
+  display: block;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: var(--mist);
+  cursor: zoom-in;
+  text-align: left;
+}
+
+.gallery-item-tall {
+  grid-row: span 2;
+}
+
+.gallery-item-wide {
+  grid-column: span 2;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition:
+    transform .8s cubic-bezier(.2,.7,.2,1),
+    filter .4s ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.045);
+  filter: saturate(1.06);
+}
+
+.gallery-overlay {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  min-height: 38px;
+  padding: 0 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: white;
+  background: linear-gradient(transparent, rgba(17,18,28,.72));
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+
+.gallery-overlay b {
+  color: #d0ccff;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* Visit and map */
+
+.visit-section {
+  display: grid;
+  grid-template-columns: .88fr 1.12fr;
+  gap: 7%;
+  padding: 104px 7%;
+  align-items: center;
+  color: white;
+  background: var(--blue);
+}
+
+.visit-content {
+  padding: 12px 0;
+}
+
+.intro-kicker-light {
+  color: rgba(255,255,255,.84);
+}
+
+.intro-kicker-light .section-index {
+  color: white;
+}
+
+.visit-content h2 {
+  max-width: 570px;
+  margin-top: 32px;
+  color: white;
+  font-size: clamp(55px, 6.5vw, 88px);
+}
+
+.visit-content h2 em {
+  color: #cfccff;
+  font-weight: 400;
+}
+
+.visit-lead {
+  max-width: 420px;
+  margin: 23px 0 38px;
+  color: rgba(255,255,255,.8);
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.visit-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px 20px;
+}
+
+.detail-block {
+  padding-top: 15px;
+  border-top: 1px solid rgba(255,255,255,.32);
+}
+
+.detail-label {
+  color: #d7d4ff;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .15em;
+}
+
+.detail-block p {
+  margin: 10px 0 7px;
+  color: white;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.visit-link {
+  color: white;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  border-bottom: 1px solid rgba(255,255,255,.62);
+  padding-bottom: 3px;
+}
+
+.visit-map-wrap {
+  padding: 16px;
+  color: var(--ink);
+  background: white;
+  box-shadow: 0 24px 65px rgba(0,0,0,.16);
+}
+
+.map-heading {
+  padding: 7px 7px 17px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.map-heading > div > span {
+  color: var(--blue);
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .16em;
+}
+
+.map-heading h3 {
+  margin: 7px 0 0;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 27px;
+  font-weight: 500;
+}
+
+.map-heading h3 small {
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 12px;
+}
+
+.map-heading > a {
+  width: 39px;
+  height: 39px;
+  flex: 0 0 39px;
+  display: grid;
+  place-items: center;
+  color: white;
+  background: var(--blue);
+  font-size: 19px;
+  transition: background .2s, transform .2s;
+}
+
+.map-heading > a:hover {
+  background: var(--ink);
+  transform: translateY(-2px);
+}
+
+.map-frame {
+  height: 360px;
+  overflow: hidden;
+  background: #dfe0ea;
+}
+
+.map-frame iframe {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border: 0;
+  filter: saturate(.7) contrast(1.02);
+}
+
+.map-footer {
+  min-height: 45px;
+  padding: 13px 7px 2px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--muted);
+  font-size: 7px;
+  font-weight: 800;
+  letter-spacing: .11em;
+}
+
+.map-footer a {
+  color: var(--blue);
+  font-size: 8px;
+  white-space: nowrap;
+}
+
+.map-footer a:hover {
+  color: var(--ink);
+}
+
+/* Closing and footer */
+
+.closing {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  background: var(--blue-pale);
+}
+
+.closing-mark {
+  position: absolute;
+  top: 8px;
+  right: 7%;
+  color: rgba(22,6,227,.055);
+  font-family: var(--serif);
+  font-size: clamp(200px, 31vw, 430px);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.closing > .eyebrow {
+  position: relative;
+  justify-content: center;
+}
+
+.closing h2 {
+  position: relative;
+  margin: 0 auto 34px;
+  color: var(--ink);
+  font-size: clamp(62px, 8vw, 108px);
+}
+
+.closing h2 em {
+  color: var(--blue);
+  font-weight: 400;
+}
+
+.closing .button {
+  position: relative;
+}
+
+.site-footer {
+  min-height: 108px;
+  padding: 22px 5.5%;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  color: white;
+  background: #111218;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 0 auto;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .14em;
+}
+
+.footer-brand img {
+  width: 38px;
+  height: 38px;
+  object-fit: cover;
+  background: white;
+}
+
+.footer-brand small {
+  display: block;
+  margin-top: 4px;
+  font-size: 6px;
+  font-weight: 700;
+  letter-spacing: .2em;
+  opacity: .72;
+}
+
+.footer-copy,
+.footer-instagram,
+.footer-credit,
+.footer-top {
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  white-space: nowrap;
+}
+
+.footer-copy {
+  margin-left: auto;
+  color: rgba(255,255,255,.55);
+}
+
+.footer-instagram {
+  color: #bcb8ff;
+}
+
+.footer-credit {
+  color: rgba(255,255,255,.48);
+}
+
+.footer-credit strong {
+  color: white;
+}
+
+.footer-top {
+  color: rgba(255,255,255,.8);
+}
+
+/* Lightbox and scroll reveal */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition:
+    opacity .75s ease,
+    transform .75s cubic-bezier(.2,.7,.2,1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.lightbox {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5vw;
+  background: rgba(9,10,20,.95);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .25s, visibility .25s;
+}
+
+.lightbox.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.lightbox img {
+  max-width: min(1100px, 90vw);
+  max-height: 84vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  box-shadow: 0 25px 80px rgba(0,0,0,.4);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 24px;
+  right: 30px;
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgba(255,255,255,.6);
+  color: white;
+  background: transparent;
+  font-size: 30px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+body.lightbox-open {
+  overflow: hidden;
+}
+
+/* Animations */
+
+@keyframes heroSettle {
+  from {
+    transform: scale(1.09);
+    filter: saturate(.72);
+  }
+  to {
+    transform: scale(1.025);
+    filter: saturate(1);
+  }
+}
+
+@keyframes copyArrive {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Tablet */
+
+@media (max-width: 1050px) {
+  .site-header {
+    padding: 0 4.5%;
+  }
+
+  .brand-logo {
+    width: 43px;
+    height: 43px;
+  }
+
+  .main-nav {
+    gap: 20px;
+  }
+
+  .header-actions {
+    gap: 14px;
+  }
+
+  .intro-main {
+    gap: 5%;
+  }
+
+  .visit-section {
+    gap: 5%;
+  }
+}
+
+/* Mobile and small screens */
+
+@media (max-width: 800px) {
+  html {
+    scroll-padding-top: 80px;
+  }
+
+  .announcement {
+    padding: 0 4%;
+    font-size: 7px;
+    letter-spacing: .12em;
+  }
+
+  .announcement-right {
+    display: none;
+  }
+
+  .site-header {
+    top: 34px;
+    min-height: 80px;
+    padding: 0 5%;
+  }
+
+  .site-header.scrolled {
+    top: 0;
+    min-height: 70px;
+  }
+
+  .brand-logo {
+    width: 39px;
+    height: 39px;
+  }
+
+  .brand-word {
+    font-size: 12px;
+  }
+
+  .menu-toggle {
+    width: 40px;
+    height: 40px;
+    margin-left: auto;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: 1px solid currentColor;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .menu-toggle span {
+    width: 16px;
+    height: 1px;
+    background: currentColor;
+    transition: transform .25s ease;
+  }
+
+  .menu-toggle[aria-expanded="true"] span:first-child {
+    transform: translateY(3.5px) rotate(45deg);
+  }
+
+  .menu-toggle[aria-expanded="true"] span:last-child {
+    transform: translateY(-3.5px) rotate(-45deg);
+  }
+
+  .main-nav {
+    position: absolute;
+    top: 79px;
+    left: 0;
+    right: 0;
+    display: none;
+    padding: 25px 6% 30px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 21px;
+    color: white;
+    background: var(--ink);
+    border-top: 2px solid var(--blue);
+  }
+
+  .site-header.scrolled .main-nav {
+    top: 69px;
+  }
+
+  .main-nav.open {
+    display: flex;
+  }
+
+  .main-nav > a {
+    font-size: 11px;
+  }
+
+  .header-actions {
+    margin-left: 15px;
+    gap: 12px;
+  }
+
+  .header-actions .button {
+    display: none;
+  }
+
+  .hero {
+    min-height: 760px;
+    height: 100svh;
+    max-height: 880px;
+  }
+
+  .hero-image {
+    background-position: 56% center;
+  }
+
+  .hero-shade {
+    background:
+      linear-gradient(90deg, rgba(12,12,19,.8), rgba(12,12,19,.3)),
+      linear-gradient(0deg, rgba(12,12,19,.55), transparent 62%);
+  }
+
+  .hero-content {
+    width: 89%;
+    margin-left: 7%;
+    padding-top: 110px;
+  }
+
+  .hero h1 {
+    font-size: clamp(70px, 13vw, 104px);
+  }
+
+  .hero-copy {
+    max-width: 390px;
+    font-size: 12px;
+  }
+
+  .hero-side-note {
+    display: none;
+  }
+
+  .hero-bottom {
+    left: 7%;
+    right: 7%;
+    bottom: 25px;
+  }
+
+  .moving-track {
+    min-height: 49px;
+    gap: 22px;
+  }
+
+  .moving-track span {
+    font-size: 18px;
+  }
+
+  .section-pad {
+    padding: 85px 6% 95px;
+  }
+
+  .intro-main {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    margin-top: 25px;
+  }
+
+  .intro-main h2,
+  .heading-row h2,
+  .gallery-heading h2 {
+    font-size: clamp(47px, 8.5vw, 69px);
+  }
+
+  .intro-description {
+    max-width: 620px;
+  }
+
+  .intro-description p {
+    font-size: 12px;
+  }
+
+  .intro-visual {
+    height: 390px;
+    margin-top: 38px;
+  }
+
+  .heading-row {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    margin-top: 22px;
+  }
+
+  .heading-row > p {
+    max-width: 520px;
+  }
+
+  .menu-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px 14px;
+  }
+
+  .menu-card:nth-child(2),
+  .menu-card:nth-child(3) {
+    margin-top: 0;
+  }
+
+  .menu-card-large {
+    grid-column: 1 / -1;
+  }
+
+  .menu-card-image,
+  .menu-card-large .menu-card-image {
+    height: 280px;
+  }
+
+  .menu-card-large .menu-card-image {
+    height: 380px;
+  }
+
+  .menu-card h3 {
+    font-size: 23px;
+  }
+
+  .quote-section {
+    grid-template-columns: 1fr;
+  }
+
+  .quote-image {
+    min-height: 390px;
+    height: 390px;
+  }
+
+  .quote-content {
+    padding: 65px 8%;
+  }
+
+  .gallery-heading {
+    grid-template-columns: 1fr;
+    gap: 21px;
+    margin-bottom: 35px;
+  }
+
+  .gallery-heading > p {
+    max-width: 500px;
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 250px 220px 220px;
+    gap: 10px;
+  }
+
+  .gallery-item-tall {
+    grid-row: span 1;
+  }
+
+  .gallery-item-wide {
+    grid-column: span 2;
+  }
+
+  .visit-section {
+    grid-template-columns: 1fr;
+    gap: 37px;
+    padding: 78px 6% 85px;
+  }
+
+  .visit-content h2 {
+    font-size: clamp(57px, 10vw, 80px);
+  }
+
+  .visit-lead {
+    max-width: 550px;
+  }
+
+  .visit-map-wrap {
+    max-width: 760px;
+    width: 100%;
+  }
+
+  .map-frame {
+    height: 330px;
+  }
+
+  .closing {
+    padding-top: 88px;
+    padding-bottom: 95px;
+  }
+
+  .closing h2 {
+    font-size: clamp(62px, 10vw, 88px);
+  }
+
+  .site-footer {
+    padding: 25px 5%;
+    gap: 17px;
+    flex-wrap: wrap;
+  }
+
+  .footer-copy {
+    margin-left: auto;
+  }
+
+  .footer-credit {
+    display: none;
+  }
+}
+
+/* Small phones */
+
+@media (max-width: 520px) {
+  .announcement {
+    min-height: 31px;
+    font-size: 6px;
+    letter-spacing: .1em;
+    gap: 8px;
+  }
+
+  .site-header {
+    min-height: 72px;
+  }
+
+  .brand-logo {
+    width: 35px;
+    height: 35px;
+  }
+
+  .brand-word {
+    font-size: 11px;
+    letter-spacing: .13em;
+  }
+
+  .main-nav {
+    top: 71px;
+  }
+
+  .site-header.scrolled {
+    min-height: 66px;
+  }
+
+  .site-header.scrolled .main-nav {
+    top: 65px;
+  }
+
+  .hero {
+    min-height: 720px;
+  }
+
+  .hero-content {
+    width: 91%;
+    margin-left: 6%;
+    padding-top: 75px;
+  }
+
+  .hero h1 {
+    font-size: clamp(66px, 16vw, 88px);
+  }
+
+  .hero-copy {
+    max-width: 330px;
+    font-size: 11px;
+  }
+
+  .hero-actions {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .button-coral {
+    min-width: 205px;
+  }
+
+  .hero-bottom {
+    font-size: 7px;
+    gap: 10px;
+  }
+
+  .hero-bottom-line {
+    width: 43px;
+  }
+
+  .section-pad {
+    padding: 72px 5% 80px;
+  }
+
+  .intro-main h2,
+  .heading-row h2,
+  .gallery-heading h2 {
+    font-size: 47px;
+  }
+
+  .intro-visual {
+    height: 300px;
+    margin-top: 30px;
+  }
+
+  .image-caption {
+    min-height: 40px;
+    padding: 0 12px;
+    font-size: 6px;
+    letter-spacing: .1em;
+  }
+
+  .menu-grid {
+    grid-template-columns: 1fr;
+    gap: 33px;
+  }
+
+  .menu-card-large {
+    grid-column: auto;
+  }
+
+  .menu-card-image,
+  .menu-card-large .menu-card-image {
+    height: 275px;
+  }
+
+  .menu-card-meta {
+    font-size: 7px;
+  }
+
+  .menu-card h3 {
+    margin-top: 13px;
+    font-size: 25px;
+  }
+
+  .menu-note {
+    margin-top: 35px;
+  }
+
+  .quote-image {
+    min-height: 300px;
+    height: 300px;
+  }
+
+  .quote-content {
+    padding: 55px 7%;
+  }
+
+  .quote-content p {
+    font-size: 37px;
+  }
+
+  .gallery-heading h2 {
+    font-size: 46px;
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 180px 160px 160px;
+    gap: 8px;
+  }
+
+  .gallery-item-wide {
+    grid-column: span 2;
+  }
+
+  .visit-section {
+    padding: 72px 5% 70px;
+  }
+
+  .visit-content h2 {
+    font-size: 62px;
+  }
+
+  .visit-details {
+    gap: 23px 12px;
+  }
+
+  .detail-block p {
+    font-size: 11px;
+  }
+
+  .visit-map-wrap {
+    padding: 11px;
+  }
+
+  .map-heading h3 {
+    font-size: 23px;
+  }
+
+  .map-heading h3 small {
+    font-size: 10px;
+  }
+
+  .map-frame {
+    height: 275px;
+  }
+
+  .map-footer {
+    font-size: 6px;
+    gap: 8px;
+  }
+
+  .map-footer a {
+    font-size: 7px;
+  }
+
+  .closing {
+    padding: 75px 5% 80px;
+  }
+
+  .closing h2 {
+    font-size: 62px;
+  }
+
+  .site-footer {
+    gap: 14px;
+    padding: 23px 5%;
+  }
+
+  .footer-brand {
+    font-size: 10px;
+    gap: 7px;
+  }
+
+  .footer-brand img {
+    width: 31px;
+    height: 31px;
+  }
+
+  .footer-copy {
+    order: 4;
+    width: 100%;
+    margin: 0;
+    font-size: 7px;
+  }
+
+  .footer-instagram,
+  .footer-top {
+    font-size: 7px;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
