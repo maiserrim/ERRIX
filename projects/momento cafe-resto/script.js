@@ -1,79 +1,176 @@
+
 (() => {
+  'use strict';
+
   const header = document.querySelector('.site-header');
-  const toggle = document.querySelector('.menu-toggle');
-  const nav = document.querySelector('.main-nav');
+  const menuButton = document.querySelector('.menu-toggle');
+  const navigation = document.querySelector('.main-nav');
   const languageButton = document.querySelector('.language-switch');
   const translatable = document.querySelectorAll('[data-fr][data-en]');
   const lightbox = document.querySelector('.lightbox');
   const lightboxImage = lightbox?.querySelector('img');
+  const lightboxClose = lightbox?.querySelector('.lightbox-close');
+  const galleryItems = document.querySelectorAll('.gallery-item[data-full]');
+
   let language = 'fr';
+  let lastFocusedElement = null;
 
-  // Header surface changes after the hero begins to leave the viewport.
-  const onScroll = () => header?.classList.toggle('scrolled', window.scrollY > 50);
-  onScroll();
-  window.addEventListener('scroll', onScroll, { passive: true });
+  // Sticky header treatment.
+  const updateHeader = () => {
+    header?.classList.toggle('scrolled', window.scrollY > 40);
+  };
 
-  // Accessible mobile navigation.
-  toggle?.addEventListener('click', () => {
-    const expanded = toggle.getAttribute('aria-expanded') === 'true';
-    toggle.setAttribute('aria-expanded', String(!expanded));
-    nav?.classList.toggle('open', !expanded);
+  updateHeader();
+  window.addEventListener('scroll', updateHeader, { passive: true });
+
+  // Mobile navigation.
+  const closeMenu = () => {
+    navigation?.classList.remove('open');
+    menuButton?.setAttribute('aria-expanded', 'false');
+    menuButton?.setAttribute(
+      'aria-label',
+      language === 'fr' ? 'Ouvrir le menu' : 'Open menu'
+    );
+  };
+
+  menuButton?.addEventListener('click', () => {
+    const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
+
+    menuButton.setAttribute('aria-expanded', String(!isOpen));
+    menuButton.setAttribute(
+      'aria-label',
+      isOpen
+        ? (language === 'fr' ? 'Ouvrir le menu' : 'Open menu')
+        : (language === 'fr' ? 'Fermer le menu' : 'Close menu')
+    );
+
+    navigation?.classList.toggle('open', !isOpen);
   });
-  nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-    nav.classList.remove('open');
-    toggle?.setAttribute('aria-expanded', 'false');
-  }));
 
-  // Simple FR / EN content switch. HTML is kept in the data attributes for the designed line breaks.
+  navigation?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', closeMenu);
+  });
+
+  document.addEventListener('click', (event) => {
+    if (
+      navigation?.classList.contains('open') &&
+      !navigation.contains(event.target) &&
+      !menuButton?.contains(event.target)
+    ) {
+      closeMenu();
+    }
+  });
+
+  // French / English switch.
   languageButton?.addEventListener('click', () => {
     language = language === 'fr' ? 'en' : 'fr';
     document.documentElement.lang = language;
-    translatable.forEach(element => {
-      element.innerHTML = element.dataset[language];
+
+    translatable.forEach((element) => {
+      const translatedText = element.dataset[language];
+
+      if (translatedText !== undefined) {
+        element.innerHTML = translatedText;
+      }
     });
+
     languageButton.textContent = language === 'fr' ? 'EN' : 'FR';
-    languageButton.setAttribute('aria-label', language === 'fr' ? 'Switch to English' : 'Passer en français');
+
+    languageButton.setAttribute(
+      'aria-label',
+      language === 'fr' ? 'Passer en anglais' : 'Switch to French'
+    );
+
+    if (menuButton?.getAttribute('aria-expanded') !== 'true') {
+      menuButton?.setAttribute(
+        'aria-label',
+        language === 'fr' ? 'Ouvrir le menu' : 'Open menu'
+      );
+    }
   });
 
   // Gallery lightbox.
-  document.querySelectorAll('.gallery-item').forEach(item => item.addEventListener('click', () => {
-    const image = item.dataset.full;
-    if (!image || !lightbox || !lightboxImage) return;
-    lightboxImage.src = image;
-    lightboxImage.alt = item.querySelector('img')?.alt || 'Momento gallery photo';
+  const openLightbox = (item) => {
+    const fullImage = item.dataset.full;
+    const thumbnail = item.querySelector('img');
+
+    if (!fullImage || !lightbox || !lightboxImage) return;
+
+    lastFocusedElement = item;
+    lightboxImage.src = fullImage;
+    lightboxImage.alt =
+      thumbnail?.alt || 'Dar Chatt gallery photograph';
+
     lightbox.classList.add('open');
     lightbox.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-    lightbox.querySelector('.lightbox-close')?.focus();
-  }));
+    document.body.classList.add('lightbox-open');
+
+    lightboxClose?.focus();
+  };
+
   const closeLightbox = () => {
     if (!lightbox) return;
+
     lightbox.classList.remove('open');
     lightbox.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-    if (lightboxImage) lightboxImage.src = '';
-  };
-  lightbox?.querySelector('.lightbox-close')?.addEventListener('click', closeLightbox);
-  lightbox?.addEventListener('click', event => { if (event.target === lightbox) closeLightbox(); });
-  document.addEventListener('keydown', event => { if (event.key === 'Escape') closeLightbox(); });
+    document.body.classList.remove('lightbox-open');
 
-  // Gentle section reveals; the site remains readable when JS or motion is unavailable.
-  const revealTargets = document.querySelectorAll('.intro-main, .intro-visual, .menu-card, .quote-content, .gallery-heading, .gallery-item, .visit-content, .closing > *');
-  revealTargets.forEach(el => el.classList.add('reveal'));
-  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    revealTargets.forEach(el => observer.observe(el));
+    lightboxImage?.removeAttribute('src');
+    lastFocusedElement?.focus();
+    lastFocusedElement = null;
+  };
+
+  galleryItems.forEach((item) => {
+    item.addEventListener('click', () => openLightbox(item));
+  });
+
+  lightboxClose?.addEventListener('click', closeLightbox);
+
+  lightbox?.addEventListener('click', (event) => {
+    if (event.target === lightbox) {
+      closeLightbox();
+    }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      closeLightbox();
+      closeMenu();
+    }
+  });
+
+  // Reveal sections as they enter the viewport.
+  const revealItems = document.querySelectorAll('.reveal');
+
+  const reduceMotion = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+  ).matches;
+
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    const observer = new IntersectionObserver(
+      (entries, currentObserver) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            currentObserver.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.12,
+        rootMargin: '0px 0px -35px 0px'
+      }
+    );
+
+    revealItems.forEach((item) => observer.observe(item));
   } else {
-    revealTargets.forEach(el => el.classList.add('visible'));
+    revealItems.forEach((item) => item.classList.add('visible'));
   }
 
-  const year = document.getElementById('year');
-  if (year) year.textContent = new Date().getFullYear();
+  // Footer year.
+  const year = document.getElementById('current-year');
+
+  if (year) {
+    year.textContent = new Date().getFullYear();
+  }
 })();
