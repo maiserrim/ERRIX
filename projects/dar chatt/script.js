@@ -4,20 +4,20 @@
 
   const header = document.querySelector('.site-header');
   const menuButton = document.querySelector('.menu-toggle');
-  const navigation = document.querySelector('.primary-nav');
+  const navigation = document.querySelector('.main-nav');
   const languageButton = document.querySelector('.language-switch');
   const translatable = document.querySelectorAll('[data-fr][data-en]');
   const lightbox = document.querySelector('.lightbox');
   const lightboxImage = lightbox?.querySelector('img');
-  const closeButton = lightbox?.querySelector('.lightbox-close');
+  const lightboxClose = lightbox?.querySelector('.lightbox-close');
   const galleryItems = document.querySelectorAll('.gallery-item[data-full]');
 
   let language = 'fr';
-  let previouslyFocused = null;
+  let lastFocusedElement = null;
 
-  // Header elevation on scroll.
+  // Sticky header treatment.
   const updateHeader = () => {
-    header?.classList.toggle('scrolled', window.scrollY > 28);
+    header?.classList.toggle('scrolled', window.scrollY > 40);
   };
 
   updateHeader();
@@ -27,11 +27,15 @@
   const closeMenu = () => {
     navigation?.classList.remove('open');
     menuButton?.setAttribute('aria-expanded', 'false');
-    menuButton?.setAttribute('aria-label', language === 'fr' ? 'Ouvrir le menu' : 'Open menu');
+    menuButton?.setAttribute(
+      'aria-label',
+      language === 'fr' ? 'Ouvrir le menu' : 'Open menu'
+    );
   };
 
   menuButton?.addEventListener('click', () => {
     const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
+
     menuButton.setAttribute('aria-expanded', String(!isOpen));
     menuButton.setAttribute(
       'aria-label',
@@ -39,6 +43,7 @@
         ? (language === 'fr' ? 'Ouvrir le menu' : 'Open menu')
         : (language === 'fr' ? 'Fermer le menu' : 'Close menu')
     );
+
     navigation?.classList.toggle('open', !isOpen);
   });
 
@@ -63,33 +68,44 @@
 
     translatable.forEach((element) => {
       const translatedText = element.dataset[language];
-      if (translatedText !== undefined) element.innerHTML = translatedText;
+
+      if (translatedText !== undefined) {
+        element.innerHTML = translatedText;
+      }
     });
 
     languageButton.textContent = language === 'fr' ? 'EN' : 'FR';
+
     languageButton.setAttribute(
       'aria-label',
       language === 'fr' ? 'Passer en anglais' : 'Switch to French'
     );
 
     if (menuButton?.getAttribute('aria-expanded') !== 'true') {
-      menuButton?.setAttribute('aria-label', language === 'fr' ? 'Ouvrir le menu' : 'Open menu');
+      menuButton?.setAttribute(
+        'aria-label',
+        language === 'fr' ? 'Ouvrir le menu' : 'Open menu'
+      );
     }
   });
 
-  // Accessible gallery lightbox.
+  // Gallery lightbox.
   const openLightbox = (item) => {
     const fullImage = item.dataset.full;
     const thumbnail = item.querySelector('img');
+
     if (!fullImage || !lightbox || !lightboxImage) return;
 
-    previouslyFocused = item;
+    lastFocusedElement = item;
     lightboxImage.src = fullImage;
-    lightboxImage.alt = thumbnail?.alt || 'Dar Chatt photograph';
+    lightboxImage.alt =
+      thumbnail?.alt || 'Dar Chatt gallery photograph';
+
     lightbox.classList.add('open');
     lightbox.setAttribute('aria-hidden', 'false');
     document.body.classList.add('lightbox-open');
-    closeButton?.focus();
+
+    lightboxClose?.focus();
   };
 
   const closeLightbox = () => {
@@ -98,18 +114,22 @@
     lightbox.classList.remove('open');
     lightbox.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('lightbox-open');
+
     lightboxImage?.removeAttribute('src');
-    previouslyFocused?.focus();
-    previouslyFocused = null;
+    lastFocusedElement?.focus();
+    lastFocusedElement = null;
   };
 
   galleryItems.forEach((item) => {
     item.addEventListener('click', () => openLightbox(item));
   });
 
-  closeButton?.addEventListener('click', closeLightbox);
+  lightboxClose?.addEventListener('click', closeLightbox);
+
   lightbox?.addEventListener('click', (event) => {
-    if (event.target === lightbox) closeLightbox();
+    if (event.target === lightbox) {
+      closeLightbox();
+    }
   });
 
   document.addEventListener('keydown', (event) => {
@@ -119,29 +139,38 @@
     }
   });
 
-  // Reveal content when it enters the viewport.
-  const revealElements = document.querySelectorAll('.reveal:not(.reveal-visible)');
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Reveal sections as they enter the viewport.
+  const revealItems = document.querySelectorAll('.reveal');
 
-  if ('IntersectionObserver' in window && !reducedMotion) {
-    const observer = new IntersectionObserver((entries, activeObserver) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          activeObserver.unobserve(entry.target);
-        }
-      });
-    }, {
-      threshold: 0.12,
-      rootMargin: '0px 0px -30px 0px'
-    });
+  const reduceMotion = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+  ).matches;
 
-    revealElements.forEach((element) => observer.observe(element));
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    const observer = new IntersectionObserver(
+      (entries, currentObserver) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            currentObserver.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.12,
+        rootMargin: '0px 0px -35px 0px'
+      }
+    );
+
+    revealItems.forEach((item) => observer.observe(item));
   } else {
-    revealElements.forEach((element) => element.classList.add('is-visible'));
+    revealItems.forEach((item) => item.classList.add('visible'));
   }
 
-  // Current footer year.
-  const year = document.getElementById('year');
-  if (year) year.textContent = new Date().getFullYear();
+  // Footer year.
+  const year = document.getElementById('current-year');
+
+  if (year) {
+    year.textContent = new Date().getFullYear();
+  }
 })();
